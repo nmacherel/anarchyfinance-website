@@ -431,8 +431,7 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
 .calcband .lead{margin-top:16px}
 /* Checklist sign-up */
 .cl-form{margin-top:22px;max-width:32em}
-.clrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.clrow .btn{grid-column:1/-1;justify-self:start}
+.clrow{display:grid;grid-template-columns:1fr 1.3fr auto;gap:10px}
 .clrow input{font:inherit;padding:13px 16px;border:2px solid var(--olive);border-radius:999px;background:rgba(241,239,231,.7);color:var(--ink);min-width:0}
 .clrow input:focus{outline:3px solid var(--forest);outline-offset:2px}
 .clrow .btn{min-width:0;padding:13px 22px}
@@ -686,7 +685,7 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
         <p class="sub thin">Every step, in plain English.</p>
         <p class="body">A free checklist of the whole first home journey, from saving to settlement, plus a glossary of the terms you’ll hear along the way.</p>
         <form class="cl-form" novalidate>
-          <div class="clrow"><input name="first_name" placeholder="First name" autocomplete="given-name" aria-label="First name" required><input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email" required><button type="submit" class="btn">Email me the checklist</button></div>
+          <div class="clrow"><input name="first_name" placeholder="First name" autocomplete="given-name" aria-label="First name" required><input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email" required><button type="submit" class="btn">Get the checklist</button></div>
           <label class="clc"><input type="checkbox" name="marketing_consent"> Send me occasional home buying tips too (optional)</label>
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
           <p class="clnote" aria-live="polite"></p>
@@ -799,7 +798,7 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
     <div class="wrap clband rv">
       <div><h2 class="h2">Get the First Home Buyer Checklist</h2><p class="sub thin">Every step, in plain English.</p></div>
       <form class="cl-form" novalidate>
-          <div class="clrow"><input name="first_name" placeholder="First name" autocomplete="given-name" aria-label="First name" required><input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email" required><button type="submit" class="btn">Email me the checklist</button></div>
+          <div class="clrow"><input name="first_name" placeholder="First name" autocomplete="given-name" aria-label="First name" required><input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email" required><button type="submit" class="btn">Get the checklist</button></div>
           <label class="clc"><input type="checkbox" name="marketing_consent"> Send me occasional home buying tips too (optional)</label>
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
           <p class="clnote" aria-live="polite"></p>
