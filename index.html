@@ -347,7 +347,6 @@ form.cf input:focus,form.cf textarea:focus,form.cf select:focus{outline:3px soli
 .ct-tabs a[aria-selected=true]{background:var(--olive);color:var(--bone)}
 .ct-pan > section:first-child{padding-top:clamp(22px,3vw,40px)}
 .ct-pan .bc-head,.ct-pan .rp-head{padding-top:0}
-.ct-pan .bc-head p{font-weight:300;font-size:clamp(1.1rem,1.5vw,1.3rem);max-width:36em}
 /* Borrowing calculator */
 /* ---------- Borrowing power calculator (bc-), mapped to the brand kit, mirrors the repayment calculator ---------- */
 .bc-head,.bc,.bc-note,.bc-bar{--bc-muted:#4d564e;--bc-panel:rgba(245,243,236,.85);--bc-pop-deep:#7f9a2e}
@@ -395,7 +394,7 @@ form.cf input:focus,form.cf textarea:focus,form.cf select:focus{outline:3px soli
 .bc-t .s{font-size:.8em;color:var(--bc-muted);margin-top:2px}
 .bc-card{background:var(--bc-panel);border:2px solid var(--olive);border-radius:10px;padding:16px 18px}
 .bc-card .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-bottom:12px;font-size:.9em}
-.bc-card h2{font-size:clamp(1.15rem,1.6vw,1.35rem);color:var(--olive)}
+.bc-card h3{font-size:clamp(1.15rem,1.6vw,1.35rem);color:var(--olive)}
 .bc-card .top b{font-family:var(--head);color:var(--olive)}
 .bc-bar-chart{display:flex;height:18px;border-radius:999px;overflow:hidden;background:rgba(35,47,36,.08)}
 .bc-bar-chart i{display:block;height:100%;transition:width .3s}
@@ -412,7 +411,7 @@ form.cf input:focus,form.cf textarea:focus,form.cf select:focus{outline:3px soli
 .bc-notes li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--olive)}
 .bc-notes b{color:var(--olive)}
 .bc-next{background:var(--olive);color:var(--bone);border-radius:10px;padding:clamp(20px,2.4vw,28px)}
-.bc-next h2{color:var(--bone);font-size:clamp(1.3rem,2vw,1.7rem);margin-bottom:8px}
+.bc-next h3{color:var(--bone);font-size:clamp(1.3rem,2vw,1.7rem);margin-bottom:8px}
 .bc-next p{font-size:.92em;margin-bottom:16px}
 .bc-next .btns{align-items:center;gap:18px}
 .bc-next .btn{min-width:0;padding:10px 24px}
@@ -431,6 +430,20 @@ form.cf input:focus,form.cf textarea:focus,form.cf select:focus{outline:3px soli
 .bc-bar span:last-child{margin-left:auto;color:var(--bone)}
 @media (max-width:380px){.bc-bar .l{display:none}}
 
+/* v2: tabbed calculators page, first home buyer, PDF */
+.ct-pan .bc-head p{font-weight:300;font-size:clamp(1.1rem,1.6vw,1.3rem)}
+.bc-check small{display:block;font-weight:400;font-size:.85em;color:var(--bc-muted)}
+.bc-fhb{margin:0 0 18px;align-items:flex-start}
+.bc-fhb input{margin-top:3px}
+.bc.bc-inv .bc-fhb{display:none}
+.bc-hint b{color:var(--olive)}
+.bc-pdf form{margin-top:12px}
+.bc-pdf .bc-f{margin-bottom:12px}
+.bc-pdf .bc-check{margin:0 0 14px}
+.bc-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.bc-msg{font-size:.85em;margin-top:10px;min-height:1.2em;color:var(--olive);font-weight:600}
+.bc-msg.bad{color:#8a2f1f}
+.bc-acts .btn[disabled]{opacity:.6;cursor:progress}
 
 /* Footer (as the original site) */
 footer{padding:44px 0 26px;font-size:.82em}
@@ -1080,8 +1093,9 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
               </div>
             </div>
           </div>
+          <label class="bc-check bc-fhb"><input type="checkbox" id="bcFhb" checked><span>First home buyer in NSW <small>applies stamp duty savings and the 5% Deposit Scheme</small></span></label>
           <div class="bc-f">
-            <span class="bc-l">Kids or other dependants</span>
+            <span class="bc-l">Dependants</span>
             <div class="chips" role="radiogroup" aria-label="Number of dependants">
               <label><input type="radio" name="bcDeps" value="0" checked><span>0</span></label>
               <label><input type="radio" name="bcDeps" value="1"><span>1</span></label>
@@ -1092,7 +1106,7 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
             </div>
           </div>
 
-          <h2 class="bc-sub">Income <small>before tax, per year</small></h2>
+          <h3 class="bc-sub">Income <small>before tax, per year</small></h3>
           <div class="bc-f">
             <label for="bcInc1"><span id="bcIncL">Your salary</span></label>
             <div class="bc-box"><span>$</span><input id="bcInc1" data-money inputmode="numeric" autocomplete="off" value="95,000"></div>
@@ -1140,7 +1154,7 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
             </div>
           </details>
 
-          <h2 class="bc-sub">Spending and debts</h2>
+          <h3 class="bc-sub">Spending and debts</h3>
           <div class="bc-f">
             <label for="bcLiving">Living costs <small>per month, optional</small></label>
             <div class="bc-box"><span>$</span><input id="bcLiving" data-money data-blank="1" inputmode="numeric" autocomplete="off" value="" placeholder="Leave blank to use the benchmark"></div>
@@ -1157,11 +1171,11 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
             </div>
           </div>
 
-          <h2 class="bc-sub">Your loan</h2>
+          <h3 class="bc-sub">Your loan</h3>
           <div class="bc-2">
             <div class="bc-f">
               <label for="bcRate">Interest rate</label>
-              <div class="bc-box"><input id="bcRate" inputmode="decimal" autocomplete="off" value="6.49"><span class="u">% p.a.</span></div>
+              <div class="bc-box"><input id="bcRate" inputmode="decimal" autocomplete="off" value="6.64"><span class="u">% p.a.</span></div>
             </div>
             <div class="bc-f">
               <label for="bcTerm">Loan term</label>
@@ -1184,32 +1198,49 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
           <div class="bc-tiles">
             <div class="bc-t"><div class="lbl">Property budget</div><div class="v" id="bcPrice">-</div><div class="s" id="bcPriceS"></div></div>
             <div class="bc-t"><div class="lbl">Repayments</div><div class="v" id="bcRepay">-</div><div class="s" id="bcRepayS"></div></div>
-            <div class="bc-t"><div class="lbl">Tested at</div><div class="v" id="bcAr">-</div><div class="s" id="bcArS"></div></div>
+            <div class="bc-t"><div class="lbl">Comparison rate</div><div class="v" id="bcComp">-</div><div class="s" id="bcCompS"></div></div>
             <div class="bc-t"><div class="lbl">Living costs used</div><div class="v" id="bcLiv">-</div><div class="s" id="bcLivS"></div></div>
           </div>
 
           <div class="bc-card">
-            <div class="top"><h2>Where your pay goes</h2><span>Take-home <b id="bcNet">$0</b> a month</span></div>
+            <div class="top"><h3>Where your pay goes</h3><span>Take-home <b id="bcNet">$0</b> a month</span></div>
             <div class="bc-bar-chart" id="bcBar" aria-hidden="true"></div>
             <div class="bc-leg" id="bcLeg"></div>
-            <p class="bc-hint">How a lender sees your month, with the new loan tested at the higher rate.</p>
+            <p class="bc-hint">How a lender sees your month, with the new loan tested at <b id="bcAr">-</b> instead of your rate.</p>
           </div>
 
           <div class="bc-card" id="bcNotesW" hidden>
-            <div class="top"><h2>Worth knowing</h2></div>
+            <div class="top"><h3>Worth knowing</h3></div>
             <ul class="bc-notes" id="bcNotes"></ul>
           </div>
 
+          <div class="bc-card bc-pdf" id="bcPdfW">
+            <div class="top"><h3>Get the full breakdown</h3></div>
+            <p class="bc-hint">A PDF with your numbers, stamp duty and buying costs, what happens if rates rise, ways to lift your borrowing and your next steps.</p>
+            <form id="bcPdfForm" novalidate>
+              <div class="bc-2">
+                <div class="bc-f"><label for="bcPdfName">First name</label><div class="bc-box"><input id="bcPdfName" autocomplete="given-name"></div></div>
+                <div class="bc-f"><label for="bcPdfEmail">Email</label><div class="bc-box"><input id="bcPdfEmail" type="email" autocomplete="email" required></div></div>
+              </div>
+              <input type="text" name="website" class="bc-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <label class="bc-check"><input type="checkbox" id="bcPdfConsent"><span>Send me the occasional home loan tip. Unsubscribe any time.</span></label>
+              <div class="bc-acts">
+                <button type="submit" class="btn solid">Email me the PDF</button>
+                <button type="button" class="btn" id="bcPdfDl">Download instead</button>
+              </div>
+              <p class="bc-msg" id="bcPdfMsg" role="status"></p>
+            </form>
+          </div>
+
           <div class="bc-next">
-            <h2>How’s this looking?</h2>
-            <p>This is the middle of the market. With around 70 lenders on our panel, the right one could see things differently, especially with bonus income, investment property or a smaller deposit. Want to go a bit deeper? It’s a free chat with no obligation and no hard sell.</p>
+            <h3>How’s this looking?</h3>
+            <p>This is a fair middle-of-the-market figure. With around 70 lenders on our panel, the right one could see things differently, especially with bonus income, investment property or a smaller deposit. Want to go a bit deeper? It’s a free chat with no obligation and no hard sell.</p>
             <div class="btns"><a href="#contact" class="btn ghost-light">Book a free chat</a><a href="https://start.anarchyfinance.com.au" class="tlink">Start online</a></div>
           </div>
-          <div class="bc-acts"><button type="button" class="btn" id="bcShare">Copy link</button></div>
         </div>
       </div>
 
-      <p class="bc-note">An estimate only, not a quote, pre-approval or credit advice. We test the loan at your rate plus 3% (or a floor rate, whichever is higher) over principal and interest, count about 80% of bonus, overtime and rent, use the higher of your living costs and the household expenditure benchmark, treat credit cards as 3.8% of the limit each month, and use 2026–27 tax and HECS/HELP rates. The range reflects how stricter and more flexible lenders treat the same numbers. Your real borrowing power depends on your full situation, the lender and their policy on the day. Property budget assumes about 8% of your savings goes on stamp duty and costs, and a deposit of at least 5%. Figures current December 2026.</p>
+      <p class="bc-note">An estimate only, not a quote, pre-approval or credit advice. We test the loan at your rate plus 3% (or a floor rate, whichever is higher) over principal and interest, count about 80% of bonus, overtime and rent, use the higher of your living costs and a household spending benchmark, treat credit cards as 3.8% of the limit each month, and use 2026–27 tax and HECS/HELP rates. Estimates are rounded down and set slightly below the modelled maximum. The range reflects how stricter and more flexible lenders treat the same numbers. Property budget uses NSW 2026–27 stamp duty (with the First Home Buyers Assistance Scheme if ticked), about $3,000 of other buying costs, and indicative mortgage insurance above 80% unless the 5% Deposit Scheme applies. Your real borrowing power depends on your full situation and each lender’s policy on the day.<br><br>*Comparison rate is calculated on a secured loan of $150,000 over 25 years at the interest rate entered, assuming a $600 establishment fee, a $395 annual fee and a $350 discharge fee. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate. Figures current December 2026.</p>
     </div>
   </section>
 
@@ -2125,54 +2156,60 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
 </script>
 <script>
 /* =================== Borrowing calculator =================== */
-/* Borrowing power calculator (Anarchy Finance)
-   Serviceability model built from three lender broker calculators (Nov–Dec 2026 versions):
-   - 3% assessment buffer on the product rate, with a floor rate
-   - income tax 2026-27 + Medicare levy on shaded income
-   - living costs = the higher of declared spend and the HEM benchmark (household gross income, family type)
-   - credit card limits at 3.8% a month, other home loans re-tested at the assessment rate
-   - bonus/overtime and rental income shaded; HECS/HELP compulsory repayment treated as a commitment
-   - maximum loan = present value of the monthly surplus at the assessment rate (surplus ratio 1.00)
-   Lender names stay out of the page copy. */
+/* Anarchy Finance: borrowing power calculator.
+   Estimates follow standard Australian serviceability practice: an assessment buffer over the product
+   rate with a floor, after-tax income, a living cost benchmark, commitments on existing debts, then the
+   largest loan the monthly surplus supports. Results are deliberately trimmed by 1%.
+   Everything rate- or policy-sensitive is in CFG. */
 (function(){
   'use strict';
 
-  /* ================= MODEL ================= */
+  /* ================= SETTINGS ================= */
   const CFG = {
     updated: 'December 2026',
+    defaultRate: 6.64,
     buffer: 3.0,
-    // income tax 2026-27 (resident): [upper, rate] from 18,200
+    haircut: 0.99,                      // show 1% under the modelled figure
+    // income tax 2026-27 (resident): [upper, rate]
     tax: [[18200, 0], [45000, 0.15], [135000, 0.30], [190000, 0.37], [Infinity, 0.45]],
     medicare: { rate: 0.02, lower: 28011, upper: 35013 },
-    // HELP 2026-27 marginal repayment system
     help: { t1: 69528, t2: 129717, t3: 186050, r1: 0.15, r2: 0.17, base2: 9028, top: 0.10 },
     ccMonthly: 0.038,
     otherMtgYears: 30,
     dtiWatch: 6, dtiCap: 8,
-    // HEM benchmark, monthly, by household gross income band (upper limits) and dependants 0..5
-    hemBands: [27000, 41000, 54000, 68000, 81000, 109000, 136000, 163000, 190000, 217000, 271000, 339000, 407000, Infinity],
-    hem: {
-      c: [[2979,2979,2979,2979,3087,3353,3715,4089,4437,4687,4924,5475,6265,6299],
-          [2979,2979,3177,3289,3491,3759,4123,4500,4850,5101,5340,5893,6689,6723],
-          [2979,2979,3517,3629,3829,4096,4457,4832,5180,5430,5667,6218,7008,7042],
-          [2979,2979,3517,3950,4151,4417,4779,5153,5501,5751,5988,6537,7327,7361],
-          [3301,3301,3839,4272,4473,4739,5100,5474,5821,6071,6308,6857,7647,7681],
-          [3623,3623,4160,4594,4794,5060,5421,5795,6142,6392,6628,7177,7966,8000]],
-      s: [[2049,2049,2049,2049,2049,2133,2493,2867,3215,3464,3701,4250,5039,5073],
-          [2049,2049,2064,2177,2381,2651,3017,3397,3749,4003,4243,4800,5602,5636],
-          [2049,2471,2537,2649,2850,3117,3479,3854,4203,4453,4691,5242,6034,6067],
-          [2049,2471,3010,3121,3319,3583,3941,4312,4656,4904,5138,5683,6465,6499],
-          [2522,2944,3483,3593,3789,4049,4403,4769,5109,5354,5586,6124,6897,6930],
-          [2995,3417,3956,4064,4258,4516,4865,5227,5563,5805,6034,6565,7329,7362]]
+    // Living cost benchmark, monthly, smoothed: [household income, amount], straight lines between points,
+    // plus an amount per dependant, rounded to the nearest $50.
+    living: {
+      single: [[0,2050],[70000,2050],[95000,2150],[120000,2450],[150000,2850],[175000,3200],[205000,3450],[245000,3700],[305000,4250],[375000,5000],[450000,5100]],
+      couple: [[0,3000],[70000,3050],[95000,3350],[120000,3700],[150000,4100],[175000,4450],[205000,4700],[245000,4950],[305000,5500],[375000,6250],[450000,6300]],
+      depSingle: [550, 450, 450, 450, 450],
+      depCouple: [400, 350, 300, 300, 300],
+      depFrom: 40000, depFull: 80000,   // dependant amounts phase in across this income range
+      round: 50
     },
-    // How different lenders on the panel treat the same numbers
+    // How stricter, typical and more flexible lenders treat the same numbers
     profiles: {
       strict:   { varShade: 0.80, rentShade: 0.80, floor: 5.75, nsr: 1.05 },
       typical:  { varShade: 0.80, rentShade: 0.80, floor: 5.50, nsr: 1.00 },
       flexible: { varShade: 1.00, rentShade: 0.90, floor: 5.30, nsr: 1.00 }
-    }
+    },
+    // Comparison rate assumptions (shown on the standard $150,000 over 25 years basis)
+    fees: { setup: 600, annual: 395, discharge: 350, basisLoan: 150000, basisYears: 25 },
+    // Buying costs (NSW)
+    buy: {
+      otherCosts: 3000,                 // conveyancing, inspections, registration
+      fhgCap: 1500000,                  // 5% Deposit Scheme price cap, NSW
+      maxLvr: 0.95, maxLvrInvest: 0.90,
+      lmiDutyRate: 0.09,                // NSW duty on the LMI premium
+      lmi: { loanBands: [300000, 500000, 600000, 750000, 1000000, Infinity], lvrBands: [0.85, 0.90, 0.95],
+             rates: [[0.48,1.05,2.20],[0.60,1.35,2.80],[0.75,1.65,3.00],[0.85,1.80,3.20],[0.95,2.10,3.40],[1.10,2.40,3.70]] }
+    },
+    // NSW transfer duty 2026-27: [upper, rate, base at previous upper]
+    nswDuty: [[18000,0.0125,0],[38000,0.015,225],[103000,0.0175,525],[387000,0.035,1662.5],[1290000,0.045,11602],[3870000,0.055,52237],[Infinity,0.07,194137]],
+    nswFhb: { exempt: 800000, concession: 1000000 }
   };
 
+  /* ================= MODEL ================= */
   function incomeTax(t){
     let tax = 0, prev = 0;
     for (const [cap, r] of CFG.tax){ if (t > prev) tax += (Math.min(t, cap) - prev) * r; prev = cap; }
@@ -2191,15 +2228,36 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     if (t <= h.t3) return h.base2 + (t - h.t2) * h.r2;
     return t * h.top;
   }
-  function hemMonthly(couple, deps, gross){
-    let i = CFG.hemBands.findIndex(b => gross <= b); if (i < 0) i = CFG.hemBands.length - 1;
-    const d = Math.min(Math.max(0, deps), 5);
-    return CFG.hem[couple ? 'c' : 's'][d][i];
+  function interp(pts, x){
+    if (x <= pts[0][0]) return pts[0][1];
+    for (let k = 1; k < pts.length; k++){
+      const [x1, y1] = pts[k], [x0, y0] = pts[k - 1];
+      if (x <= x1) return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+    }
+    return pts[pts.length - 1][1];
+  }
+  function benchmark(couple, deps, income){
+    const L = CFG.living;
+    let v = interp(couple ? L.couple : L.single, Math.max(0, income));
+    const add = couple ? L.depCouple : L.depSingle;
+    const ramp = Math.min(1, Math.max(0, (income - L.depFrom) / (L.depFull - L.depFrom)));
+    for (let k = 0; k < Math.min(deps, add.length); k++) v += add[k] * ramp;
+    return Math.round(v / L.round) * L.round;
   }
   function pmt(ratePct, months, pv){ const r = ratePct / 1200; return r ? pv * r / (1 - Math.pow(1 + r, -months)) : pv / months; }
   function pvOf(ratePct, months, pay){ const r = ratePct / 1200; return r ? pay * (1 - Math.pow(1 + r, -months)) / r : pay * months; }
 
-  /* i = { couple, deps, invest, a:[{base,varInc,help}], rentExisting, otherNonTax, newRentWeekly,
+  /* Comparison rate: the rate at which the fee-inclusive cash flows balance */
+  function comparisonRate(ratePct, loan, years){
+    const f = CFG.fees, n = years * 12, pay = pmt(ratePct, n, loan);
+    const npv = r => { let v = -(loan - f.setup); const q = 1 + r / 1200;
+      for (let m = 1; m <= n; m++){ let c = pay; if (m % 12 === 0) c += f.annual; if (m === n) c += f.discharge; v += c / Math.pow(q, m); } return v; };
+    let lo = ratePct, hi = ratePct + 5;
+    for (let k = 0; k < 60; k++){ const mid = (lo + hi) / 2; if (npv(mid) > 0) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+
+  /* i = { couple, deps, invest, fhb, a:[{base,varInc,help}], rentExisting, otherNonTax, newRentWeekly,
            living, cc, otherRepay, otherMtg, rate, term, savings } */
   function assess(i, prof){
     const p = CFG.profiles[prof || 'typical'];
@@ -2209,37 +2267,74 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     const rentGross = i.rentExisting + (i.invest ? i.newRentWeekly * 52 : 0);
     const rentEach = rentGross * p.rentShade / people.length;
 
-    let net = 0, gross = 0, help = 0, tax = 0, hemGross = 0;
+    let net = 0, gross = 0, help = 0, tax = 0, counted = 0;
     people.forEach(x => {
       const taxable = x.base + x.varInc * p.varShade + rentEach;
       const t = incomeTax(taxable) + medicare(taxable);
       const h = x.help ? helpRepay(x.base + x.varInc) : 0;
-      tax += t; help += h; net += taxable - t;
+      tax += t; help += h; net += taxable - t; counted += taxable;
       gross += x.base + x.varInc;
-      hemGross += taxable;
     });
-    net += i.otherNonTax;
-    hemGross += i.otherNonTax;
-    const hem = hemMonthly(i.couple, i.deps, hemGross);
-    const living = Math.max(i.living || 0, hem);
+    net += i.otherNonTax; counted += i.otherNonTax;
+    const bench = benchmark(i.couple, i.deps, counted);
+    const living = Math.max(i.living || 0, bench);
     const cc = i.cc * CFG.ccMonthly;
     const otherMtg = i.otherMtg > 0 ? pmt(ar, CFG.otherMtgYears * 12, i.otherMtg) : 0;
     const commit = cc + i.otherRepay + otherMtg + help / 12;
     const netM = net / 12;
-    // surplus ratio test: (net - living) / (commitments + new repayment) >= nsr
     const room = (netM - living) / p.nsr - commit;
     let loan = room > 0 ? pvOf(ar, months, room) : 0;
     const totalGross = gross + rentGross + i.otherNonTax;
     const dtiCapLoan = Math.max(0, totalGross * CFG.dtiCap - i.otherMtg - i.cc);
     const dtiLimited = loan > dtiCapLoan;
-    loan = Math.max(0, Math.floor(Math.min(loan, dtiCapLoan) / 1000) * 1000);
-    return { loan, ar, netM, living, hem, declared: i.living || 0, cc, otherRepay: i.otherRepay, otherMtg, help: help / 12,
-             commit, room: Math.max(0, room), newRepayAssess: loan ? pmt(ar, months, loan) : 0,
-             newRepayActual: loan ? pmt(i.rate, months, loan) : 0, gross: totalGross,
-             dti: totalGross ? (loan + i.otherMtg + i.cc) / totalGross : 0, dtiLimited, tax: tax / 12 };
+    loan = Math.max(0, Math.floor(Math.min(loan, dtiCapLoan) * CFG.haircut / 1000) * 1000);
+    return { loan, ar, netM, living, bench, declared: i.living || 0, cc, otherRepay: i.otherRepay, otherMtg, help: help / 12,
+             commit, newRepayAssess: loan ? pmt(ar, months, loan) : 0, newRepayActual: loan ? pmt(i.rate, months, loan) : 0,
+             gross: totalGross, counted, dti: totalGross ? (loan + i.otherMtg + i.cc) / totalGross : 0, dtiLimited, tax: tax / 12 };
   }
 
-  const MODEL = { CFG, assess, incomeTax, medicare, helpRepay, hemMonthly, pmt, pvOf };
+  /* ---- buying costs, NSW ---- */
+  function nswDuty(v, fhb){
+    let d = 0, prev = 0;
+    for (const [cap, r, base] of CFG.nswDuty){ if (v <= cap){ d = base + (v - prev) * r; break; } prev = cap; }
+    d = v > 0 ? Math.max(20, d) : 0;
+    if (fhb){
+      const f = CFG.nswFhb;
+      if (v <= f.exempt) return 0;
+      if (v < f.concession) return nswDuty(f.concession, false) * (v - f.exempt) / (f.concession - f.exempt);
+    }
+    return d;
+  }
+  function lmiCost(loan, lvr){
+    if (lvr <= 0.8) return 0;
+    const L = CFG.buy.lmi;
+    let li = L.loanBands.findIndex(b => loan <= b); if (li < 0) li = L.loanBands.length - 1;
+    let vi = L.lvrBands.findIndex(b => lvr <= b); if (vi < 0) vi = L.lvrBands.length - 1;
+    return loan * L.rates[li][vi] / 100 * (1 + CFG.buy.lmiDutyRate);
+  }
+  function costsAt(i, price){
+    const b = CFG.buy, fhb = i.fhb && !i.invest;
+    const duty = nswDuty(price, fhb);
+    const base = Math.max(0, price + duty + b.otherCosts - i.savings);
+    const lvr = price ? base / price : 0;
+    const scheme = fhb && price <= b.fhgCap;
+    const lmi = scheme ? 0 : lmiCost(base, lvr);
+    return { price, duty, other: b.otherCosts, base, lvr, scheme, lmi, loan: base + lmi, deposit: i.savings - duty - b.otherCosts };
+  }
+  function budget(i, cap){
+    if (!(i.savings > 0) || !(cap > 0)) return null;
+    const maxLvr = i.invest ? CFG.buy.maxLvrInvest : CFG.buy.maxLvr;
+    const ok = P => { const c = costsAt(i, P); return c.lvr <= maxLvr + 1e-9 && c.loan <= cap; };
+    let lo = 0, hi = i.savings + cap * 1.2;
+    if (!ok(1000)) return null;
+    for (let k = 0; k < 50; k++){ const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    const price = Math.floor(lo / 5000) * 5000;
+    const c = costsAt(i, price);
+    c.limitedBy = c.lvr > maxLvr - 0.01 ? 'deposit' : 'income';
+    return c;
+  }
+
+  const MODEL = { CFG, assess, budget, costsAt, nswDuty, lmiCost, comparisonRate, benchmark, incomeTax, medicare, helpRepay, pmt, pvOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = MODEL;
   if (typeof document === 'undefined') return;
 
@@ -2250,9 +2345,10 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   const num = el => { const v = parseFloat(String(el.value).replace(/[^0-9.]/g, '')); return isFinite(v) ? v : 0; };
   const fmt = n => Math.round(n).toLocaleString('en-AU');
   const money = n => '$' + fmt(Math.max(0, n));
-  const kmoney = n => n >= 1e6 ? '$' + (n / 1e6).toFixed(n >= 1e7 ? 1 : 2).replace(/\.?0+$/, '') + 'm' : '$' + Math.round(n / 1000) + 'k';
+  const kmoney = n => n >= 1e6 ? '$' + (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'm' : '$' + Math.round(n / 1000) + 'k';
   const radio = n => (root.querySelector('input[name="' + n + '"]:checked') || {}).value;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const submitUrl = () => (typeof SUBMIT_URL !== 'undefined' && SUBMIT_URL) || window.SUBMIT_URL || '';
 
   function fmtMoney(el){ const v = num(el); el.value = v ? fmt(v) : (el.dataset.blank === '1' ? '' : '0'); }
 
@@ -2261,120 +2357,248 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     const sync = () => { s.value = Math.min(+s.max, num(box)); };
     sync();
     s.addEventListener('input', () => { box.value = box.hasAttribute('data-money') ? fmt(+s.value) : s.value; render(); });
-    box.addEventListener('input', () => { sync(); });
+    box.addEventListener('input', sync);
   });
   root.querySelectorAll('input[data-money]').forEach(el => el.addEventListener('blur', () => fmtMoney(el)));
-  root.querySelectorAll('input').forEach(el => el.addEventListener('input', render));
-  root.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(el => el.addEventListener('change', render));
+  $('bcForm').querySelectorAll('input').forEach(el => el.addEventListener('input', render));
+  $('bcForm').querySelectorAll('input[type=radio],input[type=checkbox]').forEach(el => el.addEventListener('change', render));
+  $('bcForm').addEventListener('submit', e => e.preventDefault());
 
   function read(){
     const couple = radio('bcWho') === '2';
     const invest = radio('bcGoal') === 'inv';
     return {
-      couple, invest, deps: +radio('bcDeps') || 0,
+      couple, invest, fhb: $('bcFhb').checked && !invest, deps: +radio('bcDeps') || 0,
       a: [
         { base: num($('bcInc1')), varInc: num($('bcVar1')), help: $('bcHelp1').checked },
         { base: num($('bcInc2')), varInc: num($('bcVar2')), help: $('bcHelp2').checked }
       ],
       rentExisting: num($('bcRentEx')), otherNonTax: num($('bcOther')), newRentWeekly: num($('bcRentNew')),
       living: num($('bcLiving')), cc: num($('bcCc')), otherRepay: num($('bcLoans')), otherMtg: num($('bcMtg')),
-      rate: num($('bcRate')) || 6.49, term: Math.min(40, Math.max(5, num($('bcTerm')) || 30)), savings: num($('bcSave'))
+      rate: num($('bcRate')) || CFG.defaultRate, term: Math.min(40, Math.max(5, num($('bcTerm')) || 30)), savings: num($('bcSave'))
     };
   }
 
-  function lever(i, base){
+  function levers(i, base){
     const out = [];
     const tryIt = (label, mut) => { const j = JSON.parse(JSON.stringify(i)); mut(j); const d = assess(j).loan - base; if (d >= 5000) out.push([d, label]); };
     if (i.cc > 0) tryIt('Close or cut your ' + money(i.cc) + ' of credit card limits', j => j.cc = 0);
     if (i.otherRepay > 0) tryIt('Clear the car or personal loan', j => j.otherRepay = 0);
-    if (i.living > 0) tryIt('Trim living costs to the benchmark (' + money(assess(i).hem) + ' a month)', j => j.living = 0);
+    if (i.living > 0) tryIt('Trim living costs to the benchmark (' + money(assess(i).bench) + ' a month)', j => j.living = 0);
+    if (i.a.some(x => x.help)) tryIt('Pay off HECS/HELP before you apply', j => j.a.forEach(x => x.help = false));
     if (i.term < 30) tryIt('Stretch the term to 30 years', j => j.term = 30);
-    if (i.a.some(x => x.varInc > 0)) out.push([Math.max(0, assess(i, 'flexible').loan - base), 'Find a lender that counts more of your bonus or overtime']);
-    return out.filter(x => x[0] >= 5000).sort((a, b) => b[0] - a[0]).slice(0, 2);
+    if (i.a.some(x => x.varInc > 0)) { const d = assess(i, 'flexible').loan - base; if (d >= 5000) out.push([d, 'Find a lender that counts more of your bonus or overtime']); }
+    return out.sort((a, b) => b[0] - a[0]).slice(0, 3);
+  }
+
+  function calc(){
+    const i = read();
+    const t = assess(i, 'typical'), s1 = assess(i, 'strict'), f1 = assess(i, 'flexible');
+    const lo = Math.min(s1.loan, f1.loan, t.loan), hi = Math.max(f1.loan, t.loan);
+    const b = budget(i, t.loan);
+    const comp = comparisonRate(i.rate, CFG.fees.basisLoan, CFG.fees.basisYears);
+    const compMine = t.loan ? comparisonRate(i.rate, t.loan, i.term) : comp;
+    const notes = [];
+    if (t.gross > 0 && t.dti >= CFG.dtiWatch) notes.push(['Debt-to-income ' + t.dti.toFixed(1) + '×.', 'Above 6× lenders get choosier and some will say no. ' + (t.dtiLimited ? 'We’ve capped this estimate at 8×.' : 'Picking the right lender matters here.')]);
+    if (t.declared > 0 && t.declared < t.bench) notes.push(['Your spending is under the benchmark.', 'Lenders use the higher figure, so we’ve used ' + money(t.bench) + ' a month.']);
+    if (i.cc > 0) notes.push(['Card limits count, not balances.', money(i.cc) + ' of limits costs you about ' + money(i.cc * CFG.ccMonthly) + ' a month in the test, even if you pay them off in full.']);
+    if (t.help > 0) notes.push(['HECS/HELP', 'repayments of about ' + money(t.help) + ' a month count against you.']);
+    if (i.fhb && b && !b.scheme) notes.push(['Above the 5% Deposit Scheme cap.', 'Over ' + kmoney(CFG.buy.fhgCap) + ' lenders mortgage insurance applies once you borrow more than 80%.']);
+    const lev = levers(i, t.loan);
+    return { i, t, lo, hi, b, comp, compMine, notes, lev };
   }
 
   let last = null;
   function render(){
-    const i = read();
+    const r = calc(), { i, t, b } = r;
+    last = r;
     root.classList.toggle('bc-two', i.couple);
     root.classList.toggle('bc-inv', i.invest);
     $('bcIncL').textContent = i.couple ? 'Your salary' : 'Salary';
-    const t = assess(i, 'typical'), s1 = assess(i, 'strict'), f1 = assess(i, 'flexible');
-    const lo = s1.loan <= f1.loan ? s1 : f1, hi = f1.loan >= t.loan ? f1 : t;
-    last = { i, t, lo, hi };
     const hasIncome = t.gross > 0;
 
     $('bcBig').textContent = hasIncome ? money(t.loan) : '$0';
     $('bcRange').innerHTML = !hasIncome ? 'Add your income to see an estimate.'
       : t.loan === 0 ? 'Your current costs and debts use up the income lenders count. Let’s talk it through.'
-      : (lo.loan === hi.loan ? 'Most lenders land close to this figure.'
-         : 'Across our panel this usually sits between <b>' + kmoney(lo.loan) + '</b> and <b>' + kmoney(hi.loan) + '</b>.');
+      : (r.lo === r.hi ? 'Most lenders land close to this figure.'
+         : 'Across our panel this usually sits between <b>' + kmoney(r.lo) + '</b> and <b>' + kmoney(r.hi) + '</b>.');
 
-    // tiles
     $('bcRepay').textContent = money(t.newRepayActual);
     $('bcRepayS').textContent = 'a month at ' + i.rate.toFixed(2) + '% over ' + i.term + ' years';
-    $('bcAr').textContent = t.ar.toFixed(2) + '%';
-    $('bcArS').textContent = 'the rate lenders test you at';
-    if (i.savings > 0 && t.loan > 0){
-      const dep = i.savings * 0.92;
-      let price = t.loan + dep, depLimited = false;
-      if (t.loan / price > 0.95){ price = dep / 0.05; depLimited = true; }
-      $('bcPrice').textContent = kmoney(Math.floor(price / 5000) * 5000);
-      $('bcPriceS').textContent = depLimited ? 'your deposit is the limit here, not your income' : 'with your savings, after about 8% for costs';
+    $('bcComp').textContent = r.comp.toFixed(2) + '%';
+    $('bcCompS').textContent = 'comparison rate*';
+    if (b){
+      $('bcPrice').textContent = kmoney(b.price);
+      $('bcPriceS').textContent = b.limitedBy === 'deposit' ? 'your deposit is the limit here, not your income'
+        : (i.fhb && b.duty === 0 ? 'no stamp duty as a NSW first home buyer'
+        : 'including ' + money(b.duty) + ' stamp duty' + (i.fhb ? ' (first home concession)' : ''));
     } else { $('bcPrice').textContent = '-'; $('bcPriceS').textContent = 'add your savings to see a price range'; }
     $('bcLiv').textContent = money(t.living);
-    $('bcLivS').textContent = t.declared > t.hem ? 'a month, your figure (above the benchmark)' : 'a month, the benchmark lenders use';
+    $('bcLivS').textContent = t.declared > t.bench ? 'a month, your figure (above the benchmark)' : 'a month, the benchmark lenders use';
 
-    // where the money goes (monthly, at the assessment rate)
-    const parts = [
-      ['Living costs', t.living, 'a'],
-      ['Debts and cards', t.commit, 'b'],
-      ['New loan (tested)', t.newRepayAssess, 'c'],
-      ['Left over', Math.max(0, t.netM - t.living - t.commit - t.newRepayAssess), 'd']
-    ];
+    const left = Math.max(0, t.netM - t.living - t.commit - t.newRepayAssess);
+    const parts = [['Living costs', t.living, 'a'], ['Debts and cards', t.commit, 'b'], ['New loan (tested)', t.newRepayAssess, 'c'], ['Left over', left, 'd']];
     const tot = Math.max(1, t.netM);
     $('bcBar').innerHTML = parts.map(p => p[1] > 0 ? '<i class="bc-' + p[2] + '" style="width:' + (p[1] / tot * 100).toFixed(2) + '%"></i>' : '').join('');
     $('bcLeg').innerHTML = parts.map(p => '<span><i class="bc-' + p[2] + '"></i>' + p[0] + ' <b>' + money(p[1]) + '</b></span>').join('');
     $('bcNet').textContent = money(t.netM);
+    $('bcAr').textContent = t.ar.toFixed(2) + '%';
 
-    // checks and levers
-    const notes = [];
-    if (hasIncome && t.dti >= CFG.dtiWatch) notes.push('<b>Debt-to-income ' + t.dti.toFixed(1) + '×.</b> Above 6× lenders get choosier and some will say no. ' + (t.dtiLimited ? 'We’ve capped this estimate at 8×.' : 'Picking the right lender matters here.'));
-    if (t.declared > 0 && t.declared < t.hem) notes.push('<b>Your spending is under the benchmark.</b> Lenders use the higher figure, so we’ve used ' + money(t.hem) + ' a month.');
-    if (i.cc > 0) notes.push('<b>Card limits count, not balances.</b> ' + money(i.cc) + ' of limits costs you about ' + money(i.cc * CFG.ccMonthly) + ' a month in the test, even if you pay them off in full.');
-    if (i.a.slice(0, i.couple ? 2 : 1).some(x => x.help)) notes.push('<b>HECS/HELP</b> repayments of about ' + money(t.help) + ' a month count against you. Paying it off before you apply can lift your borrowing.');
-    lever(i, t.loan).forEach(([d, label]) => notes.push('<b>+' + kmoney(d) + '</b> ' + esc(label) + '.'));
-    $('bcNotes').innerHTML = notes.map(n => '<li>' + n + '</li>').join('');
-    $('bcNotesW').hidden = !notes.length || !hasIncome;
+    const items = r.notes.map(n => '<li><b>' + esc(n[0]) + '</b> ' + esc(n[1]) + '</li>')
+      .concat(r.lev.map(([d, label]) => '<li><b>+' + kmoney(d) + '</b> ' + esc(label) + '.</li>'));
+    $('bcNotes').innerHTML = items.join('');
+    $('bcNotesW').hidden = !items.length || !hasIncome;
+    $('bcPdfW').hidden = !hasIncome || t.loan === 0;
     bar();
   }
 
-  /* ---- shareable link ---- */
+  /* ---- share links (#calculator?...) still load, for links already sent ---- */
   const KEYS = { i1:'bcInc1', v1:'bcVar1', i2:'bcInc2', v2:'bcVar2', re:'bcRentEx', ot:'bcOther', rn:'bcRentNew', lv:'bcLiving', cc:'bcCc', lo:'bcLoans', mg:'bcMtg', r:'bcRate', t:'bcTerm', s:'bcSave' };
   const RADIOS = { w:'bcWho', d:'bcDeps', g:'bcGoal' };
-  function link(){
-    const q = new URLSearchParams();
-    Object.entries(KEYS).forEach(([k, id]) => { const v = num($(id)); if (v) q.set(k, v); });
-    Object.entries(RADIOS).forEach(([k, n]) => q.set(k, radio(n)));
-    if ($('bcHelp1').checked) q.set('h1', 1); if ($('bcHelp2').checked) q.set('h2', 1);
-    return location.origin + location.pathname + '#calculator?' + q.toString();
-  }
   function load(){
     const h = location.hash, k = h.indexOf('?');
     if (!h.startsWith('#calculator') || k < 0) return;
     const q = new URLSearchParams(h.slice(k + 1));
     Object.entries(KEYS).forEach(([key, id]) => { if (q.has(key)){ const el = $(id), v = +q.get(key) || 0; el.value = el.hasAttribute('data-money') ? fmt(v) : v; const s = root.querySelector('input[type=range][data-for="' + id + '"]'); if (s) s.value = v; } });
     Object.entries(RADIOS).forEach(([key, n]) => { const el = root.querySelector('input[name="' + n + '"][value="' + (q.get(key) || '').replace(/[^a-z0-9]/gi, '') + '"]'); if (el) el.checked = true; });
-    $('bcHelp1').checked = q.has('h1'); $('bcHelp2').checked = q.has('h2');
+    $('bcHelp1').checked = q.has('h1'); $('bcHelp2').checked = q.has('h2'); $('bcFhb').checked = q.get('f') !== '0';
     if (num($('bcRentEx')) || num($('bcOther')) || num($('bcMtg'))) $('bcMore').open = true;
   }
-  $('bcShare').addEventListener('click', e => {
-    const url = link(), b = e.currentTarget;
-    history.replaceState(null, '', url);
-    const done = () => { b.textContent = 'Link copied'; setTimeout(() => b.textContent = 'Copy link', 1800); };
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else done();
-  });
   window.addEventListener('hashchange', () => { load(); render(); });
+
+  /* ================= PDF ================= */
+  let jsPdfP = null;
+  function loadJsPdf(){
+    if (window.jspdf) return Promise.resolve(window.jspdf.jsPDF);
+    if (!jsPdfP) jsPdfP = new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+      s.crossOrigin = 'anonymous'; s.referrerPolicy = 'no-referrer';
+      s.onload = () => window.jspdf ? res(window.jspdf.jsPDF) : rej(new Error('jsPDF missing'));
+      s.onerror = () => { jsPdfP = null; s.remove(); rej(new Error('jsPDF failed to load')); };
+      document.head.appendChild(s);
+    });
+    return jsPdfP;
+  }
+
+  function buildPdf(JsPDF, r, name){
+    const { i, t, b } = r;
+    const doc = new JsPDF({ unit: 'mm', format: 'a4', compress: true });
+    const W = 210, M = 16, CW = W - M * 2;
+    const OLIVE = [35, 47, 36], BONE = [219, 213, 199], ALAB = [241, 239, 231], INK = [20, 26, 21], MUTED = [77, 86, 78], LIME = [195, 232, 74], STRIPE = [232, 228, 216];
+    let y = 0;
+    const today = new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+    const pageBg = () => { doc.setFillColor(...ALAB); doc.rect(0, 0, W, 297, 'F'); };
+    const footer = () => {
+      doc.setFontSize(7.5); doc.setTextColor(...MUTED); doc.setFont('helvetica', 'normal');
+      doc.text('Anarchy Finance  ·  Gosford, Central Coast NSW  ·  anarchyfinance.com.au', M, 289);
+      doc.text('Page ' + doc.getNumberOfPages(), W - M, 289, { align: 'right' });
+    };
+    const need = h => { if (y + h > 278){ footer(); doc.addPage(); pageBg(); y = 20; } };
+    const h2 = s => { need(18); y += 4; doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(...OLIVE); doc.text(s, M, y); y += 2.5; doc.setDrawColor(...OLIVE); doc.setLineWidth(0.4); doc.line(M, y, M + CW, y); y += 6; };
+    const para = (s, size) => { const sz = size || 9.5, lh = sz * 0.48; doc.setFont('helvetica', 'normal'); doc.setFontSize(sz); doc.setTextColor(...INK);
+      const lines = doc.splitTextToSize(s, CW); need(lines.length * lh + 1); doc.text(lines, M, y); y += lines.length * lh + 1.8; };
+    const rows = list => { list.forEach(([k, v], n) => { need(6.5); if (n % 2 === 0){ doc.setFillColor(...STRIPE); doc.rect(M, y - 4.3, CW, 6.3, 'F'); }
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(...INK); doc.text(k, M + 2, y);
+      doc.setFont('helvetica', 'bold'); doc.text(String(v), M + CW - 2, y, { align: 'right' }); y += 6.3; }); y += 2; };
+
+    pageBg();
+    doc.setFillColor(...OLIVE); doc.rect(0, 0, W, 64, 'F');
+    doc.setTextColor(...BONE); doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.text('ANARCHY FINANCE', M, 17);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.text('Borrowing power snapshot  ·  ' + today + (name ? '  ·  Prepared for ' + name : ''), M, 23);
+    doc.setFontSize(10); doc.text('You could borrow around', M, 37);
+    doc.setTextColor(...LIME); doc.setFont('helvetica', 'bold'); doc.setFontSize(30); doc.text(money(t.loan), M, 50);
+    doc.setTextColor(...BONE); doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+    doc.text(r.lo === r.hi ? 'Most lenders land close to this figure.' : 'Across our panel this usually sits between ' + money(r.lo) + ' and ' + money(r.hi) + '.', M, 58);
+    y = 76;
+
+    h2('The headline numbers');
+    rows([['Estimated borrowing power', money(t.loan)], ['Repayments at ' + i.rate.toFixed(2) + '% over ' + i.term + ' years', money(t.newRepayActual) + ' / month'],
+      ['Fortnightly or weekly', money(t.newRepayActual * 12 / 26) + ' / ' + money(t.newRepayActual * 12 / 52)],
+      ['Rate lenders test you at', t.ar.toFixed(2) + '%'], ['Comparison rate* ($150,000 over 25 years)', r.comp.toFixed(2) + '%'],
+      ['Comparison rate on your loan size and term', r.compMine.toFixed(2) + '%'], ['Debt-to-income ratio', t.dti.toFixed(1) + '×']]);
+
+    if (b){
+      h2('Your property budget (NSW)');
+      rows([['Purchase price', money(b.price)], ['Stamp duty' + (i.fhb ? ' (first home buyer)' : ''), money(b.duty)], ['Legal, inspections and registration (estimate)', money(b.other)],
+        ['Your savings', money(i.savings)], ['Loan', money(b.base)], ['Lenders mortgage insurance (added to the loan)', b.scheme ? '$0 (5% Deposit Scheme)' : money(b.lmi)],
+        ['Total loan', money(b.loan)], ['Loan to value ratio', (b.base / b.price * 100).toFixed(1) + '%']]);
+      if (b.limitedBy === 'deposit') para('Your deposit, not your income, limits the price here. More savings, family help or a guarantor could lift it.');
+      if (i.fhb) para('As a NSW first home buyer you pay no transfer duty up to $800,000 and reduced duty up to $1,000,000. The 5% Deposit Scheme can let you buy with a 5% deposit and no mortgage insurance, up to $1.5 million in NSW. Eligibility rules apply.');
+    }
+
+    h2('How a lender sees your month');
+    para('Lenders test the new loan at a higher rate than you’ll pay, to check you could cope if rates rise. This is your month at that test rate of ' + t.ar.toFixed(2) + '%.');
+    rows([['Take-home pay (after tax)', money(t.netM)], ['Living costs (' + (t.declared > t.bench ? 'your figure' : 'benchmark') + ')', '-' + money(t.living)],
+      ['Existing debts, cards and HECS/HELP', '-' + money(t.commit)], ['New loan at the test rate', '-' + money(t.newRepayAssess)],
+      ['Left over', money(Math.max(0, t.netM - t.living - t.commit - t.newRepayAssess))]]);
+
+    h2('If rates rise');
+    rows([0, 0.5, 1, 2].map(d => [(d ? 'Up ' + d.toFixed(1) + '% (to ' + (i.rate + d).toFixed(2) + '%)' : 'Today (' + i.rate.toFixed(2) + '%)'), money(pmt(i.rate + d, i.term * 12, t.loan)) + ' / month']));
+
+    h2('What you told us');
+    const ppl = i.couple ? 2 : 1;
+    const you = [['Applying', i.couple ? 'Two of you' : 'Just you'], ['Dependants', String(i.deps)], ['Buying to', i.invest ? 'Invest' : 'Live in'], ['NSW first home buyer', i.fhb ? 'Yes' : 'No']];
+    i.a.slice(0, ppl).forEach((x, n) => { const who = ppl > 1 ? (n ? 'Partner' : 'You') : 'You';
+      you.push([who + ': salary', money(x.base)]); if (x.varInc) you.push([who + ': bonus, overtime or commission', money(x.varInc)]); if (x.help) you.push([who + ': HECS/HELP', 'Yes']); });
+    if (i.invest) you.push(['Expected rent on the new property', money(i.newRentWeekly) + ' / week']);
+    if (i.rentExisting) you.push(['Rent from property you own', money(i.rentExisting) + ' / year']);
+    if (i.otherNonTax) you.push(['Tax-free income', money(i.otherNonTax) + ' / year']);
+    if (i.otherMtg) you.push(['Home loans you’ll keep', money(i.otherMtg)]);
+    you.push(['Living costs', i.living ? money(i.living) + ' / month' : 'Benchmark used']);
+    if (i.cc) you.push(['Credit card limits', money(i.cc)]);
+    if (i.otherRepay) you.push(['Car and personal loans', money(i.otherRepay) + ' / month']);
+    you.push(['Savings', money(i.savings)]);
+    rows(you);
+
+    if (r.notes.length || r.lev.length){
+      h2('Worth knowing');
+      r.notes.forEach(n => para('•  ' + n[0] + ' ' + n[1]));
+      r.lev.forEach(([d, label]) => para('•  ' + label + ': about ' + money(d) + ' more borrowing power.'));
+    }
+
+    h2('Your next steps');
+    para('1.  Have a free chat with us. We’ll check your numbers against the lenders on our panel, not just one bank’s rules.');
+    para('2.  Gather your documents: two recent payslips (or two years of tax returns if you’re self-employed), three months of bank and savings statements, statements for any cards or loans, and photo ID.');
+    para('3.  Get pre-approval, so you know your real budget before you make an offer.');
+    para('Book a time at anarchyfinance.com.au or just reply to this email. No obligation and no hard sell.');
+
+    h2('Important information');
+    para('This is an estimate only, not a quote, pre-approval or credit advice. It assumes principal and interest repayments, tests the loan at your rate plus 3% (or a minimum floor rate), counts about 80% of bonus, overtime and rental income, uses the higher of your living costs and a household spending benchmark, treats credit cards as 3.8% of the limit each month, and uses 2026–27 income tax and HECS/HELP rates. Estimates are rounded down and set slightly below the modelled maximum. Stamp duty uses NSW 2026–27 rates, and the First Home Buyers Assistance Scheme where selected. Mortgage insurance is an indicative estimate. Your actual borrowing power depends on your full financial situation and each lender’s credit policy when you apply.', 8);
+    para('*Comparison rate is calculated on a secured loan of $150,000 over 25 years and assumes a $' + CFG.fees.setup + ' establishment fee, a $' + CFG.fees.annual + ' annual fee and a $' + CFG.fees.discharge + ' discharge fee. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate.', 8);
+    para('Anarchy Finance is a Credit Representative (566410) authorised under Australian Credit Licence 389328. Figures current ' + CFG.updated + '.', 8);
+    footer();
+    return doc;
+  }
+
+  const pdfFor = name => loadJsPdf().then(J => buildPdf(J, last || calc(), name));
+  const pdfMsg = (s, bad) => { const m = $('bcPdfMsg'); m.textContent = s; m.classList.toggle('bad', !!bad); };
+
+  $('bcPdfDl').addEventListener('click', () => {
+    pdfMsg('Building your PDF...');
+    pdfFor($('bcPdfName').value.trim()).then(doc => { doc.save('anarchy-finance-borrowing-power.pdf'); pdfMsg('Downloaded.'); })
+      .catch(() => pdfMsg('Sorry, the PDF couldn’t be built just now. Please try again, or get in touch and we’ll send it to you.', true));
+  });
+  $('bcPdfForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.currentTarget, name = $('bcPdfName').value.trim(), email = $('bcPdfEmail').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ pdfMsg('Please check your email address.', true); $('bcPdfEmail').focus(); return; }
+    const url = submitUrl();
+    if (!url){ $('bcPdfDl').click(); return; }
+    const btn = f.querySelector('button[type=submit]'); btn.disabled = true; pdfMsg('Sending...');
+    const r = last || calc(), q = new URLSearchParams(location.search);
+    pdfFor(name).then(doc => fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
+        source: 'calculator', first_name: name, email, marketing_consent: $('bcPdfConsent').checked, website: f.elements.website.value,
+        borrowing: r.t.loan, range_low: r.lo, range_high: r.hi, price: r.b ? r.b.price : '', rate: r.i.rate, applicants: r.i.couple ? 2 : 1,
+        dependants: r.i.deps, first_home_buyer: r.i.fhb, purpose: r.i.invest ? 'Invest' : 'Live in', savings: r.i.savings,
+        utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '',
+        pdf_base64: doc.output('datauristring').split(',')[1] }) }))
+      .then(res => res.json()).then(j => {
+        if (!j.ok) throw new Error(j.error || 'failed');
+        pdfMsg('Sent. Check your inbox (and junk folder) in a minute or two.'); f.reset();
+      }).catch(() => pdfMsg('Sorry, that didn’t send. You can download the PDF instead.', true))
+      .finally(() => { btn.disabled = false; });
+  });
 
   /* ---- mobile: keep the answer in view ---- */
   const bar = (() => {
@@ -2385,7 +2609,6 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     let below = false;
     if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { below = !en.isIntersecting && en.boundingClientRect.top > 0; upd(); })).observe($('bcHero'));
     function upd(){
-      const page = root.closest('.page');
       const on = below && root.offsetParent !== null && innerWidth <= 900;
       el.classList.toggle('show', on);
       if (last) el.innerHTML = '<span class="l">You could borrow</span><b>' + esc($('bcBig').textContent) + '</b><span>Repay ' + esc($('bcRepay').textContent) + '/mo</span>';
@@ -2395,9 +2618,9 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     return upd;
   })();
 
+  $('bcRate').value = CFG.defaultRate.toFixed(2);
   load(); render();
 })();
-
 </script>
 </body>
 </html>
