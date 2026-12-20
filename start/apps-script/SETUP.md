@@ -5,6 +5,8 @@ The funnel page lives at `anarchyfinance.com.au/start/`. When someone finishes i
 The sheet gets two tabs:
 
 - **Leads**: everyone who finished and gave contact details. The **Next step** column shows whether they booked a call or asked you to contact them. If they ask to be contacted, you also get a "Please contact" email.
+- **Contact enquiries**: the main website's Contact form. Each one also emails you.
+- **Checklist downloads**: people who asked for the First Home Buyer Checklist, with their marketing consent. The script emails them the PDF and sends you a short alert.
 - **Drop-offs**: one row per visitor, updated after every step, showing how far they got and what they answered. No contact details are saved here. Rows marked **Completed** became leads. This takes about 10 minutes, once.
 
 ## 1. Create the sheet and script
@@ -14,11 +16,12 @@ The sheet gets two tabs:
 3. In the sheet, open **Extensions → Apps Script**.
 4. Delete the sample code, paste everything from `Code.gs` in this folder, and click **Save**.
 5. Check `NOTIFY_EMAIL` near the top is the inbox you want alerts in.
+6. Upload the First Home Buyer Checklist PDF to Google Drive, open it, choose **Share → Copy link**, and paste the long ID between `/d/` and `/view` into `CHECKLIST_FILE_ID`. Until you do this, checklist requests are saved and you're emailed to send the PDF yourself.
 
 ## 2. Test it
 
 1. In the Apps Script editor, pick `testSubmission` from the function list and click **Run**.
-2. Google asks for permission the first time. Click **Review permissions**, choose your account, then **Advanced → Go to (project name)** and **Allow**. The script only asks for access to this sheet and to send email as you.
+2. Google asks for permission the first time. Click **Review permissions**, choose your account, then **Advanced → Go to (project name)** and **Allow**. The script asks for access to this sheet, to send email as you, and to read Drive (only to attach the checklist PDF).
 3. You should see a new **Leads** tab with a test row, and get a test lead email. Delete the test row.
 
 ## 3. Publish it as a web app
@@ -26,7 +29,7 @@ The sheet gets two tabs:
 1. Click **Deploy → New deployment**. Under **Select type**, choose **Web app**.
 2. Set **Execute as: Me** and **Who has access: Anyone**. ("Anyone" lets the website send to it. It can only add rows. Nobody can read the sheet through it.)
 3. Click **Deploy** and copy the **Web app URL** (it ends in `/exec`).
-4. Send that URL to Claude, or paste it into `start/index.html` as the value of `SUBMIT_URL`.
+4. Send that URL to Claude. The funnel and the website's Contact and Checklist forms all use this one URL.
 
 If you change `Code.gs` later, use **Deploy → Manage deployments → Edit → Version: New version** so the URL stays the same.
 

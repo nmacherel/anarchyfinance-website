@@ -6,6 +6,11 @@
  *   progress  answers so far, sent after every step (never contact details) -> "Drop-offs" tab
  *   lead      the completed funnel with contact details and consent        -> "Leads" tab + email
  *   booking   whether they booked a call or asked to be contacted          -> updates their "Leads" row
+ *   contact   the main site's Contact form                                 -> "Contact enquiries" tab + email
+ *   checklist the First Home Buyer Checklist download form                 -> "Checklist downloads" tab,
+ *             emails the checklist PDF to the person, and a short alert to you
+ *
+ * The message kind is read from "type" (or "source", for the site forms).
  *
  * Setup steps are in SETUP.md next to this file.
  */
@@ -14,6 +19,40 @@
 const NOTIFY_EMAIL = 'nic@anarchyfinance.com.au';
 const SHEET_NAME = 'Leads';
 const PROGRESS_SHEET_NAME = 'Drop-offs';
+const CONTACT_SHEET_NAME = 'Contact enquiries';
+const CHECKLIST_SHEET_NAME = 'Checklist downloads';
+
+// Google Drive file ID of the First Home Buyer Checklist PDF. Open the PDF in Drive, choose
+// Share > Copy link, and paste the long ID between /d/ and /view here.
+const CHECKLIST_FILE_ID = '';
+
+const TRACKING_COLUMNS = [
+  ['utm_source', 'utm_source'],
+  ['utm_medium', 'utm_medium'],
+  ['utm_campaign', 'utm_campaign'],
+  ['src', 'src'],
+  ['page', 'Page'],
+  ['referrer', 'Referrer'],
+];
+
+const CONTACT_COLUMNS = [
+  ['received_at', 'Received'],
+  ['topic', 'Topic'],
+  ['first_name', 'First name'],
+  ['surname', 'Surname'],
+  ['email', 'Email'],
+  ['phone', 'Phone'],
+  ['best_time', 'Best time to call'],
+  ['message', 'Message'],
+].concat(TRACKING_COLUMNS);
+
+const CHECKLIST_COLUMNS = [
+  ['received_at', 'Received'],
+  ['first_name', 'First name'],
+  ['email', 'Email'],
+  ['marketing_consent', 'Marketing consent'],
+  ['sent', 'Checklist emailed'],
+].concat(TRACKING_COLUMNS);
 
 // Column order in the sheet. [key sent by the form, column heading]
 const COLUMNS = [
@@ -86,8 +125,11 @@ function doPost(e) {
     const d = JSON.parse(raw);
     const session = clean(d.session).slice(0, 64);
 
-    if (d.type === 'progress') return saveProgress(d, session);
-    if (d.type === 'booking') return saveBooking(d, session);
+    const type = d.type || d.source;
+    if (type === 'progress') return saveProgress(d, session);
+    if (type === 'booking') return saveBooking(d, session);
+    if (type === 'contact') return saveContact(d);
+    if (type === 'checklist') return saveChecklist(d);
 
     // Spam checks: hidden honeypot field filled in, or the funnel finished impossibly fast.
     // Pretend it worked so bots get no signal.
@@ -128,6 +170,80 @@ function doPost(e) {
 // Visiting the web app URL in a browser just confirms it is running.
 function doGet() {
   return reply({ ok: true, service: 'Anarchy Finance funnel' });
+}
+
+// Spam checks shared by the site forms. elapsed_ms is optional for them.
+function looksLikeSpam(d) {
+  return !!d.website || (d.elapsed_ms !== undefined && Number(d.elapsed_ms) < 3000);
+}
+function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+function recentlySeen(prefix, email) {
+  const cache = CacheService.getScriptCache();
+  const key = prefix + Utilities.base64EncodeWebSafe(email.toLowerCase());
+  if (cache.get(key)) return true;
+  cache.put(key, '1', 120);
+  return false;
+}
+function toRow(columns, d, extra) {
+  return columns.map(function (c) {
+    if (extra && Object.prototype.hasOwnProperty.call(extra, c[0])) return extra[c[0]];
+    return c[0] === 'message' ? clean(d[c[0]], 3000) : clean(d[c[0]]);
+  });
+}
+
+// Main site Contact form.
+function saveContact(d) {
+  if (looksLikeSpam(d)) return reply({ ok: true });
+  const email = clean(d.email);
+  if (!validEmail(email)) return reply({ ok: false, error: 'invalid_email' });
+  if (recentlySeen('contact_', email)) return reply({ ok: true });
+  const row = toRow(CONTACT_COLUMNS, d, { received_at: new Date() });
+  withLock(function () { getSheet(CONTACT_SHEET_NAME, CONTACT_COLUMNS).appendRow(row); });
+  const name = (clean(d.first_name) + ' ' + clean(d.surname)).trim() || email;
+  MailApp.sendEmail({
+    to: NOTIFY_EMAIL,
+    replyTo: email,
+    subject: 'Website enquiry: ' + name + (d.topic ? ' (' + clean(d.topic) + ')' : ''),
+    body: CONTACT_COLUMNS.map(function (c, i) { return row[i] === '' ? null : c[1] + ': ' + row[i]; }).filter(String).join('\n'),
+  });
+  return reply({ ok: true });
+}
+
+// First Home Buyer Checklist download: save, email the PDF to them, alert you.
+function saveChecklist(d) {
+  if (looksLikeSpam(d)) return reply({ ok: true });
+  const email = clean(d.email);
+  if (!validEmail(email)) return reply({ ok: false, error: 'invalid_email' });
+  if (recentlySeen('checklist_', email)) return reply({ ok: true });
+  const first = clean(d.first_name);
+  let sent = 'No';
+  if (CHECKLIST_FILE_ID) {
+    const pdf = DriveApp.getFileById(CHECKLIST_FILE_ID).getBlob();
+    MailApp.sendEmail({
+      to: email,
+      replyTo: NOTIFY_EMAIL,
+      name: 'Anarchy Finance',
+      subject: 'Your First Home Buyer Checklist',
+      body: 'Hi ' + (first || 'there') + ',\n\nThanks for downloading the First Home Buyer Checklist. It\'s attached to this email.\n\n'
+        + 'If you\'d like to talk through where you\'re at, just reply to this email or book a time at https://anarchyfinance.com.au/start/\n\n'
+        + 'Nic\nAnarchy Finance',
+      attachments: [pdf],
+    });
+    sent = 'Yes';
+  }
+  const row = toRow(CHECKLIST_COLUMNS, d, {
+    received_at: new Date(),
+    marketing_consent: d.marketing_consent === true ? 'Yes' : 'No',
+    sent: sent,
+  });
+  withLock(function () { getSheet(CHECKLIST_SHEET_NAME, CHECKLIST_COLUMNS).appendRow(row); });
+  MailApp.sendEmail({
+    to: NOTIFY_EMAIL,
+    subject: 'Checklist download: ' + (first || email),
+    body: 'Name: ' + first + '\nEmail: ' + email + '\nMarketing consent: ' + row[3] + '\nChecklist emailed: ' + sent
+      + (sent === 'No' ? '\n\nCHECKLIST_FILE_ID is not set in the script, so the PDF was not sent. Please send it manually.' : ''),
+  });
+  return reply({ ok: true });
 }
 
 // Answers so far, one row per visitor. No contact details arrive here.
@@ -230,9 +346,9 @@ function notify(row) {
 }
 
 // Trim, cap length, and stop text being read as a spreadsheet formula.
-function clean(v) {
+function clean(v, max) {
   if (v === undefined || v === null) return '';
-  let s = String(v).trim().slice(0, 300);
+  let s = String(v).trim().slice(0, max || 300);
   if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
   return s;
 }
