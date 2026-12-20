@@ -4,7 +4,8 @@
  *
  * Three kinds of message arrive from the page:
  *   progress  answers so far, sent after every step (never contact details) -> "Drop-offs" tab
- *   lead      the completed funnel with contact details and consent        -> "Leads" tab + email
+ *   lead      name, email and consent from the funnel's email page          -> "Leads" tab (no email yet)
+ *   lead_phone phone and text/call from the last page                      -> completes the "Leads" row + email
  *   booking   whether they booked a call or asked to be contacted          -> updates their "Leads" row
  *   contact   the main site's Contact form                                 -> "Contact enquiries" tab + email
  *   checklist the First Home Buyer Checklist download form                 -> "Checklist downloads" tab,
@@ -131,6 +132,7 @@ function doPost(e) {
     if (type === 'booking') return saveBooking(d, session);
     if (type === 'contact') return saveContact(d);
     if (type === 'checklist') return saveChecklist(d);
+    if (type === 'lead_phone') return saveLeadPhone(d, session);
 
     // Spam checks: hidden honeypot field filled in, or the funnel finished impossibly fast.
     // Pretend it worked so bots get no signal.
@@ -140,27 +142,26 @@ function doPost(e) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return reply({ ok: false, error: 'invalid_email' });
     if (d.consent !== true) return reply({ ok: false, error: 'no_consent' });
 
-    // Ignore a repeat of the same email within 2 minutes (double clicks, retries).
-    const cache = CacheService.getScriptCache();
-    const dupKey = 'lead_' + Utilities.base64EncodeWebSafe(email.toLowerCase());
-    if (cache.get(dupKey)) return reply({ ok: true });
-    cache.put(dupKey, '1', 120);
-
     const row = {};
     COLUMNS.forEach(function (c) { row[c[0]] = clean(d[c[0]]); });
     row.received_at = new Date();
     row.consent = d.consent === true ? 'Yes' : 'No';
-    row.next_step = 'Choosing a time';
+    row.next_step = 'Left before giving phone';
 
     withLock(function () {
-      getSheet(SHEET_NAME, COLUMNS).appendRow(COLUMNS.map(function (c) { return row[c[0]]; }));
+      const sheet = getSheet(SHEET_NAME, COLUMNS);
+      const values = COLUMNS.map(function (c) { return row[c[0]]; });
+      // One row per visitor: if they went back and changed their email, update the same row.
+      const found = session ? findRow(sheet, session, colOf(COLUMNS, 'session')) : null;
+      if (found) sheet.getRange(found.row, 1, 1, values.length).setValues([values]);
+      else sheet.appendRow(values);
       if (session) {
         const p = findRow(getSheet(PROGRESS_SHEET_NAME, PROGRESS_COLUMNS), session);
         if (p) p.sheet.getRange(p.row, colOf(PROGRESS_COLUMNS, 'status')).setValue('Completed');
       }
     });
 
-    notify(row);
+    // The alert email goes out once they add their phone number (saveLeadPhone).
     return reply({ ok: true });
   } catch (err) {
     console.error(err);
@@ -272,6 +273,28 @@ function saveProgress(d, session) {
     if (found) sheet.getRange(found.row, 1, 1, values.length).setValues([values]);
     else sheet.appendRow(values);
   });
+  return reply({ ok: true });
+}
+
+// Last page of the funnel: adds phone and text/call to their lead row, then emails the alert.
+function saveLeadPhone(d, session) {
+  const phone = clean(d.phone);
+  if (phone.replace(/\D/g, '').length < 8) return reply({ ok: false, error: 'invalid_phone' });
+  if (!session) return reply({ ok: false, error: 'no_session' });
+  let row = null;
+  withLock(function () {
+    const sheet = getSheet(SHEET_NAME, COLUMNS);
+    const found = findRow(sheet, session, colOf(COLUMNS, 'session'));
+    if (!found) return; // e.g. the email step was dropped as spam
+    const set = function (k, v) { sheet.getRange(found.row, colOf(COLUMNS, k)).setValue(v); found.values[colOf(COLUMNS, k) - 1] = v; };
+    set('phone', phone);
+    set('contact_pref', clean(d.contact_pref));
+    set('next_step', 'Choosing a time');
+    if (d.path) set('path', clean(d.path, 1000));
+    row = {};
+    COLUMNS.forEach(function (c, i) { row[c[0]] = found.values[i]; });
+  });
+  if (row) notify(row);
   return reply({ ok: true });
 }
 
