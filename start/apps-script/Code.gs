@@ -216,7 +216,6 @@ function saveChecklist(d) {
   const email = clean(d.email);
   if (!validEmail(email)) return reply({ ok: false, error: 'invalid_email' });
   const phone = clean(d.phone);
-  if (phone.replace(/\D/g, '').length < 8) return reply({ ok: false, error: 'invalid_phone' });
   if (recentlySeen('checklist_', email)) return reply({ ok: true });
   const first = clean(d.first_name);
   let sent = 'No';
@@ -243,7 +242,7 @@ function saveChecklist(d) {
   MailApp.sendEmail({
     to: NOTIFY_EMAIL,
     subject: 'Checklist download: ' + (first || email),
-    body: 'Name: ' + first + '\nEmail: ' + email + '\nPhone: ' + phone + '\nMarketing consent: ' + row[4] + '\nChecklist emailed: ' + sent
+    body: 'Name: ' + first + '\nEmail: ' + email + (phone ? '\nPhone: ' + phone : '') + '\nMarketing consent: ' + row[4] + '\nChecklist emailed: ' + sent
       + (sent === 'No' ? '\n\nCHECKLIST_FILE_ID is not set in the script, so the PDF was not sent. Please send it manually.' : ''),
   });
   return reply({ ok: true });
