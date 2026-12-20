@@ -2587,12 +2587,16 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     if (!url){ $('bcPdfDl').click(); return; }
     const btn = f.querySelector('button[type=submit]'); btn.disabled = true; pdfMsg('Sending...');
     const r = last || calc(), q = new URLSearchParams(location.search);
-    pdfFor(name).then(doc => fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
+    const n2 = v => Math.round(v * 100) / 100;
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
         source: 'calculator', first_name: name, email, marketing_consent: $('bcPdfConsent').checked, website: f.elements.website.value,
-        borrowing: r.t.loan, range_low: r.lo, range_high: r.hi, price: r.b ? r.b.price : '', rate: r.i.rate, applicants: r.i.couple ? 2 : 1,
-        dependants: r.i.deps, first_home_buyer: r.i.fhb, purpose: r.i.invest ? 'Invest' : 'Live in', savings: r.i.savings,
-        utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '',
-        pdf_base64: doc.output('datauristring').split(',')[1] }) }))
+        borrowing: r.t.loan, range_low: r.lo, range_high: r.hi, price: r.b ? r.b.price : 0, rate: r.i.rate, term: r.i.term,
+        applicants: r.i.couple ? 2 : 1, dependants: r.i.deps, first_home_buyer: r.i.fhb, purpose: r.i.invest ? 'Invest' : 'Live in', savings: r.i.savings,
+        repayment: Math.round(r.t.newRepayActual), assess_rate: n2(r.t.ar), comparison_rate: n2(r.comp),
+        stamp_duty: r.b ? Math.round(r.b.duty) : 0, lmi: r.b ? Math.round(r.b.lmi) : 0, total_loan: r.b ? Math.round(r.b.loan) : 0, lvr: r.b ? n2(r.b.base / r.b.price * 100) : 0,
+        net_monthly: Math.round(r.t.netM), living_monthly: Math.round(r.t.living), commitments_monthly: Math.round(r.t.commit),
+        repay_up_0_5: Math.round(pmt(r.i.rate + 0.5, r.i.term * 12, r.t.loan)), repay_up_1: Math.round(pmt(r.i.rate + 1, r.i.term * 12, r.t.loan)), repay_up_2: Math.round(pmt(r.i.rate + 2, r.i.term * 12, r.t.loan)),
+        utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '' }) })
       .then(res => res.json()).then(j => {
         if (!j.ok) throw new Error(j.error || 'failed');
         pdfMsg('Sent. Check your inbox (and junk folder) in a minute or two.'); f.reset();
