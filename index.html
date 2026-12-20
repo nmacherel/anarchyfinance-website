@@ -338,11 +338,21 @@ form.cf input:focus,form.cf textarea:focus,form.cf select:focus{outline:3px soli
 .legal-page a{font-weight:600}
 
 /* Calculator page */
+/* Calculators page tabs */
+.ct-top{padding:clamp(18px,3vw,36px) 0 0}
+.ct-h{font-size:.95rem;font-family:inherit;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--olive);margin:0 0 14px}
+.ct-tabs{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:clamp(14px,2vw,22px);border-bottom:1px solid rgba(35,47,36,.18)}
+.ct-tabs a{padding:11px 22px;border:2px solid var(--olive);border-radius:999px;color:var(--olive);font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+.ct-tabs a:hover{background:rgba(35,47,36,.08)}
+.ct-tabs a[aria-selected=true]{background:var(--olive);color:var(--bone)}
+.ct-pan > section:first-child{padding-top:clamp(22px,3vw,40px)}
+.ct-pan .bc-head,.ct-pan .rp-head{padding-top:0}
+.ct-pan .bc-head p{font-weight:300;font-size:clamp(1.1rem,1.5vw,1.3rem);max-width:36em}
 /* Borrowing calculator */
 /* ---------- Borrowing power calculator (bc-), mapped to the brand kit, mirrors the repayment calculator ---------- */
 .bc-head,.bc,.bc-note,.bc-bar{--bc-muted:#4d564e;--bc-panel:rgba(245,243,236,.85);--bc-pop-deep:#7f9a2e}
 .bc-head{max-width:46em;margin-bottom:clamp(24px,3vw,40px);padding-top:clamp(10px,2vw,30px)}
-.bc-head h1{font-size:clamp(2.4rem,5.2vw,4.4rem);color:var(--olive);margin-bottom:14px}
+.bc-head h2{font-size:clamp(2.4rem,5.2vw,4.4rem);color:var(--olive);margin-bottom:14px}
 .bc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);align-items:start}
 .bc-in{background:var(--bc-panel);border:2px solid var(--olive);border-radius:10px;padding:clamp(20px,2.4vw,30px)}
 .bc-f{margin-bottom:18px}
@@ -537,9 +547,9 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
 .hproof:hover .hq{color:var(--lime)}
 
 /* ---------- Repayment calculator (built in its own thread, mapped to the brand kit) ---------- */
-[data-page=repayments],.rp-bar{--green:var(--olive);--green-2:var(--olive);--cream:var(--alabaster);--sand:var(--bone);--muted:#4d564e;--pop:var(--lime);--pop-deep:#7f9a2e;--pop-soft:rgba(195,232,74,.35)}
+[data-ct=repayments],.rp-bar{--green:var(--olive);--green-2:var(--olive);--cream:var(--alabaster);--sand:var(--bone);--muted:#4d564e;--pop:var(--lime);--pop-deep:#7f9a2e;--pop-soft:rgba(195,232,74,.35)}
 .rp-head{max-width:46em;margin-bottom:clamp(24px,3vw,40px)}
-.rp-head h1{font-size:clamp(2.4rem,5.2vw,4.4rem);color:var(--green-2);margin-bottom:14px}
+.rp-head h2{font-size:clamp(2.4rem,5.2vw,4.4rem);color:var(--green-2);margin-bottom:14px}
 .rp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);align-items:start}
 .rp-in{background:rgba(245,243,236,.85);border:2px solid var(--green);border-radius:10px;padding:clamp(20px,2.4vw,30px)}
 .rp-f{margin-bottom:18px}
@@ -657,8 +667,7 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
       <a href="#next-home" data-nav="next-home">Next Home</a>
       <a href="#refinance" data-nav="refinance">Refinance</a>
       <a href="#something-else" data-nav="something-else">Something Else</a>
-      <a href="#calculator" data-nav="calculator">Borrowing</a>
-      <a href="#repayments" data-nav="repayments">Repayments</a>
+      <a href="#calculators" data-nav="calculators">Calculators</a>
       <a href="#about" data-nav="about">About</a>
       <a href="#contact" data-nav="contact">Contact</a>
       <div class="more" id="more"><button type="button" aria-expanded="false" aria-haspopup="true">More</button><div class="drop" id="drop"></div></div>
@@ -676,7 +685,7 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
     <a href="#next-home">Next Home</a>
     <a href="#refinance">Refinance</a>
     <a href="#something-else">Something Else</a>
-    <a href="#calculator">Borrowing Calculator</a>
+    <a href="#calculators">Calculators</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
     <a href="#contact" class="btn solid">Let's Chat</a>
@@ -1035,11 +1044,21 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
 </div>
 
 <!-- =================== CALCULATOR =================== -->
-<div class="page" data-page="calculator" data-title="Borrowing Power Calculator | Anarchy Finance">
+<div class="page" data-page="calculators" data-title="Mortgage Calculators | Anarchy Finance">
+  <section class="ct-top">
+    <div class="wrap">
+      <h1 class="ct-h">Mortgage calculators</h1>
+      <div class="ct-tabs" role="tablist" aria-label="Calculators">
+        <a href="#calculator" role="tab" data-ct="calculator">Borrowing power</a>
+        <a href="#repayments" role="tab" data-ct="repayments">Repayments</a>
+      </div>
+    </div>
+  </section>
+  <div class="ct-pan" data-ct="calculator" data-title="Borrowing Power Calculator | Anarchy Finance" role="tabpanel">
   <section>
     <div class="wrap">
       <div class="bc-head rv">
-        <h1>Borrowing power calculator</h1>
+        <h2>Borrowing power calculator</h2>
         <p>What could a lender actually lend you? We test your numbers the way lenders do, with their buffer rate, living cost benchmark and debt rules, so the answer is closer to the real thing.</p>
       </div>
 
@@ -1195,13 +1214,12 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
   </section>
 
   <section class="sec flat cta"><div class="wrap ctab rv"><div><h2>Want the real number?</h2><p class="sub thin">Let’s run it properly together.</p></div><div class="side"><div class="btns"><a href="#contact" class="btn lime">Let's Chat</a><a href="https://start.anarchyfinance.com.au" class="btn ghost-light">Start Online</a></div><p class="note">Every lender’s policy is different. We’ll look at your full situation.</p></div></div></section>
-</div>
-
-<div class="page" data-page="repayments" data-title="Repayment Calculator | Anarchy Finance">
+  </div>
+  <div class="ct-pan" data-ct="repayments" data-title="Repayment Calculator | Anarchy Finance" role="tabpanel" hidden>
   <section>
     <div class="wrap">
       <div class="rp-head rv">
-        <h1>Repayment calculator</h1>
+        <h2>Repayment calculator</h2>
         <p>See your repayments, then see how fast extra repayments and an offset can make the loan disappear.</p>
       </div>
 
@@ -1328,6 +1346,7 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
   </section>
 
   <section class="sec flat cta"><div class="wrap ctab rv"><div><h2>Want a sharper rate?</h2><p class="sub thin">Let’s look at your loan.</p></div><div class="side"><div class="btns"><a href="#contact" class="btn lime">Let's Chat</a><a href="https://start.anarchyfinance.com.au" class="btn ghost-light">Start Online</a></div><p class="note">No cost to you. We’re paid by the lender if you go ahead with a loan.</p></div></div></section>
+  </div>
 </div>
 
 <!-- =================== ABOUT =================== -->
@@ -1540,10 +1559,14 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   const pages = $$('.page');
   let pendingTab = null;
   function route(){
-    const id = (location.hash || '#home').slice(1).split('?')[0];
+    let id = (location.hash || '#home').slice(1).split('?')[0];
+    let tab = null;
+    if (id === 'calculator' || id === 'repayments'){ tab = id; id = 'calculators'; }
+    if (id === 'calculators' && !tab) tab = 'calculator';
     const page = pages.find(p => p.dataset.page === id) || pages[0];
     pages.forEach(p => p.classList.toggle('active', p === page));
     document.title = page.dataset.title;
+    if (tab){ page.querySelectorAll('.ct-pan').forEach(p => { p.hidden = p.dataset.ct !== tab; if (!p.hidden) document.title = p.dataset.title; }); page.querySelectorAll('.ct-tabs a').forEach(a => a.setAttribute('aria-selected', a.dataset.ct === tab)); }
     $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === page.dataset.page));
     if (typeof more !== 'undefined') more.classList.remove('open');
     window.scrollTo(0,0);
