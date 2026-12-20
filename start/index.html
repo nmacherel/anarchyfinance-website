@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let's map out what's possible | Anarchy Finance</title>
+<meta name="description" content="A few quick questions to map out your home loan options with Anarchy Finance, a boutique Central Coast mortgage broker.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/AF-RebelA-BlackOlive.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#232F24;
+  --green-2:#354036;
+  --cream:#F1EFE7;
+  --sand:#DBD5C7;
+  --muted:#4d564e;
+  --pop:#AEC95A;
+  --pop-soft:rgba(174,201,90,.35);
+  --error:#9b2c1f;
+  --head:"Syne", system-ui, sans-serif;
+  --body:"Raleway", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{min-height:100%;background:#EFECE3}
+html,body{min-height:100%}
+body{font-family:var(--body);background:linear-gradient(165deg,#F5F3EC 0%,#EFECE3 45%,#E7E2D6 100%);color:var(--green);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
+::selection{background:var(--pop);color:var(--green)}
+a{color:var(--green)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,48px)}
+.top img{height:28px;width:auto}
+.top a.exit{font-size:14px;font-weight:600;text-decoration:none;opacity:.75}
+.top a.exit:hover{opacity:1}
+.bar{height:4px;background:rgba(35,47,36,.1);margin:0 clamp(20px,4vw,48px);border-radius:4px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--green);border-radius:4px;transition:width .35s ease}
+main{flex:1;display:flex;justify-content:center;padding:clamp(28px,6vh,72px) clamp(20px,4vw,48px) 48px}
+.step{width:100%;max-width:620px;animation:in .3s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step{animation:none}.bar span{transition:none}}
+.eyebrow{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(28px,4.6vw,42px);line-height:1.12;letter-spacing:-.01em;margin-bottom:14px}
+h1:focus{outline:none}
+.lede{color:var(--muted);margin-bottom:26px;max-width:52ch}
+.lede p+p{margin-top:10px}
+.lede ul{margin:10px 0 0 20px}
+.opts{display:grid;gap:10px;margin-bottom:22px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;font-weight:600;color:var(--green);background:rgba(255,255,255,.55);border:1.5px solid rgba(35,47,36,.22);border-radius:12px;padding:15px 18px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--green);background:#fff}
+.opt:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+.opt[aria-pressed="true"]{border-color:var(--green);background:var(--pop-soft)}
+.opt .k{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;border:1.5px solid rgba(35,47,36,.3);font-size:13px;font-weight:700}
+.opt[aria-pressed="true"] .k{background:var(--green);color:var(--cream);border-color:var(--green)}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.field .opt-note{font-weight:500;color:var(--muted)}
+.field input[type=text],.field input[type=email],.field input[type=tel]{width:100%;font:inherit;color:var(--green);background:#fff;border:1.5px solid rgba(35,47,36,.25);border-radius:10px;padding:13px 14px}
+.field input:focus{outline:3px solid var(--pop);outline-offset:1px;border-color:var(--green)}
+.field input[aria-invalid="true"]{border-color:var(--error)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.row{grid-template-columns:1fr}}
+.checks{display:flex;gap:20px;flex-wrap:wrap}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer}
+.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--green);flex:none}
+.notice{font-size:14px;color:var(--muted);background:rgba(255,255,255,.5);border:1px solid rgba(35,47,36,.15);border-radius:10px;padding:14px 16px;margin:6px 0 14px}
+.err{color:var(--error);font-size:14px;font-weight:600;margin-top:6px;min-height:0}
+.err:empty{display:none}
+.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px}
+.btn{font:inherit;font-weight:700;font-size:16px;color:var(--cream);background:var(--green);border:0;border-radius:999px;padding:15px 30px;cursor:pointer;min-width:200px;transition:background .15s,transform .15s}
+.btn:hover{background:var(--green-2);transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.btn[disabled]{opacity:.6;cursor:progress;transform:none}
+.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.back{font:inherit;font-weight:600;font-size:15px;background:none;border:0;color:var(--muted);cursor:pointer;padding:6px 2px}
+.back:hover{color:var(--green)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cal{width:100%;height:1150px;border:0;border-radius:12px;background:#fff;margin:6px 0 16px}
+.foot{font-size:12.5px;color:var(--muted);text-align:center;padding:24px clamp(20px,4vw,48px) 30px;line-height:1.5}
+.foot a{color:inherit}
+.hide{display:none!important}
+.small-note{font-size:13px;color:var(--muted);margin-top:18px;max-width:52ch}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="https://anarchyfinance.com.au/" aria-label="Anarchy Finance home"><img src="assets/AF-Wordmark-BlackOlive.svg" alt="Anarchy Finance"></a>
+  <a class="exit" href="https://anarchyfinance.com.au/">Back to site</a>
+</header>
+<div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+<main><div id="app" aria-live="polite"></div></main>
+<footer class="foot">
+  Anarchy Finance · Credit Representative 566410 authorised under Australian Credit Licence 389328 · ABN 74684223309<br>
+  General information only. It doesn't take your objectives, financial situation or needs into account. · <a href="https://anarchyfinance.com.au/#legal">Privacy policy</a>
+</footer>
+
+<script>
+/* ===== Settings ===== */
+// Paste the Apps Script web app URL here after deploying it (see start/apps-script/SETUP.md).
+const SUBMIT_URL = '';
+const BOOKING_URL = 'https://calendar.app.google/z8genJuddNBszRd77';
+const PRIVACY_URL = 'https://anarchyfinance.com.au/#legal';
+const CONSENT_VERSION = '2026-12-20';
+// Add ?test=1 to the page URL to walk the funnel without sending anything.
+const TEST_MODE = new URLSearchParams(location.search).has('test');
+
+/* ===== Steps =====
+   Each step: kind (choice | text | info | contact | book | done), copy, and next(answers) -> step id.
+   {name} in copy becomes the person's first name. */
+const A = {}; // answers, keyed by step id
+const isNext = () => A.goal === 'Upgrade my current home' || A.goal === 'Buy an investment property';
+
+const STEPS = {
+  goal: {
+    kind:'choice', p:5, eyebrow:"Let's map out what's actually possible for you",
+    title:'What are you looking to do?',
+    lede:'No wrong answers, this just helps us point you in the right direction.',
+    note:"Your answers are saved as you go so we can improve this page. Your contact details are only sent if you choose to submit them.",
+    options:['Buy my first home','Upgrade my current home','Buy an investment property','Refinance my existing home loan','Just exploring what\u2019s possible'],
+    next:() => 'first_name'
+  },
+  first_name: {
+    kind:'text', p:10, title:'What should we call you?',
+    lede:"Let's make this about you. A big life event should be personalised to your goals and situation.",
+    label:'First name', autocomplete:'given-name', optional:true,
+    next:() => ({'Refinance my existing home loan':'refi_reason','Buy my first home':'fhb_welcome','Just exploring what\u2019s possible':'perfect_place'})[A.goal] || 'next_welcome'
+  },
+
+  /* ----- Refinance path ----- */
+  refi_reason: {
+    kind:'choice', p:25, eyebrow:'Nice to meet you{, name}', title:"What's the main reason you're considering refinancing?",
+    lede:"Let's see if your loan is still working for you. A couple of quick questions and we'll point you in the right direction.",
+    options:['Reduce my repayments','Access equity','Debt consolidation','Fixed rate ending','Better features / service','Not sure'],
+    next:() => 'refi_owe'
+  },
+  refi_owe: {
+    kind:'choice', p:40, title:'Approximately how much do you currently owe on your mortgage?',
+    options:['Under $300k','$300k-$500k','$500k-$750k','$750k-$1M','$1M+'], next:() => 'refi_use'
+  },
+  refi_use: {
+    kind:'choice', p:55, title:'Is the property owner occupied or investment?',
+    options:['Owner occupied','Investment','Both'], next:() => 'refi_timing'
+  },
+  refi_timing: {
+    kind:'choice', p:70, title:'How soon are you looking to refinance?',
+    options:['ASAP','Next 3 months','Next 6 months','Just exploring'], next:() => 'refi_worth'
+  },
+  refi_worth: {
+    kind:'info', p:80, title:"Looks like it's worth having a conversation.",
+    lede:["Based on what you've told us, we can assess whether there may be opportunities to improve your current loan structure or help you achieve your goals.","The next step is a quick strategy call."],
+    next:() => 'contact'
+  },
+
+  /* ----- Buying paths ----- */
+  fhb_welcome: {
+    kind:'info', p:15, title:"Nice to meet you{, name}. You're exactly who we built this for.",
+    lede:["Buying your first home can feel overwhelming. Between deposits, borrowing power, grants, lender policies and all the conflicting advice online, it's hard to know where to start.","The good news is you're not expected to figure it all out yourself. Let's get a clearer picture of where you're at."],
+    next:() => 'timeline'
+  },
+  next_welcome: {
+    kind:'info', p:15,
+    title:() => A.goal === 'Buy an investment property' ? "Nice to meet you{, name}. Let's build this the right way." : "Nice to meet you{, name}. Let's plan your next move.",
+    lede:() => A.goal === 'Buy an investment property'
+      ? ["The right loan structure matters as much as the right property, especially if this is the first of a few.","A few quick questions and we'll get a clearer picture of what's possible."]
+      : ["Upgrading usually means juggling equity, a sale and a purchase at the same time.","A few quick questions and we'll get a clearer picture of what's possible."],
+    next:() => 'timeline'
+  },
+  perfect_place: {
+    kind:'info', p:25, title:"You're actually in the perfect place to start{, name}.",
+    lede:["Most people don't speak to a broker because they think they need all their ducks in a row first.","Understanding your options early often makes the whole process easier, and can save you months heading in the wrong direction. Let's see where you're at."],
+    next:() => 'deposit'
+  },
+  timeline: {
+    kind:'choice', p:22, eyebrow:'Timeline', title:'{Name, }when are you hoping to buy?',
+    lede:'This helps us understand how quickly we should map out your options.',
+    options:['0-3 Months','3-6 Months','6-12 Months','Just researching for now'],
+    next:() => A.timeline === 'Just researching for now' ? 'perfect_place' : 'deposit'
+  },
+  deposit: {
+    kind:'choice', p:32, eyebrow:'Deposit',
+    title:() => isNext() ? 'Roughly how much do you have for a deposit, including any equity?' : 'Roughly how much do you currently have saved for a deposit?',
+    lede:() => isNext() ? "Savings plus usable equity in property you already own. A rough range is perfect." : "Doesn't need to be exact, just a rough range is perfect.",
+    options:['Under $10,000','$10,000 to $30,000','$30,000 to $50,000','$50,000 - $100,000','$100,000+'],
+    next:() => A.deposit === 'Under $10,000' ? 'small_deposit' : 'income'
+  },
+  small_deposit: {
+    kind:'info', p:38, title:"You don't need a massive deposit to start planning.",
+    lede:["Many buyers begin by understanding what they'll need before they have the full deposit saved.","Knowing your target early can make saving and planning much easier."],
+    next:() => 'income'
+  },
+  income: {
+    kind:'choice', p:45, eyebrow:'Income', title:"What's your approximate household income?",
+    lede:'This helps us estimate borrowing capacity ranges.',
+    options:['Under $70,000','$70,000 - $120,000','$120,000 - $180,000','$180,000 - $250,000','$250,000+'],
+    next:() => 'employment'
+  },
+  employment: {
+    kind:'choice', p:55, eyebrow:'Employment', title:'What best describes your employment situation?',
+    lede:'Different employment types just change how lenders assess your situation, nothing good or bad here.',
+    options:['Full-time / Part-time','Casual','Self-employed','Multiple income sources'],
+    next:() => ({Casual:'casual_info','Self-employed':'self_info'})[A.employment] || 'debts'
+  },
+  casual_info: {
+    kind:'info', p:60, title:'Casual income can absolutely be used.',
+    lede:["Most lenders accept casual income. They just need slightly different employment history and assess the income at different levels.","That's why speaking to a broker who understands your options really matters."],
+    next:() => 'debts'
+  },
+  self_info: {
+    kind:'info', p:60, title:'Being self-employed can actually have some advantages.',
+    lede:["The process can be a little different, but we work with self-employed borrowers every day.","The key is knowing which lenders are likely to be a good fit and what information they'll want to see."],
+    next:() => 'debts'
+  },
+  debts: {
+    kind:'choice', p:66, eyebrow:'Existing debts', title:'Do you currently have any debts?',
+    lede:'This helps us avoid surprises when structuring your borrowing options.',
+    options:['None','Credit card','Personal loan / car loan','HECS / HELP','Multiple debts'],
+    next:() => 'property_type'
+  },
+  property_type: {
+    kind:'choice', p:72, eyebrow:'Property goal', title:'What type of property are you aiming for?',
+    lede:"Totally fine if you're not sure yet.",
+    options:['Apartment / Unit','House','Townhouse','Not sure yet'],
+    next:() => A.property_type === 'Not sure yet' ? 'help_info' : 'budget'
+  },
+  budget: {
+    kind:'choice', p:78, eyebrow:'Budget expectation', title:'What price range are you looking at?',
+    lede:"We'll compare this against your borrowing capacity and show you what's realistic.",
+    options:['Under $600,000','$600,000 - $900,000','$900,000 - $1.2m','$1.2m+','Not sure'],
+    next:() => A.budget === 'Not sure' ? 'help_info' : 'nice_work'
+  },
+  help_info: {
+    kind:'info', p:80, title:"That's what we're here to help with.",
+    lede:["Not knowing exactly what type of property and budget you can realistically afford is completely normal.","We'll help you understand what's realistic before you spend weekends inspecting properties."],
+    next:() => 'nice_work'
+  },
+  nice_work: {
+    kind:'info', p:84, title:"Nice work{, name}. We've got enough to start mapping your options.",
+    lede:["Most people spend months trying to figure this out on their own before speaking with someone.","The next step is getting the details we need to prepare for your strategy session."],
+    next:() => 'contact'
+  },
+
+  /* ----- Shared ending ----- */
+  contact: {
+    kind:'contact', p:90, title:"Let's get your next step ready.",
+    lede:"We'll organise your strategy session so we can walk through everything properly with you.",
+    next:() => 'book'
+  },
+  book: {
+    kind:'book', p:96, title:'Pick a time for your strategy call.',
+    lede:["On this call, we'll go through:"],
+    list:['What you may be able to borrow','What lenders are likely to say in your situation','Any grants or schemes you might be eligible for','The path forward based on your goals'],
+    after:'No pressure, just clarity so you can make informed decisions.',
+    next:() => 'done'
+  },
+  done: {
+    kind:'done', p:100, title:"You're all set{, name}.",
+    lede:() => [A.booking === 'contact_me' ? "We'll be in touch soon to chat through your options." : "Your strategy session is booked. A confirmation email is on its way with the details.", "Follow along on Instagram for more tips: @anarchyfinance"]
+  }
+};
+
+/* ===== Engine ===== */
+const app = document.getElementById('app');
+const barFill = document.querySelector('.bar span');
+const barEl = document.querySelector('.bar');
+const trail = [];
+let current = 'goal';
+let submitted = false;
+const startedAt = Date.now();
+const SESSION = (() => {
+  try {
+    let id = sessionStorage.getItem('af_funnel_session');
+    if (!id){ id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)); sessionStorage.setItem('af_funnel_session', id); }
+    return id;
+  } catch (e) { return String(Date.now()) + Math.random().toString(16).slice(2); }
+})();
+const ANSWER_KEYS = ['goal','first_name','refi_reason','refi_owe','refi_use','refi_timing','timeline','deposit','income','employment','debts','property_type','budget'];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val = v => typeof v === 'function' ? v() : v;
+function fill(text){
+  const n = (A.first_name || '').trim();
+  return esc(text)
+    .replace('{, name}', n ? ', ' + esc(n) : '')
+    .replace('{Name, }', n ? 'So ' + esc(n) + ', ' : 'So, ');
+}
+function ledeHtml(l){
+  if (!l) return '';
+  const arr = Array.isArray(l) ? l : [l];
+  return '<div class="lede">' + arr.map(p => '<p>' + fill(p) + '</p>').join('') + '</div>';
+}
+function setProgress(p){
+  barFill.style.width = p + '%';
+  barEl.setAttribute('aria-valuenow', p);
+}
+function backBtn(){
+  return trail.length && !submitted ? '<button type="button" class="back" data-back>\u2190 Back</button>' : '';
+}
+
+function render(){
+  const s = STEPS[current];
+  setProgress(s.p);
+  let h = '<section class="step">';
+  if (s.eyebrow) h += '<div class="eyebrow">' + fill(val(s.eyebrow)) + '</div>';
+  h += '<h1 tabindex="-1">' + fill(val(s.title)) + '</h1>';
+  h += ledeHtml(val(s.lede));
+
+  if (s.kind === 'choice'){
+    h += '<div class="opts" role="group" aria-label="' + esc(val(s.title)) + '">';
+    s.options.forEach((o, i) => {
+      h += '<button type="button" class="opt" data-opt="' + esc(o) + '" aria-pressed="' + (A[current] === o) + '"><span class="k">' + String.fromCharCode(65 + i) + '</span>' + esc(o) + '</button>';
+    });
+    h += '</div><div class="actions">' + backBtn() + '</div>';
+    if (s.note) h += '<p class="small-note">' + esc(s.note) + '</p>';
+  }
+  else if (s.kind === 'text'){
+    h += '<form data-form novalidate><div class="field"><label for="f">' + esc(s.label) + (s.optional ? ' <span class="opt-note">(optional)</span>' : '') + '</label>'
+       + '<input id="f" type="text" autocomplete="' + s.autocomplete + '" maxlength="60" value="' + esc(A[current] || '') + '"></div>'
+       + '<div class="actions"><button class="btn" type="submit">Next</button>' + backBtn() + '</div></form>';
+  }
+  else if (s.kind === 'info'){
+    h += '<div class="actions"><button type="button" class="btn" data-next>Continue</button>' + backBtn() + '</div>';
+  }
+  else if (s.kind === 'contact'){
+    h += contactForm();
+  }
+  else if (s.kind === 'book'){
+    h += '<ul class="lede" style="margin:-14px 0 14px 20px">' + s.list.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>';
+    h += '<p class="lede" style="margin-bottom:16px">' + esc(s.after) + '</p>';
+    h += '<iframe class="cal" src="' + esc(BOOKING_URL) + '" title="Book your strategy call" loading="lazy"></iframe>';
+    h += '<p class="lede" style="margin-bottom:12px"><a href="' + esc(BOOKING_URL) + '" target="_blank" rel="noopener">Calendar not loading? Open it in a new tab.</a></p>';
+    h += '<div class="actions"><button type="button" class="btn" data-book="booked">I\u2019ve booked a time</button><button type="button" class="btn ghost" data-book="contact_me">Just contact me instead</button></div>';
+  }
+  else if (s.kind === 'done'){
+    h += '<div class="actions"><a class="btn" style="text-decoration:none;display:inline-block;text-align:center" href="https://anarchyfinance.com.au/">Back to the website</a>'
+       + '<a href="https://www.instagram.com/anarchyfinance/" target="_blank" rel="noopener">Instagram</a></div>';
+  }
+  h += '</section>';
+  app.innerHTML = h;
+  wire(s);
+  const focusEl = app.querySelector(s.kind === 'text' ? 'input' : 'h1');
+  if (focusEl) focusEl.focus({preventScroll:true});
+  window.scrollTo({top:0});
+}
+
+function contactForm(){
+  const needName = !(A.first_name || '').trim();
+  return '<form data-contact novalidate>'
+    + '<div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>'
+    + '<div class="row">'
+    + (needName ? field('c_first','First name','text','given-name') : '')
+    + field('c_last','Surname','text','family-name')
+    + '</div>'
+    + '<div class="row">' + field('c_email','Email','email','email') + field('c_phone','Mobile','tel','tel') + '</div>'
+    + '<div class="field"><span style="display:block;font-weight:600;font-size:15px;margin-bottom:6px">How should we reach you?</span><div class="checks">'
+    + '<label class="check"><input type="checkbox" id="c_text"' + (A.contact_text ? ' checked' : '') + '> Text</label>'
+    + '<label class="check"><input type="checkbox" id="c_call"' + (A.contact_call ? ' checked' : '') + '> Call</label>'
+    + '</div><div class="err" id="c_pref_err"></div></div>'
+    + '<div class="notice"><strong>Your privacy.</strong> Anarchy Finance collects your answers and the details in this form so we can contact you about your enquiry and prepare for your strategy session. It is stored securely in our business Google account. If you don\u2019t provide it, we can\u2019t follow up with you. Our <a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">privacy policy</a> explains how we handle your information, how you can access or correct it, and how to make a complaint.</div>'
+    + '<div class="field"><label class="check"><input type="checkbox" id="c_consent"' + (A.consent ? ' checked' : '') + '> <span>I agree to Anarchy Finance collecting and using my information as described above, and contacting me about my enquiry.</span></label><div class="err" id="c_consent_err"></div></div>'
+    + '<div class="err" id="c_submit_err" role="alert"></div>'
+    + '<div class="actions"><button class="btn" type="submit">Unlock my options</button>' + backBtn() + '</div>'
+    + '</form>';
+}
+function field(id, label, type, ac){
+  const key = {c_first:'first_name',c_last:'surname',c_email:'email',c_phone:'phone'}[id];
+  return '<div class="field"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + type + '" autocomplete="' + ac + '" maxlength="' + (type === 'email' ? 120 : 60) + '" value="' + esc(A[key] || '') + '"><div class="err" id="' + id + '_err"></div></div>';
+}
+
+function go(id){ trail.push(current); current = id; render(); if (!submitted) trackProgress(); }
+
+// Saves answers so far (never contact details) so drop-offs can be reviewed. Fire and forget.
+function trackProgress(){
+  if (TEST_MODE || !SUBMIT_URL) return;
+  const data = Object.assign({ type:'progress', session:SESSION, step:current, path:trail.concat(current).join(' > ') }, tracking());
+  ANSWER_KEYS.forEach(k => data[k] = A[k] || '');
+  fetch(SUBMIT_URL, { method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data) }).catch(() => {});
+}
+function tracking(){
+  const q = new URLSearchParams(location.search), out = {};
+  ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','src'].forEach(k => { if (q.get(k)) out[k] = q.get(k).slice(0, 200); });
+  out.referrer = document.referrer.slice(0, 300);
+  return out;
+}
+
+function wire(s){
+  app.querySelectorAll('[data-opt]').forEach(b => b.addEventListener('click', () => { A[current] = b.dataset.opt; go(s.next()); }));
+  const nx = app.querySelector('[data-next]');
+  if (nx) nx.addEventListener('click', () => go(s.next()));
+  app.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => {
+    A.booking = b.dataset.book;
+    if (!TEST_MODE && SUBMIT_URL) fetch(SUBMIT_URL, { method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({ type:'booking', session:SESSION, booking:A.booking }) }).catch(() => {});
+    go(s.next());
+  }));
+  const bk = app.querySelector('[data-back]');
+  if (bk) bk.addEventListener('click', () => { current = trail.pop(); render(); });
+  const tf = app.querySelector('[data-form]');
+  if (tf) tf.addEventListener('submit', e => { e.preventDefault(); A[current] = tf.querySelector('input').value.trim(); go(s.next()); });
+  const cf = app.querySelector('[data-contact]');
+  if (cf) cf.addEventListener('submit', e => { e.preventDefault(); submitContact(cf, s); });
+}
+
+// Keyboard shortcut: A, B, C... picks an option on choice steps.
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const btns = app.querySelectorAll('[data-opt]');
+  const i = e.key.toUpperCase().charCodeAt(0) - 65;
+  if (e.key.length === 1 && i >= 0 && i < btns.length) btns[i].click();
+});
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function setErr(id, msg){
+  const el = document.getElementById(id + '_err'); if (el) el.textContent = msg || '';
+  const inp = document.getElementById(id); if (inp && inp.tagName === 'INPUT' && inp.type !== 'checkbox') inp.setAttribute('aria-invalid', msg ? 'true' : 'false');
+}
+
+async function submitContact(form, s){
+  const get = id => (document.getElementById(id) || {}).value;
+  if (document.getElementById('c_first')) A.first_name = get('c_first').trim();
+  A.surname = get('c_last').trim();
+  A.email = get('c_email').trim();
+  A.phone = get('c_phone').trim();
+  A.contact_text = document.getElementById('c_text').checked;
+  A.contact_call = document.getElementById('c_call').checked;
+  A.consent = document.getElementById('c_consent').checked;
+
+  let bad = null;
+  const check = (id, ok, msg) => { setErr(id, ok ? '' : msg); if (!ok && !bad) bad = id; };
+  if (document.getElementById('c_first')) check('c_first', A.first_name.length > 0, 'Please add your first name.');
+  check('c_last', A.surname.length > 0, 'Please add your surname.');
+  check('c_email', EMAIL_RE.test(A.email), 'Please check your email address.');
+  check('c_phone', A.phone.replace(/\D/g, '').length >= 8, 'Please add a phone number we can reach you on.');
+  check('c_pref', A.contact_text || A.contact_call, 'Pick text, call or both.');
+  check('c_consent', A.consent, 'Please tick the box so we can contact you.');
+  if (bad){ const el = document.getElementById(bad === 'c_pref' ? 'c_text' : bad); if (el) el.focus(); return; }
+
+  const btn = form.querySelector('.btn');
+  btn.disabled = true; btn.textContent = 'Sending\u2026';
+  setErr('c_submit', '');
+  try {
+    await send(payload());
+    submitted = true;
+    go(s.next());
+  } catch (err) {
+    btn.disabled = false; btn.textContent = 'Unlock my options';
+    setErr('c_submit', 'Sorry, that didn\u2019t send. Please try again, or call 0490 705 204 or email nic@anarchyfinance.com.au.');
+    console.error(err);
+  }
+}
+
+function payload(){
+  const out = { type:'lead', session:SESSION, website: (document.getElementById('website') || {}).value || '', elapsed_ms: Date.now() - startedAt, consent_version: CONSENT_VERSION };
+  ANSWER_KEYS.concat(['surname','email','phone']).forEach(k => out[k] = A[k] || '');
+  out.contact_pref = [A.contact_text && 'Text', A.contact_call && 'Call'].filter(Boolean).join(' + ');
+  out.consent = A.consent === true;
+  out.path = trail.concat(current).join(' > ');
+  return Object.assign(out, tracking());
+}
+
+async function send(data){
+  if (TEST_MODE){ console.info('[test mode] not sent:', data); return; }
+  if (!SUBMIT_URL) throw new Error('SUBMIT_URL is not set');
+  // text/plain keeps this a "simple" request so the browser doesn't need a CORS preflight.
+  const res = await fetch(SUBMIT_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data) });
+  const json = await res.json();
+  if (!json.ok) throw new Error(json.error || 'Submission failed');
+}
+
+render();
+</script>
+</body>
+</html>
