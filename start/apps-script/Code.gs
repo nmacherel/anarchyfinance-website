@@ -50,6 +50,7 @@ const CHECKLIST_COLUMNS = [
   ['received_at', 'Received'],
   ['first_name', 'First name'],
   ['email', 'Email'],
+  ['phone', 'Phone'],
   ['marketing_consent', 'Marketing consent'],
   ['sent', 'Checklist emailed'],
 ].concat(TRACKING_COLUMNS);
@@ -214,6 +215,8 @@ function saveChecklist(d) {
   if (looksLikeSpam(d)) return reply({ ok: true });
   const email = clean(d.email);
   if (!validEmail(email)) return reply({ ok: false, error: 'invalid_email' });
+  const phone = clean(d.phone);
+  if (phone.replace(/\D/g, '').length < 8) return reply({ ok: false, error: 'invalid_phone' });
   if (recentlySeen('checklist_', email)) return reply({ ok: true });
   const first = clean(d.first_name);
   let sent = 'No';
@@ -240,7 +243,7 @@ function saveChecklist(d) {
   MailApp.sendEmail({
     to: NOTIFY_EMAIL,
     subject: 'Checklist download: ' + (first || email),
-    body: 'Name: ' + first + '\nEmail: ' + email + '\nMarketing consent: ' + row[3] + '\nChecklist emailed: ' + sent
+    body: 'Name: ' + first + '\nEmail: ' + email + '\nPhone: ' + phone + '\nMarketing consent: ' + row[4] + '\nChecklist emailed: ' + sent
       + (sent === 'No' ? '\n\nCHECKLIST_FILE_ID is not set in the script, so the PDF was not sent. Please send it manually.' : ''),
   });
   return reply({ ok: true });
