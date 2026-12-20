@@ -67,6 +67,9 @@ const CALCULATOR_COLUMNS = [
   ['first_home_buyer', 'First home buyer'],
   ['purpose', 'Purpose'],
   ['savings', 'Savings'],
+  ['repayment', 'Monthly repayment'],
+  ['total_loan', 'Total loan'],
+  ['lvr', 'LVR %'],
 ].concat(TRACKING_COLUMNS);
 
 const CHECKLIST_COLUMNS = [
@@ -287,6 +290,10 @@ function saveCalculator(d) {
     borrowing: num(d.borrowing), range_low: num(d.range_low), range_high: num(d.range_high),
     price: num(d.price), rate: num(d.rate), applicants: num(d.applicants), dependants: num(d.dependants),
     savings: num(d.savings),
+    term: num(d.term), repayment: num(d.repayment), assess_rate: num(d.assess_rate), comparison_rate: num(d.comparison_rate),
+    stamp_duty: num(d.stamp_duty), lmi: num(d.lmi), total_loan: num(d.total_loan), lvr: num(d.lvr),
+    net_monthly: num(d.net_monthly), living_monthly: num(d.living_monthly), commitments_monthly: num(d.commitments_monthly),
+    test_repayment: num(d.test_repayment), repay_up_0_5: num(d.repay_up_0_5), repay_up_1: num(d.repay_up_1), repay_up_2: num(d.repay_up_2),
     first_home_buyer: d.first_home_buyer === true ? 'Yes' : 'No',
     purpose: d.purpose === 'Invest' ? 'Invest' : 'Live in',
   };
@@ -309,7 +316,7 @@ function saveCalculator(d) {
     marketing_consent: d.marketing_consent === true ? 'Yes' : 'No',
     borrowing: f.borrowing, range_low: f.range_low, range_high: f.range_high, price: f.price, rate: f.rate,
     applicants: f.applicants, dependants: f.dependants, first_home_buyer: f.first_home_buyer,
-    purpose: f.purpose, savings: f.savings,
+    purpose: f.purpose, savings: f.savings, repayment: f.repayment, total_loan: f.total_loan, lvr: f.lvr,
   });
   withLock(function () { getSheet(CALCULATOR_SHEET_NAME, CALCULATOR_COLUMNS).appendRow(row); });
 
@@ -330,25 +337,87 @@ function money(n) {
 
 function calculatorPdf(f) {
   const esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  const line = function (k, v) { return '<tr><td>' + k + '</td><td><b>' + esc(v) + '</b></td></tr>'; };
-  const html = '<html><body style="font-family:Arial,sans-serif;color:#232F24;padding:32px">'
-    + '<div style="font-size:22px;font-weight:bold;letter-spacing:2px">ANARCHY FINANCE</div>'
-    + '<h1 style="font-size:26px;margin:28px 0 6px">Your borrowing power snapshot</h1>'
-    + '<p style="color:#4d564e">Prepared for ' + esc(f.first_name || 'you') + ' on ' + Utilities.formatDate(new Date(), 'Australia/Sydney', 'd MMMM yyyy') + '</p>'
-    + '<div style="background:#F1EFE7;border-radius:10px;padding:20px;margin:20px 0"><div style="color:#4d564e">Estimated borrowing power</div>'
-    + '<div style="font-size:34px;font-weight:bold">' + money(f.borrowing) + '</div>'
-    + (f.range_low !== '' && f.range_high !== '' ? '<div style="color:#4d564e">Likely range ' + money(f.range_low) + ' to ' + money(f.range_high) + '</div>' : '')
-    + '</div><table style="width:100%;border-collapse:collapse;font-size:14px" cellpadding="8">'
-    + line('Purchase price', money(f.price)) + line('Savings', money(f.savings))
-    + line('Interest rate used', f.rate === '' ? '-' : f.rate + '%') + line('Applicants', f.applicants)
-    + line('Dependants', f.dependants) + line('First home buyer', f.first_home_buyer) + line('Purpose', f.purpose)
-    + '</table>'
-    + '<p style="margin-top:28px">Want to know what\'s actually possible? Book a free chat at <b>anarchyfinance.com.au/start</b></p>'
-    + '<p style="font-size:10px;color:#4d564e;margin-top:40px">This is an estimate based on the figures you entered and general assumptions. It is not a loan approval or an offer of credit, '
-    + 'and it doesn\'t take your full objectives, financial situation or needs into account. Lenders assess applications differently. '
-    + 'Anarchy Finance, Credit Representative 566410 authorised under Australian Credit Licence 389328, ABN 74684223309.</p>'
+  const has = function (v) { return v !== '' && v !== undefined; };
+  const pct = function (v) { return has(v) ? (Math.round(v * 100) / 100) + '%' : ''; };
+  const pm = function (v) { return has(v) ? money(v) + ' / month' : ''; };
+  // A table of [label, value] rows; rows with no value are left out, and an empty table is dropped.
+  const table = function (title, rows, intro, after) {
+    rows = rows.filter(function (r) { return r[1] !== '' && r[1] !== '-'; });
+    if (!rows.length) return '';
+    return '<h2>' + title + '</h2>' + (intro ? '<p class="m">' + intro + '</p>' : '')
+      + '<table>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="v">' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>'
+      + (after ? '<p class="m s">' + after + '</p>' : '');
+  };
+  const term = has(f.term) ? f.term + ' years' : '';
+  // Use the page's test-rate repayment if sent, otherwise work it out here.
+  const testRepay = has(f.test_repayment) ? f.test_repayment
+    : has(f.assess_rate) ? repayAt(has(f.total_loan) ? f.total_loan : f.borrowing, f.assess_rate, f.term || 30) : '';
+  const leftOver = has(f.net_monthly) && has(f.living_monthly) && has(f.commitments_monthly) && testRepay !== ''
+    ? f.net_monthly - f.living_monthly - f.commitments_monthly - testRepay : '';
+  const css = 'body{font-family:Arial,sans-serif;color:#232F24;padding:28px;font-size:13px}h2{font-size:16px;margin:26px 0 8px}'
+    + 'table{width:100%;border-collapse:collapse}td{padding:6px 8px;border-bottom:1px solid #E4DFD3}td.v{text-align:right;font-weight:bold}'
+    + '.m{color:#4d564e}.s{font-size:11px}.hero{background:#F1EFE7;border-radius:10px;padding:20px;margin:18px 0}';
+
+  const html = '<html><head><style>' + css + '</style></head><body>'
+    + '<div style="font-size:20px;font-weight:bold;letter-spacing:2px">ANARCHY FINANCE</div>'
+    + '<div class="m">Borrowing power snapshot · ' + Utilities.formatDate(new Date(), 'Australia/Sydney', 'd MMMM yyyy')
+    + (f.first_name ? ' · Prepared for ' + esc(f.first_name) : '') + '</div>'
+    + '<div class="hero"><div class="m">You could borrow around</div><div style="font-size:34px;font-weight:bold">' + money(f.borrowing) + '</div>'
+    + (has(f.range_low) && has(f.range_high) ? '<div class="m">Across our panel this usually sits between ' + money(f.range_low) + ' and ' + money(f.range_high) + '.</div>' : '')
+    + '</div>'
+    + table('The headline numbers', [
+        ['Estimated borrowing power', money(f.borrowing)],
+        ['Repayments' + (has(f.rate) ? ' at ' + pct(f.rate) : '') + (term ? ' over ' + term : ''), pm(f.repayment)],
+        ['Rate lenders test you at', pct(f.assess_rate)],
+        ['Comparison rate* ($150,000 over 25 years)', pct(f.comparison_rate)],
+      ])
+    + table('Your property budget', [
+        ['Purchase price', has(f.price) ? money(f.price) : ''],
+        ['Stamp duty' + (f.first_home_buyer === 'Yes' ? ' (first home buyer)' : ''), has(f.stamp_duty) ? money(f.stamp_duty) : ''],
+        ['Your savings', has(f.savings) ? money(f.savings) : ''],
+        ['Lenders mortgage insurance', has(f.lmi) ? money(f.lmi) : ''],
+        ['Total loan', has(f.total_loan) ? money(f.total_loan) : ''],
+        ['Loan to value ratio', pct(f.lvr)],
+      ])
+    + table('How a lender sees your month', [
+        ['Take-home pay (after tax)', has(f.net_monthly) ? money(f.net_monthly) : ''],
+        ['Living costs', has(f.living_monthly) ? '-' + money(f.living_monthly) : ''],
+        ['Existing debts, cards and HECS/HELP', has(f.commitments_monthly) ? '-' + money(f.commitments_monthly) : ''],
+        ['New loan at the test rate', testRepay !== '' ? '-' + money(testRepay) : ''],
+        ['Left over', leftOver !== '' ? (leftOver < 0 ? '-' + money(-leftOver) : money(leftOver)) : ''],
+      ], has(f.assess_rate) ? 'Lenders test the new loan at a higher rate than you\'ll pay, to check you could cope if rates rise. This is your month at the test rate of ' + pct(f.assess_rate) + '.' : '')
+    + table('If rates rise', [
+        ['Today' + (has(f.rate) ? ' (' + pct(f.rate) + ')' : ''), pm(f.repayment)],
+        ['Up 0.5%' + (has(f.rate) ? ' (to ' + pct(f.rate + 0.5) + ')' : ''), pm(f.repay_up_0_5)],
+        ['Up 1.0%' + (has(f.rate) ? ' (to ' + pct(f.rate + 1) + ')' : ''), pm(f.repay_up_1)],
+        ['Up 2.0%' + (has(f.rate) ? ' (to ' + pct(f.rate + 2) + ')' : ''), pm(f.repay_up_2)],
+      ])
+    + table('What you told us', [
+        ['Applicants', has(f.applicants) ? String(f.applicants) : ''],
+        ['Dependants', has(f.dependants) ? String(f.dependants) : ''],
+        ['Buying to', f.purpose],
+        ['First home buyer', f.first_home_buyer],
+      ])
+    + '<h2>Your next steps</h2><ol>'
+    + '<li>Have a free chat with us. We\'ll check your numbers against the lenders on our panel, not just one bank\'s rules.</li>'
+    + '<li>Gather your documents: two recent payslips (or two years of tax returns if you\'re self-employed), three months of bank and savings statements, statements for any cards or loans, and photo ID.</li>'
+    + '<li>Get pre-approval, so you know your real budget before you make an offer.</li></ol>'
+    + '<p>Book a time at <b>anarchyfinance.com.au/start</b> or just reply to this email. No obligation and no hard sell.</p>'
+    + '<h2>Important information</h2>'
+    + '<p class="m s">This is an estimate only, not a quote, pre-approval or credit advice. It is based on the figures you entered and general assumptions, '
+    + 'and doesn\'t take your full objectives, financial situation or needs into account. Your actual borrowing power depends on your full financial situation '
+    + 'and each lender\'s credit policy when you apply.</p>'
+    + (has(f.comparison_rate) ? '<p class="m s">*Comparison rate is calculated on a secured loan of $150,000 over 25 years and assumes a $600 establishment fee, a $395 annual fee and a $350 discharge fee. '
+      + 'WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate.</p>' : '')
+    + '<p class="m s">Anarchy Finance is a Credit Representative (566410) authorised under Australian Credit Licence 389328. ABN 74684223309.</p>'
     + '</body></html>';
   return Utilities.newBlob(html, 'text/html', 'snapshot.html').getAs('application/pdf').setName('Anarchy Finance borrowing power.pdf');
+}
+
+// Monthly principal and interest repayment.
+function repayAt(principal, ratePct, years) {
+  const r = ratePct / 100 / 12, n = years * 12;
+  return r ? principal * r / (1 - Math.pow(1 + r, -n)) : principal / n;
 }
 
 // Answers so far, one row per visitor. No contact details arrive here.
