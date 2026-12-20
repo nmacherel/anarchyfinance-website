@@ -2112,7 +2112,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     let below = false;
     if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { below = !en.isIntersecting && en.boundingClientRect.top > 0; upd(); })).observe($('rpHero'));
     function upd(){
-      const on = below && root.closest('.page').classList.contains('active') && innerWidth <= 900;
+      const on = below && root.offsetParent !== null && innerWidth <= 900;
       el.classList.toggle('show', on);
       if (last) el.innerHTML = '<b>' + $('rpPay').textContent + '</b> ' + esc($('rpPayU').textContent) + '<span>Debt-free ' + esc($('rpFree').textContent) + '</span>';
     }
@@ -2386,7 +2386,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { below = !en.isIntersecting && en.boundingClientRect.top > 0; upd(); })).observe($('bcHero'));
     function upd(){
       const page = root.closest('.page');
-      const on = below && (!page || page.classList.contains('active')) && innerWidth <= 900;
+      const on = below && root.offsetParent !== null && innerWidth <= 900;
       el.classList.toggle('show', on);
       if (last) el.innerHTML = '<span class="l">You could borrow</span><b>' + esc($('bcBig').textContent) + '</b><span>Repay ' + esc($('bcRepay').textContent) + '/mo</span>';
     }
