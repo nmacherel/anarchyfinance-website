@@ -4,9 +4,10 @@ The funnel page lives at `anarchyfinance.com.au/start/`. When someone finishes i
 
 The sheet gets two tabs:
 
-- **Leads**: everyone who finished and gave contact details. The **Next step** column shows whether they booked a call or asked you to contact them. If they ask to be contacted, you also get a "Please contact" email.
+- **Leads**: everyone who reached the email page. A row starts with name and email, and fills in phone and text/call on the last page. Your alert email goes out once they add their phone. Rows still marked "Left before giving phone" are people you can follow up by email. The **Next step** column shows whether they booked a call or asked you to contact them. If they ask to be contacted, you also get a "Please contact" email.
 - **Contact enquiries**: the main website's Contact form. Each one also emails you.
 - **Checklist downloads**: people who asked for the First Home Buyer Checklist, with their marketing consent. The script emails them the PDF and sends you a short alert.
+- **Calculator leads**: people who asked for their borrowing calculator results. The script emails them a PDF snapshot and sends you a short alert.
 - **Drop-offs**: one row per visitor, updated after every step, showing how far they got and what they answered. No contact details are saved here. Rows marked **Completed** became leads. This takes about 10 minutes, once.
 
 ## 1. Create the sheet and script

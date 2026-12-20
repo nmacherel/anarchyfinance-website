@@ -4,11 +4,15 @@
  *
  * Three kinds of message arrive from the page:
  *   progress  answers so far, sent after every step (never contact details) -> "Drop-offs" tab
- *   lead      the completed funnel with contact details and consent        -> "Leads" tab + email
+ *   lead      name, email and consent from the funnel's email page          -> "Leads" tab (no email yet)
+ *   lead_phone phone and text/call from the last page                      -> completes the "Leads" row + email
  *   booking   whether they booked a call or asked to be contacted          -> updates their "Leads" row
  *   contact   the main site's Contact form                                 -> "Contact enquiries" tab + email
  *   checklist the First Home Buyer Checklist download form                 -> "Checklist downloads" tab,
  *             emails the checklist PDF to the person, and a short alert to you
+ *
+ *   calculator borrowing calculator results                               -> "Calculator leads" tab,
+ *             emails the person a PDF snapshot built here from the figures, and alerts you
  *
  * The message kind is read from "type" (or "source", for the site forms).
  *
@@ -25,6 +29,8 @@ const CHECKLIST_SHEET_NAME = 'Checklist downloads';
 // Google Drive file ID of the First Home Buyer Checklist PDF. Open the PDF in Drive, choose
 // Share > Copy link, and paste the long ID between /d/ and /view here.
 const CHECKLIST_FILE_ID = '';
+
+const CALCULATOR_SHEET_NAME = 'Calculator leads';
 
 const TRACKING_COLUMNS = [
   ['utm_source', 'utm_source'],
@@ -46,10 +52,31 @@ const CONTACT_COLUMNS = [
   ['message', 'Message'],
 ].concat(TRACKING_COLUMNS);
 
+const CALCULATOR_COLUMNS = [
+  ['received_at', 'Received'],
+  ['first_name', 'First name'],
+  ['email', 'Email'],
+  ['marketing_consent', 'Marketing consent'],
+  ['borrowing', 'Estimated borrowing'],
+  ['range_low', 'Range low'],
+  ['range_high', 'Range high'],
+  ['price', 'Price'],
+  ['rate', 'Rate %'],
+  ['applicants', 'Applicants'],
+  ['dependants', 'Dependants'],
+  ['first_home_buyer', 'First home buyer'],
+  ['purpose', 'Purpose'],
+  ['savings', 'Savings'],
+  ['repayment', 'Monthly repayment'],
+  ['total_loan', 'Total loan'],
+  ['lvr', 'LVR %'],
+].concat(TRACKING_COLUMNS);
+
 const CHECKLIST_COLUMNS = [
   ['received_at', 'Received'],
   ['first_name', 'First name'],
   ['email', 'Email'],
+  ['phone', 'Phone'],
   ['marketing_consent', 'Marketing consent'],
   ['sent', 'Checklist emailed'],
 ].concat(TRACKING_COLUMNS);
@@ -121,7 +148,7 @@ const PROGRESS_COLUMNS = [
 function doPost(e) {
   try {
     const raw = (e && e.postData && e.postData.contents) || '';
-    if (raw.length > 20000) return reply({ ok: false, error: 'too_large' });
+    if (raw.length > 60000) return reply({ ok: false, error: 'too_large' });
     const d = JSON.parse(raw);
     const session = clean(d.session).slice(0, 64);
 
@@ -130,6 +157,8 @@ function doPost(e) {
     if (type === 'booking') return saveBooking(d, session);
     if (type === 'contact') return saveContact(d);
     if (type === 'checklist') return saveChecklist(d);
+    if (type === 'calculator') return saveCalculator(d);
+    if (type === 'lead_phone') return saveLeadPhone(d, session);
 
     // Spam checks: hidden honeypot field filled in, or the funnel finished impossibly fast.
     // Pretend it worked so bots get no signal.
@@ -139,27 +168,26 @@ function doPost(e) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return reply({ ok: false, error: 'invalid_email' });
     if (d.consent !== true) return reply({ ok: false, error: 'no_consent' });
 
-    // Ignore a repeat of the same email within 2 minutes (double clicks, retries).
-    const cache = CacheService.getScriptCache();
-    const dupKey = 'lead_' + Utilities.base64EncodeWebSafe(email.toLowerCase());
-    if (cache.get(dupKey)) return reply({ ok: true });
-    cache.put(dupKey, '1', 120);
-
     const row = {};
     COLUMNS.forEach(function (c) { row[c[0]] = clean(d[c[0]]); });
     row.received_at = new Date();
     row.consent = d.consent === true ? 'Yes' : 'No';
-    row.next_step = 'Choosing a time';
+    row.next_step = 'Left before giving phone';
 
     withLock(function () {
-      getSheet(SHEET_NAME, COLUMNS).appendRow(COLUMNS.map(function (c) { return row[c[0]]; }));
+      const sheet = getSheet(SHEET_NAME, COLUMNS);
+      const values = COLUMNS.map(function (c) { return row[c[0]]; });
+      // One row per visitor: if they went back and changed their email, update the same row.
+      const found = session ? findRow(sheet, session, colOf(COLUMNS, 'session')) : null;
+      if (found) sheet.getRange(found.row, 1, 1, values.length).setValues([values]);
+      else sheet.appendRow(values);
       if (session) {
         const p = findRow(getSheet(PROGRESS_SHEET_NAME, PROGRESS_COLUMNS), session);
         if (p) p.sheet.getRange(p.row, colOf(PROGRESS_COLUMNS, 'status')).setValue('Completed');
       }
     });
 
-    notify(row);
+    // The alert email goes out once they add their phone number (saveLeadPhone).
     return reply({ ok: true });
   } catch (err) {
     console.error(err);
@@ -214,6 +242,7 @@ function saveChecklist(d) {
   if (looksLikeSpam(d)) return reply({ ok: true });
   const email = clean(d.email);
   if (!validEmail(email)) return reply({ ok: false, error: 'invalid_email' });
+  const phone = clean(d.phone);
   if (recentlySeen('checklist_', email)) return reply({ ok: true });
   const first = clean(d.first_name);
   let sent = 'No';
@@ -240,10 +269,155 @@ function saveChecklist(d) {
   MailApp.sendEmail({
     to: NOTIFY_EMAIL,
     subject: 'Checklist download: ' + (first || email),
-    body: 'Name: ' + first + '\nEmail: ' + email + '\nMarketing consent: ' + row[3] + '\nChecklist emailed: ' + sent
+    body: 'Name: ' + first + '\nEmail: ' + email + (phone ? '\nPhone: ' + phone : '') + '\nMarketing consent: ' + row[4] + '\nChecklist emailed: ' + sent
       + (sent === 'No' ? '\n\nCHECKLIST_FILE_ID is not set in the script, so the PDF was not sent. Please send it manually.' : ''),
   });
   return reply({ ok: true });
+}
+
+// Borrowing calculator: save, email them a PDF snapshot, alert you.
+// The PDF is built here from the figures (any pdf_base64 sent by the page is ignored), so this
+// endpoint can't be used to send arbitrary attachments from your email account.
+function saveCalculator(d) {
+  if (looksLikeSpam(d)) return reply({ ok: true });
+  const email = clean(d.email);
+  if (!validEmail(email)) return reply({ ok: false, error: 'invalid_email' });
+  if (recentlySeen('calc_', email)) return reply({ ok: true });
+
+  const num = function (v) { const n = Number(v); return isFinite(n) && n >= 0 && n < 1e9 ? n : ''; };
+  const f = {
+    first_name: clean(d.first_name, 60),
+    borrowing: num(d.borrowing), range_low: num(d.range_low), range_high: num(d.range_high),
+    price: num(d.price), rate: num(d.rate), applicants: num(d.applicants), dependants: num(d.dependants),
+    savings: num(d.savings),
+    term: num(d.term), repayment: num(d.repayment), assess_rate: num(d.assess_rate), comparison_rate: num(d.comparison_rate),
+    stamp_duty: num(d.stamp_duty), lmi: num(d.lmi), total_loan: num(d.total_loan), lvr: num(d.lvr),
+    net_monthly: num(d.net_monthly), living_monthly: num(d.living_monthly), commitments_monthly: num(d.commitments_monthly),
+    test_repayment: num(d.test_repayment), repay_up_0_5: num(d.repay_up_0_5), repay_up_1: num(d.repay_up_1), repay_up_2: num(d.repay_up_2),
+    first_home_buyer: d.first_home_buyer === true ? 'Yes' : 'No',
+    purpose: d.purpose === 'Invest' ? 'Invest' : 'Live in',
+  };
+  if (f.borrowing === '') return reply({ ok: false, error: 'invalid_figures' });
+
+  MailApp.sendEmail({
+    to: email,
+    replyTo: NOTIFY_EMAIL,
+    name: 'Anarchy Finance',
+    subject: 'Your borrowing power snapshot',
+    body: 'Hi ' + (f.first_name || 'there') + ',\n\nThanks for using our borrowing calculator. Your snapshot is attached.\n\n'
+      + 'It\'s an estimate only. Every lender assesses things a little differently, so the real number can move either way.\n\n'
+      + 'If you\'d like to see what\'s actually possible for you, book a free chat at https://anarchyfinance.com.au/start/ or just reply to this email.\n\n'
+      + 'Nic\nAnarchy Finance',
+    attachments: [calculatorPdf(f)],
+  });
+
+  const row = toRow(CALCULATOR_COLUMNS, d, {
+    received_at: new Date(), first_name: f.first_name, email: email,
+    marketing_consent: d.marketing_consent === true ? 'Yes' : 'No',
+    borrowing: f.borrowing, range_low: f.range_low, range_high: f.range_high, price: f.price, rate: f.rate,
+    applicants: f.applicants, dependants: f.dependants, first_home_buyer: f.first_home_buyer,
+    purpose: f.purpose, savings: f.savings, repayment: f.repayment, total_loan: f.total_loan, lvr: f.lvr,
+  });
+  withLock(function () { getSheet(CALCULATOR_SHEET_NAME, CALCULATOR_COLUMNS).appendRow(row); });
+
+  MailApp.sendEmail({
+    to: NOTIFY_EMAIL,
+    replyTo: email,
+    subject: 'Calculator lead: ' + (f.first_name || email) + ' (' + money(f.borrowing) + ')',
+    body: 'Name: ' + f.first_name + '\nEmail: ' + email + '\nBorrowing: ' + money(f.borrowing)
+      + '\nPrice: ' + money(f.price) + '\nFirst home buyer: ' + f.first_home_buyer + '\nPurpose: ' + f.purpose
+      + '\nMarketing consent: ' + (d.marketing_consent === true ? 'Yes' : 'No') + '\n\nFull details are in the Calculator leads tab.',
+  });
+  return reply({ ok: true });
+}
+
+function money(n) {
+  return n === '' ? '-' : '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function calculatorPdf(f) {
+  const esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  const has = function (v) { return v !== '' && v !== undefined; };
+  const pct = function (v) { return has(v) ? (Math.round(v * 100) / 100) + '%' : ''; };
+  const pm = function (v) { return has(v) ? money(v) + ' / month' : ''; };
+  // A table of [label, value] rows; rows with no value are left out, and an empty table is dropped.
+  const table = function (title, rows, intro, after) {
+    rows = rows.filter(function (r) { return r[1] !== '' && r[1] !== '-'; });
+    if (!rows.length) return '';
+    return '<h2>' + title + '</h2>' + (intro ? '<p class="m">' + intro + '</p>' : '')
+      + '<table>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="v">' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>'
+      + (after ? '<p class="m s">' + after + '</p>' : '');
+  };
+  const term = has(f.term) ? f.term + ' years' : '';
+  // Use the page's test-rate repayment if sent, otherwise work it out here.
+  const testRepay = has(f.test_repayment) ? f.test_repayment
+    : has(f.assess_rate) ? repayAt(has(f.total_loan) ? f.total_loan : f.borrowing, f.assess_rate, f.term || 30) : '';
+  const leftOver = has(f.net_monthly) && has(f.living_monthly) && has(f.commitments_monthly) && testRepay !== ''
+    ? f.net_monthly - f.living_monthly - f.commitments_monthly - testRepay : '';
+  const css = 'body{font-family:Arial,sans-serif;color:#232F24;padding:28px;font-size:13px}h2{font-size:16px;margin:26px 0 8px}'
+    + 'table{width:100%;border-collapse:collapse}td{padding:6px 8px;border-bottom:1px solid #E4DFD3}td.v{text-align:right;font-weight:bold}'
+    + '.m{color:#4d564e}.s{font-size:11px}.hero{background:#F1EFE7;border-radius:10px;padding:20px;margin:18px 0}';
+
+  const html = '<html><head><style>' + css + '</style></head><body>'
+    + '<div style="font-size:20px;font-weight:bold;letter-spacing:2px">ANARCHY FINANCE</div>'
+    + '<div class="m">Borrowing power snapshot · ' + Utilities.formatDate(new Date(), 'Australia/Sydney', 'd MMMM yyyy')
+    + (f.first_name ? ' · Prepared for ' + esc(f.first_name) : '') + '</div>'
+    + '<div class="hero"><div class="m">You could borrow around</div><div style="font-size:34px;font-weight:bold">' + money(f.borrowing) + '</div>'
+    + (has(f.range_low) && has(f.range_high) ? '<div class="m">Across our panel this usually sits between ' + money(f.range_low) + ' and ' + money(f.range_high) + '.</div>' : '')
+    + '</div>'
+    + table('The headline numbers', [
+        ['Estimated borrowing power', money(f.borrowing)],
+        ['Repayments' + (has(f.rate) ? ' at ' + pct(f.rate) : '') + (term ? ' over ' + term : ''), pm(f.repayment)],
+        ['Rate lenders test you at', pct(f.assess_rate)],
+        ['Comparison rate* ($150,000 over 25 years)', pct(f.comparison_rate)],
+      ])
+    + table('Your property budget', [
+        ['Purchase price', has(f.price) ? money(f.price) : ''],
+        ['Stamp duty' + (f.first_home_buyer === 'Yes' ? ' (first home buyer)' : ''), has(f.stamp_duty) ? money(f.stamp_duty) : ''],
+        ['Your savings', has(f.savings) ? money(f.savings) : ''],
+        ['Lenders mortgage insurance', has(f.lmi) ? money(f.lmi) : ''],
+        ['Total loan', has(f.total_loan) ? money(f.total_loan) : ''],
+        ['Loan to value ratio', pct(f.lvr)],
+      ])
+    + table('How a lender sees your month', [
+        ['Take-home pay (after tax)', has(f.net_monthly) ? money(f.net_monthly) : ''],
+        ['Living costs', has(f.living_monthly) ? '-' + money(f.living_monthly) : ''],
+        ['Existing debts, cards and HECS/HELP', has(f.commitments_monthly) ? '-' + money(f.commitments_monthly) : ''],
+        ['New loan at the test rate', testRepay !== '' ? '-' + money(testRepay) : ''],
+        ['Left over', leftOver !== '' ? (leftOver < 0 ? '-' + money(-leftOver) : money(leftOver)) : ''],
+      ], has(f.assess_rate) ? 'Lenders test the new loan at a higher rate than you\'ll pay, to check you could cope if rates rise. This is your month at the test rate of ' + pct(f.assess_rate) + '.' : '')
+    + table('If rates rise', [
+        ['Today' + (has(f.rate) ? ' (' + pct(f.rate) + ')' : ''), pm(f.repayment)],
+        ['Up 0.5%' + (has(f.rate) ? ' (to ' + pct(f.rate + 0.5) + ')' : ''), pm(f.repay_up_0_5)],
+        ['Up 1.0%' + (has(f.rate) ? ' (to ' + pct(f.rate + 1) + ')' : ''), pm(f.repay_up_1)],
+        ['Up 2.0%' + (has(f.rate) ? ' (to ' + pct(f.rate + 2) + ')' : ''), pm(f.repay_up_2)],
+      ])
+    + table('What you told us', [
+        ['Applicants', has(f.applicants) ? String(f.applicants) : ''],
+        ['Dependants', has(f.dependants) ? String(f.dependants) : ''],
+        ['Buying to', f.purpose],
+        ['First home buyer', f.first_home_buyer],
+      ])
+    + '<h2>Your next steps</h2><ol>'
+    + '<li>Have a free chat with us. We\'ll check your numbers against the lenders on our panel, not just one bank\'s rules.</li>'
+    + '<li>Gather your documents: two recent payslips (or two years of tax returns if you\'re self-employed), three months of bank and savings statements, statements for any cards or loans, and photo ID.</li>'
+    + '<li>Get pre-approval, so you know your real budget before you make an offer.</li></ol>'
+    + '<p>Book a time at <b>anarchyfinance.com.au/start</b> or just reply to this email. No obligation and no hard sell.</p>'
+    + '<h2>Important information</h2>'
+    + '<p class="m s">This is an estimate only, not a quote, pre-approval or credit advice. It is based on the figures you entered and general assumptions, '
+    + 'and doesn\'t take your full objectives, financial situation or needs into account. Your actual borrowing power depends on your full financial situation '
+    + 'and each lender\'s credit policy when you apply.</p>'
+    + (has(f.comparison_rate) ? '<p class="m s">*Comparison rate is calculated on a secured loan of $150,000 over 25 years and assumes a $600 establishment fee, a $395 annual fee and a $350 discharge fee. '
+      + 'WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate.</p>' : '')
+    + '<p class="m s">Anarchy Finance is a Credit Representative (566410) authorised under Australian Credit Licence 389328. ABN 74684223309.</p>'
+    + '</body></html>';
+  return Utilities.newBlob(html, 'text/html', 'snapshot.html').getAs('application/pdf').setName('Anarchy Finance borrowing power.pdf');
+}
+
+// Monthly principal and interest repayment.
+function repayAt(principal, ratePct, years) {
+  const r = ratePct / 100 / 12, n = years * 12;
+  return r ? principal * r / (1 - Math.pow(1 + r, -n)) : principal / n;
 }
 
 // Answers so far, one row per visitor. No contact details arrive here.
@@ -270,6 +444,28 @@ function saveProgress(d, session) {
     if (found) sheet.getRange(found.row, 1, 1, values.length).setValues([values]);
     else sheet.appendRow(values);
   });
+  return reply({ ok: true });
+}
+
+// Last page of the funnel: adds phone and text/call to their lead row, then emails the alert.
+function saveLeadPhone(d, session) {
+  const phone = clean(d.phone);
+  if (phone.replace(/\D/g, '').length < 8) return reply({ ok: false, error: 'invalid_phone' });
+  if (!session) return reply({ ok: false, error: 'no_session' });
+  let row = null;
+  withLock(function () {
+    const sheet = getSheet(SHEET_NAME, COLUMNS);
+    const found = findRow(sheet, session, colOf(COLUMNS, 'session'));
+    if (!found) return; // e.g. the email step was dropped as spam
+    const set = function (k, v) { sheet.getRange(found.row, colOf(COLUMNS, k)).setValue(v); found.values[colOf(COLUMNS, k) - 1] = v; };
+    set('phone', phone);
+    set('contact_pref', clean(d.contact_pref));
+    set('next_step', 'Choosing a time');
+    if (d.path) set('path', clean(d.path, 1000));
+    row = {};
+    COLUMNS.forEach(function (c, i) { row[c[0]] = found.values[i]; });
+  });
+  if (row) notify(row);
   return reply({ ok: true });
 }
 

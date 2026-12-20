@@ -115,7 +115,7 @@ const STEPS = {
     kind:'choice', p:5, eyebrow:"Let's map out what's actually possible for you",
     title:'What are you looking to do?',
     lede:'No wrong answers, this just helps us point you in the right direction.',
-    note:"Your answers are saved as you go so we can improve this page. Your contact details are only sent if you choose to submit them.",
+    note:"Your answers are saved as you go so we can improve this page. Your contact details are only sent when you choose to share them.",
     options:['Buy my first home','Upgrade my current home','Buy an investment property','Refinance my existing home loan','Just exploring what\u2019s possible'],
     next:() => 'first_name'
   },
@@ -241,8 +241,13 @@ const STEPS = {
 
   /* ----- Shared ending ----- */
   contact: {
-    kind:'contact', p:90, title:"Let's get your next step ready.",
-    lede:"We'll organise your strategy session so we can walk through everything properly with you.",
+    kind:'contact', p:88, title:"Let's get your next step ready.",
+    lede:"Where should we send your summary? We'll use it to organise your strategy session.",
+    next:() => 'phone'
+  },
+  phone: {
+    kind:'phone', p:93, title:"Last one{, name}. What's the best number for you?",
+    lede:"We'll sometimes reach out first to get things moving, so we just need a number to catch you on.",
     next:() => 'book'
   },
   book: {
@@ -323,6 +328,9 @@ function render(){
   else if (s.kind === 'contact'){
     h += contactForm();
   }
+  else if (s.kind === 'phone'){
+    h += phoneForm();
+  }
   else if (s.kind === 'book'){
     h += '<ul class="lede" style="margin:-14px 0 14px 20px">' + s.list.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>';
     h += '<p class="lede" style="margin-bottom:16px">' + esc(s.after) + '</p>';
@@ -350,13 +358,20 @@ function contactForm(){
     + (needName ? field('c_first','First name','text','given-name') : '')
     + field('c_last','Surname','text','family-name')
     + '</div>'
-    + '<div class="row">' + field('c_email','Email','email','email') + field('c_phone','Mobile','tel','tel') + '</div>'
+    + field('c_email','Email','email','email')
+    + '<div class="notice"><strong>Your privacy.</strong> Anarchy Finance collects your answers and the details in this form so we can contact you about your enquiry and prepare for your strategy session. It is stored securely in our business Google account. If you don\u2019t provide it, we can\u2019t follow up with you. Our <a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">privacy policy</a> explains how we handle your information, how you can access or correct it, and how to make a complaint.</div>'
+    + '<div class="field"><label class="check"><input type="checkbox" id="c_consent"' + (A.consent ? ' checked' : '') + '> <span>I agree to Anarchy Finance collecting and using my information as described above, and contacting me about my enquiry.</span></label><div class="err" id="c_consent_err"></div></div>'
+    + '<div class="err" id="c_submit_err" role="alert"></div>'
+    + '<div class="actions"><button class="btn" type="submit">Next</button>' + backBtn() + '</div>'
+    + '</form>';
+}
+function phoneForm(){
+  return '<form data-phone novalidate>'
+    + field('c_phone','Mobile','tel','tel')
     + '<div class="field"><span style="display:block;font-weight:600;font-size:15px;margin-bottom:6px">How should we reach you?</span><div class="checks">'
     + '<label class="check"><input type="checkbox" id="c_text"' + (A.contact_text ? ' checked' : '') + '> Text</label>'
     + '<label class="check"><input type="checkbox" id="c_call"' + (A.contact_call ? ' checked' : '') + '> Call</label>'
     + '</div><div class="err" id="c_pref_err"></div></div>'
-    + '<div class="notice"><strong>Your privacy.</strong> Anarchy Finance collects your answers and the details in this form so we can contact you about your enquiry and prepare for your strategy session. It is stored securely in our business Google account. If you don\u2019t provide it, we can\u2019t follow up with you. Our <a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">privacy policy</a> explains how we handle your information, how you can access or correct it, and how to make a complaint.</div>'
-    + '<div class="field"><label class="check"><input type="checkbox" id="c_consent"' + (A.consent ? ' checked' : '') + '> <span>I agree to Anarchy Finance collecting and using my information as described above, and contacting me about my enquiry.</span></label><div class="err" id="c_consent_err"></div></div>'
     + '<div class="err" id="c_submit_err" role="alert"></div>'
     + '<div class="actions"><button class="btn" type="submit">Unlock my options</button>' + backBtn() + '</div>'
     + '</form>';
@@ -397,6 +412,8 @@ function wire(s){
   if (tf) tf.addEventListener('submit', e => { e.preventDefault(); A[current] = tf.querySelector('input').value.trim(); go(s.next()); });
   const cf = app.querySelector('[data-contact]');
   if (cf) cf.addEventListener('submit', e => { e.preventDefault(); submitContact(cf, s); });
+  const pf = app.querySelector('[data-phone]');
+  if (pf) pf.addEventListener('submit', e => { e.preventDefault(); submitPhone(pf, s); });
 }
 
 // Keyboard shortcut: A, B, C... picks an option on choice steps.
@@ -418,9 +435,6 @@ async function submitContact(form, s){
   if (document.getElementById('c_first')) A.first_name = get('c_first').trim();
   A.surname = get('c_last').trim();
   A.email = get('c_email').trim();
-  A.phone = get('c_phone').trim();
-  A.contact_text = document.getElementById('c_text').checked;
-  A.contact_call = document.getElementById('c_call').checked;
   A.consent = document.getElementById('c_consent').checked;
 
   let bad = null;
@@ -428,20 +442,34 @@ async function submitContact(form, s){
   if (document.getElementById('c_first')) check('c_first', A.first_name.length > 0, 'Please add your first name.');
   check('c_last', A.surname.length > 0, 'Please add your surname.');
   check('c_email', EMAIL_RE.test(A.email), 'Please check your email address.');
+  check('c_consent', A.consent, 'Please tick the box so we can contact you.');
+  if (bad){ const el = document.getElementById(bad); if (el) el.focus(); return; }
+  await sendStep(form, payload(), 'Next', () => go(s.next()));
+}
+
+// Phone page: completes the lead and triggers the alert email.
+async function submitPhone(form, s){
+  A.phone = document.getElementById('c_phone').value.trim();
+  A.contact_text = document.getElementById('c_text').checked;
+  A.contact_call = document.getElementById('c_call').checked;
+  let bad = null;
+  const check = (id, ok, msg) => { setErr(id, ok ? '' : msg); if (!ok && !bad) bad = id; };
   check('c_phone', A.phone.replace(/\D/g, '').length >= 8, 'Please add a phone number we can reach you on.');
   check('c_pref', A.contact_text || A.contact_call, 'Pick text, call or both.');
-  check('c_consent', A.consent, 'Please tick the box so we can contact you.');
-  if (bad){ const el = document.getElementById(bad === 'c_pref' ? 'c_text' : bad); if (el) el.focus(); return; }
+  if (bad){ document.getElementById(bad === 'c_pref' ? 'c_text' : bad).focus(); return; }
+  const data = { type:'lead_phone', session:SESSION, phone:A.phone, contact_pref:[A.contact_text && 'Text', A.contact_call && 'Call'].filter(Boolean).join(' + '), path:trail.concat(current).join(' > ') };
+  await sendStep(form, data, 'Unlock my options', () => { submitted = true; go(s.next()); });
+}
 
+async function sendStep(form, data, label, onOk){
   const btn = form.querySelector('.btn');
   btn.disabled = true; btn.textContent = 'Sending\u2026';
   setErr('c_submit', '');
   try {
-    await send(payload());
-    submitted = true;
-    go(s.next());
+    await send(data);
+    onOk();
   } catch (err) {
-    btn.disabled = false; btn.textContent = 'Unlock my options';
+    btn.disabled = false; btn.textContent = label;
     setErr('c_submit', 'Sorry, that didn\u2019t send. Please try again, or call 0490 705 204 or email nic@anarchyfinance.com.au.');
     console.error(err);
   }
@@ -449,8 +477,7 @@ async function submitContact(form, s){
 
 function payload(){
   const out = { type:'lead', session:SESSION, website: (document.getElementById('website') || {}).value || '', elapsed_ms: Date.now() - startedAt, consent_version: CONSENT_VERSION };
-  ANSWER_KEYS.concat(['surname','email','phone']).forEach(k => out[k] = A[k] || '');
-  out.contact_pref = [A.contact_text && 'Text', A.contact_call && 'Call'].filter(Boolean).join(' + ');
+  ANSWER_KEYS.concat(['surname','email']).forEach(k => out[k] = A[k] || '');
   out.consent = A.consent === true;
   out.path = trail.concat(current).join(' > ');
   return Object.assign(out, tracking());
