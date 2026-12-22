@@ -906,8 +906,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     if (window.jspdf) return Promise.resolve(window.jspdf.jsPDF);
     if (!jsPdfP) jsPdfP = new Promise((res, rej) => {
       const s = document.createElement('script');
-      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
-      s.crossOrigin = 'anonymous'; s.referrerPolicy = 'no-referrer';
+      s.src = '/assets/vendor/jspdf-4.2.1.umd.min.js';
       s.onload = () => window.jspdf ? res(window.jspdf.jsPDF) : rej(new Error('jsPDF missing'));
       s.onerror = () => { jsPdfP = null; s.remove(); rej(new Error('jsPDF failed to load')); };
       document.head.appendChild(s);
