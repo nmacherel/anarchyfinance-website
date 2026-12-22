@@ -1060,3 +1060,433 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   $('bcRate').value = CFG.defaultRate.toFixed(2);
   load(); render();
 })();
+;
+/* =================== Switching calculator =================== */
+/* =================== Switching calculator =================== */
+/* Anarchy Finance: is it worth switching?
+   Break-even = cost to switch / monthly saving, both loans over the years left. Same method and
+   figures as the refinance guide's worksheet: $500,000, 25 years, 0.25 points lower, $1,500 = about 19 months. */
+(function(){
+  'use strict';
+
+  const CFG = {
+    newTerm: 30,
+    gaps: [0.10, 0.25, 0.50, 1.00],
+    // Indicative mortgage insurance, same table as the borrowing calculator. Keep the two in step.
+    lmiDutyRate: 0.09,
+    lmi: { loanBands: [300000, 500000, 600000, 750000, 1000000, Infinity], lvrBands: [0.85, 0.90, 0.95],
+           rates: [[0.48,1.05,2.20],[0.60,1.35,2.80],[0.75,1.65,3.00],[0.85,1.80,3.20],[0.95,2.10,3.40],[1.10,2.40,3.70]] }
+  };
+
+  /* ================= MODEL ================= */
+  function pmt(ratePct, months, pv){ const r = ratePct / 1200; return r ? pv * r / (1 - Math.pow(1 + r, -months)) : pv / months; }
+  function lmiCost(loan, lvr){
+    if (lvr <= 0.8) return 0;
+    const L = CFG.lmi;
+    const li = L.loanBands.findIndex(b => loan <= b);
+    let vi = L.lvrBands.findIndex(b => lvr <= b); if (vi < 0) vi = L.lvrBands.length - 1;
+    return loan * L.rates[li][vi] / 100 * (1 + CFG.lmiDutyRate);
+  }
+  /* i = { bal, years, value, oldRate, newRate, restart, stay, fees, cashback, lmi (null = estimate) } */
+  function assess(i){
+    const n = i.years * 12, nNew = i.restart ? CFG.newTerm * 12 : n;
+    const lvr = i.value > 0 ? i.bal / i.value : 0;
+    const lmi = i.lmi === null ? lmiCost(i.bal, lvr) : i.lmi;
+    const cost = i.fees + lmi - i.cashback;
+    const oldPay = pmt(i.oldRate, n, i.bal);
+    const saving = oldPay - pmt(i.newRate, n, i.bal);          // like for like: same years left
+    const newPay = pmt(i.newRate, nNew, i.bal);                // what they'd actually pay
+    const stay = Math.min(i.stay, i.years);
+    let months = Infinity;                                     // never
+    if (cost <= 0 && saving >= 0) months = 0;
+    else if (saving > 0) months = cost / saving;
+    if (months > n) months = Infinity;
+    return { n, lvr, lmi, cost, oldPay, newPay, saving, months, stay,
+             ahead: saving * stay * 12 - cost, lifeSaving: oldPay * n - newPay * nNew };
+  }
+  /* smallest rate drop that pays back the cost within `months` */
+  function dropFor(i, cost, months){
+    const n = i.years * 12, base = pmt(i.oldRate, n, i.bal);
+    if (base - pmt(0, n, i.bal) < cost / months) return null;
+    let lo = 0, hi = i.oldRate;
+    for (let k = 0; k < 50; k++){ const m = (lo + hi) / 2; if (base - pmt(i.oldRate - m, n, i.bal) >= cost / months) hi = m; else lo = m; }
+    return hi;
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = { assess, dropFor, lmiCost, pmt };
+  if (typeof document === 'undefined') return;
+
+  /* ================= UI ================= */
+  const root = document.getElementById('sw');
+  if (!root) return;
+  const $ = id => document.getElementById(id);
+  const num = el => { const v = parseFloat(String(el.value).replace(/[^0-9.]/g, '')); return isFinite(v) ? v : 0; };
+  const fmt = n => Math.round(n).toLocaleString('en-AU');
+  const money = n => '$' + fmt(Math.abs(n));
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const radio = n => root.querySelector('input[name="' + n + '"]:checked').value;
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  function span(m){
+    if (m === Infinity) return 'Never';
+    const r = Math.round(m);
+    if (r < 1) return m > 0 ? 'Under a month' : 'Straight away';
+    if (r <= 60) return plural(r, 'month');
+    return plural(Math.round(r / 12 * 10) / 10, 'year');
+  }
+  function dateIn(m){ const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + Math.round(m)); return d.toLocaleDateString('en-AU', { month: 'short', year: 'numeric' }); }
+
+  root.querySelectorAll('input[type=range][data-for]').forEach(s => {
+    const box = $(s.dataset.for);
+    const sync = () => { s.value = num(box); };
+    sync();
+    s.addEventListener('input', () => { box.value = box.hasAttribute('data-money') ? fmt(+s.value) : s.value; render(); });
+    box.addEventListener('input', sync);
+  });
+  root.querySelectorAll('input[data-money]').forEach(el => el.addEventListener('blur', () => { el.value = el.dataset.blank && el.value.trim() === '' ? '' : fmt(num(el)); }));
+  $('swForm').querySelectorAll('input').forEach(el => { el.addEventListener('input', render); el.addEventListener('change', render); });
+  $('swForm').addEventListener('submit', e => e.preventDefault());
+
+  function read(){
+    const fixed = radio('swFix') === 'fix';
+    return {
+      bal: clamp(num($('swBal')), 0, 2e7), years: clamp(Math.round(num($('swYears'))) || 25, 1, 30), value: num($('swVal')),
+      oldRate: clamp(num($('swOld')), 0, 30), newRate: clamp(num($('swNew')), 0, 30),
+      restart: radio('swTerm') === 'new', stay: clamp(Math.round(num($('swStay'))) || 1, 1, 30), fixed,
+      fees: ['swDis', 'swReg', 'swApp', 'swValn', 'swSet'].reduce((t, id) => t + num($(id)), 0) + (fixed ? num($('swBreak')) : 0),
+      breakCost: num($('swBreak')), cashback: num($('swCash')), lmi: $('swLmi').value.trim() === '' ? null : num($('swLmi'))
+    };
+  }
+
+  let last = null;
+  function render(){
+    const i = read(), r = assess(i);
+    last = { i, r };
+    const drop = Math.round((i.oldRate - i.newRate) * 100) / 100;
+    const never = r.months === Infinity, stayM = r.stay * 12, yrs = plural(r.stay, 'year');
+    $('swBreakF').hidden = !i.fixed;
+    $('swKeepL').textContent = 'The same ' + plural(i.years, 'year');
+
+    /* headline */
+    $('swLbl').textContent = i.bal <= 0 ? 'Your break-even' : never ? 'On these numbers' : r.months === 0 ? 'You’d be ahead' : 'You’d break even in about';
+    $('swBig').textContent = i.bal <= 0 ? '-' : never ? 'Stay put' : span(r.months);
+    let sub;
+    if (i.bal <= 0) sub = 'Add what you owe to see your break-even.';
+    else if (r.saving <= 0) sub = drop === 0 ? 'The rate is the same, so there’s no saving to cover the costs.' : 'The new rate is higher, so switching would cost you more.';
+    else if (never) sub = 'The saving wouldn’t cover the cost of switching before the loan is paid off.';
+    else if (r.months === 0) sub = 'The cashback covers the cost of switching. Look hard at the rate you’ll keep afterwards.';
+    else if (r.ahead >= 0) sub = 'That’s around <b>' + dateIn(r.months) + '</b>. Keep the loan ' + yrs + ' and you’d be about <b>' + money(r.ahead) + '</b> ahead.';
+    else sub = 'You plan to keep the loan ' + yrs + ', so you’d leave about <b>' + money(r.ahead) + '</b> behind. Staying put looks better.';
+    $('swSub').innerHTML = sub;
+
+    /* tiles */
+    const none = i.bal <= 0, dp = Math.round(r.oldPay) - Math.round(r.newPay);   // difference of the rounded figures shown
+    $('swPay').textContent = none ? '-' : dp === 0 ? 'No change' : money(dp) + (dp > 0 ? ' less' : ' more');
+    $('swPayS').textContent = none ? '' : 'a month, from ' + money(r.oldPay) + ' to ' + money(r.newPay);
+    $('swCost').textContent = (r.cost < 0 ? '-' : '') + money(r.cost);
+    $('swCostS').textContent = r.lmi > 0 ? 'including ' + money(r.lmi) + ' mortgage insurance' : i.cashback > 0 ? 'after the cashback' : 'up front';
+    $('swAheadL').textContent = 'After ' + yrs;
+    $('swAhead').textContent = none ? '-' : money(r.ahead) + (r.ahead >= 0 ? ' ahead' : ' behind');
+    $('swAheadS').textContent = i.restart ? 'if you still paid it off over ' + plural(i.years, 'year') : 'repayments saved, less the costs';
+    const life = r.lifeSaving - r.cost;
+    $('swLife').textContent = none ? '-' : money(life) + (life >= 0 ? ' saved' : ' more');
+    $('swLifeS').textContent = none ? '' : money(r.lifeSaving) + (r.lifeSaving >= 0 ? ' less' : ' more') + ' in repayments, ' + (r.cost < 0 ? 'plus the cashback left over' : r.lifeSaving >= 0 ? 'minus the costs' : 'plus the costs');
+
+    /* mortgage insurance hint */
+    const lvr = Math.round(r.lvr * 100);
+    $('swLmiS').textContent = !(i.value > 0) ? 'Add your home’s value so we can estimate this.'
+      : r.lvr <= 0.8 ? 'You owe about ' + lvr + '% of the home’s value, so it usually won’t apply.'
+      : 'You owe about ' + lvr + '% of the home’s value. ' + (i.lmi === null ? 'We’ve allowed about ' + money(r.lmi) + '.' : 'Above 80% it usually applies.');
+
+    /* rate drops */
+    const n = r.n, gaps = CFG.gaps.filter(g => g < i.oldRate);
+    $('swGaps').innerHTML = gaps.map(g => {
+      const s = pmt(i.oldRate, n, i.bal) - pmt(i.oldRate - g, n, i.bal);
+      const m = r.cost <= 0 ? 0 : s > 0 && r.cost / s <= n ? r.cost / s : Infinity;
+      return '<tr' + (Math.abs(g - drop) < 0.001 ? ' class="on"' : '') + '><td>' + g.toFixed(2) + ' points</td><td>' + money(s) + '</td><td>' + span(m) + '</td></tr>';
+    }).join('');
+    const need = r.cost > 0 && i.bal > 0 ? dropFor(i, r.cost, stayM) : null;
+    $('swNeed').innerHTML = need === null ? '' : 'To come out ahead within ' + yrs + ', the new rate needs to be at least <b>' + (Math.ceil(need * 100 - 1e-6) / 100).toFixed(2) + ' points</b> lower.';
+
+    /* notes */
+    const notes = [];
+    if (i.fixed && !i.breakCost) notes.push(['You’re on a fixed rate.', 'This doesn’t include a break cost yet. Get the figure from your lender before you decide.']);
+    if (r.lvr > 0.95) notes.push(['You owe more than 95% of the home’s value.', 'Few lenders will refinance at that level, so switching may not be possible yet.']);
+    else if (r.lvr > 0.8) notes.push(['You’d probably pay mortgage insurance.', 'It can apply again when you switch, even if you paid it last time.']);
+    if (i.restart && i.years < CFG.newTerm) notes.push(['You’d restart the clock.', r.lifeSaving < 0
+      ? 'The lower repayment comes from paying for longer. Over the full loan you’d pay about ' + money(r.lifeSaving) + ' more in repayments.'
+      : 'Some of the lower repayment comes from paying for longer. Keeping your current end date saves more overall.']);
+    if (i.cashback > 0) notes.push(['Cashback is paid once.', 'The rate is what you live with afterwards, so check it still stacks up without the cash.']);
+    $('swNotes').innerHTML = notes.map(x => '<li><b>' + x[0] + '</b> ' + x[1] + '</li>').join('');
+    $('swNotesW').hidden = !notes.length;
+
+    draw(); bar();
+  }
+
+  /* ---- chart: savings so far less the cost ---- */
+  const svg = $('swSvg'), tt = $('swTt');
+  let geo = null;
+  function nice(v){ const e = Math.pow(10, Math.floor(Math.log10(v))), k = v / e; return (k <= 1 ? 1 : k <= 2 ? 2 : k <= 2.5 ? 2.5 : k <= 5 ? 5 : 10) * e; }
+  const short = v => (v < 0 ? '-$' : '$') + (Math.abs(v) >= 1000 ? (Math.abs(v) / 1000).toLocaleString('en-AU', { maximumFractionDigits: 1 }) + 'k' : Math.round(Math.abs(v)));
+  function draw(){
+    if (!last) return;
+    const { i, r } = last, show = i.bal > 0 && r.saving > 0;
+    $('swChartW').hidden = !show; geo = null; tt.style.opacity = 0;
+    if (!show) return;
+    const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+    let end = r.stay * 12;
+    if (r.months !== Infinity) end = Math.max(end, Math.ceil(r.months * 1.3 / 12) * 12);
+    end = Math.min(end, r.n);
+    const at = m => r.saving * m - r.cost;
+    const lo = Math.min(0, at(0)), hi = Math.max(0, at(end)), step = nice((hi - lo) / 4 || 1);
+    const y0 = Math.floor(lo / step) * step, y1 = Math.max(Math.ceil(hi / step) * step, y0 + step);
+    const m = { l: 52, r: 14, t: 24, b: 28 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const X = k => m.l + k / end * iw, Y = v => m.t + (y1 - v) / (y1 - y0) * ih;
+    let h = '';
+    for (let v = y0; v <= y1 + step / 2; v += step){
+      const zero = Math.abs(v) < step / 1000, y = Y(v).toFixed(1);
+      h += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y + '" y2="' + y + '" stroke="rgba(35,47,36,' + (zero ? .5 : .1) + ')"/><text x="' + (m.l - 8) + '" y="' + (+y + 4) + '" text-anchor="end">' + (zero ? '$0' : short(v)) + '</text>';
+    }
+    const ye = end / 12, ys = Math.max(1, Math.ceil(ye / (W < 420 ? 5 : 8)));
+    for (let y = 0; y <= ye; y += ys) h += '<text x="' + X(y * 12).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + (y ? 'Yr ' + y : 'Now') + '</text>';
+    h += '<line x1="' + X(0) + '" y1="' + Y(at(0)).toFixed(1) + '" x2="' + X(end) + '" y2="' + Y(at(end)).toFixed(1) + '" stroke="#232F24" stroke-width="2.5" stroke-linecap="round"/>';
+    if (r.months > 0 && r.months <= end){
+      const bx = X(r.months), right = bx < W * 0.55;
+      h += '<circle cx="' + bx.toFixed(1) + '" cy="' + Y(0).toFixed(1) + '" r="6" fill="#232F24" stroke="#F1EFE7" stroke-width="2"/>';
+      h += '<text class="k" x="' + (bx + (right ? 8 : -10)).toFixed(1) + '" y="' + (Y(0) + (right ? 18 : -12)).toFixed(1) + '" text-anchor="' + (right ? 'start' : 'end') + '">Break-even, ' + dateIn(r.months) + '</text>';
+    }
+    h += '<line id="swHl" y1="' + m.t + '" y2="' + (H - m.b) + '" stroke="rgba(35,47,36,.4)" style="display:none"/><circle id="swHp" r="5" fill="#232F24" stroke="#fff" stroke-width="2" style="display:none"/>';
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = h;
+    geo = { X, Y, at, end, m, iw };
+  }
+  function hover(e){
+    if (!geo) return;
+    const b = svg.getBoundingClientRect(), k = Math.round(clamp((e.clientX - b.left - geo.m.l) / geo.iw, 0, 1) * geo.end), v = geo.at(k), x = geo.X(k);
+    const l = $('swHl'), p = $('swHp');
+    l.setAttribute('x1', x); l.setAttribute('x2', x); p.setAttribute('cx', x); p.setAttribute('cy', geo.Y(v)); l.style.display = p.style.display = '';
+    tt.innerHTML = '<b>' + (k ? 'Month ' + k : 'Now') + '</b><br>' + money(v) + (v >= 0 ? ' ahead' : ' behind');
+    tt.style.opacity = 1;
+    tt.style.left = (x + 14 + tt.offsetWidth > b.width ? x - tt.offsetWidth - 14 : x + 14) + 'px';
+  }
+  svg.addEventListener('pointermove', hover);
+  svg.addEventListener('pointerdown', hover);
+  svg.addEventListener('pointerleave', () => { tt.style.opacity = 0; ['swHl', 'swHp'].forEach(id => { const el = $(id); if (el) el.style.display = 'none'; }); });
+  if ('ResizeObserver' in window) new ResizeObserver(() => draw()).observe(svg);
+
+  /* ---- mobile: keep the answer in view ---- */
+  const bar = (() => {
+    const el = document.createElement('a');
+    el.className = 'bc-bar'; el.href = '#'; el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1;
+    document.body.appendChild(el);
+    el.addEventListener('click', e => { e.preventDefault(); $('swHero').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    let below = false;
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { below = !en.isIntersecting && en.boundingClientRect.top > 0; upd(); })).observe($('swHero'));
+    function upd(){
+      el.classList.toggle('show', below && root.offsetParent !== null && innerWidth <= 900);
+      if (last) el.innerHTML = '<span class="l">Break-even</span><b>' + $('swBig').textContent + '</b><span>' + (last.r.saving > 0 ? money(last.r.saving) + '/mo' : '') + '</span>';
+    }
+    window.addEventListener('hashchange', upd);
+    window.addEventListener('resize', upd);
+    return upd;
+  })();
+
+  render();
+})();
+;
+/* =================== Stamp duty calculator =================== */
+/* =================== Stamp duty calculator =================== */
+/* Anarchy Finance: stamp duty by state and territory. Every rate and threshold is in S.
+   Checked against each revenue office on 22 December 2026. Sources are in the README.
+   NSW thresholds are indexed every 1 July. Keep NSW in step with nswDuty and nswFhb in the borrowing calculator. */
+(function(){
+  'use strict';
+
+  /* scale rows: [over, base, dollars per $100 above `over`]; flat rows: [over, null, dollars per $100 of the whole value] */
+  const S = {
+    NSW: { name: 'New South Wales', min: 20, src: ['Revenue NSW', 'https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty'],
+      scale: [[0,0,1.25],[18000,225,1.5],[38000,525,1.75],[103000,1662,3.5],[387000,11602,4.5],[1290000,52237,5.5],[3870000,194137,7]],
+      fhb: { homeNil: 800000, homeCap: 1000000, landNil: 350000, landCap: 450000,
+        // duty on vacant land between the thresholds, from the NSW Government's 2026-27 examples; straight lines between
+        landPts: [[350000,0],[370000,2761.4],[390000,5552.8],[410000,8514.2],[430000,11475.6],[450000,14437]] } },
+    VIC: { name: 'Victoria', exact: true, src: ['State Revenue Office Victoria', 'https://www.sro.vic.gov.au/rates-taxes-duties-and-levies/general-land-transfer-duty-property-current-rates'],
+      scale: [[0,0,1.4],[25000,350,2.4],[130000,2870,6],[960000,null,5.5],[2000000,110000,6.5]],
+      home: [[0,0,1.4],[25000,350,2.4],[130000,2870,5],[440000,18370,6]], homeCap: 550000,
+      fhb: { nil: 600000, cap: 750000 } },
+    QLD: { name: 'Queensland', src: ['Queensland Revenue Office', 'https://qro.qld.gov.au/duties/transfer-duty/calculate/concession-rates/'],
+      scale: [[0,0,0],[5000,0,1.5],[75000,1050,3.5],[540000,17325,4.5],[1000000,38025,5.75]],
+      home: [[0,0,1],[350000,3500,3.5],[540000,10150,4.5],[1000000,30850,5.75]],
+      fhb: { cap: 800000, from: 700000, band: 10000, off: 17350, step: 1735 } },
+    WA: { name: 'Western Australia', src: ['RevenueWA', 'https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment'],
+      scale: [[0,0,1.9],[120000,2280,2.85],[150000,3135,3.8],[360000,11115,4.75],[725000,28453,5.15]],
+      home: [[0,0,1.5],[120000,1800,4.04]], homeCap: 200000,
+      fhb: { home: [600000, 800000, 16.15], land: [450000, 550000, 20.14] } },
+    SA: { name: 'South Australia', src: ['RevenueSA', 'https://revenuesa.sa.gov.au/stampduty/rate-of-stamp-duty'],
+      scale: [[0,0,1],[12000,120,2],[30000,480,3],[50000,1080,3.5],[100000,2830,4],[200000,6830,4.25],[250000,8955,4.75],[300000,11330,5],[500000,21330,5.5]] },
+    TAS: { name: 'Tasmania', min: 50, src: ['State Revenue Office Tasmania', 'https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty'],
+      scale: [[0,50,0],[3000,50,1.75],[25000,435,2.25],[75000,1560,3.5],[200000,5935,4],[375000,12935,4.25],[725000,27810,4.5]] },
+    ACT: { name: 'the ACT', src: ['ACT Revenue Office', 'https://www.revenue.act.gov.au/duties/conveyance-duty/non-commercial-transfer-duty'],
+      scale: [[0,0,1.2],[200000,2400,2.2],[300000,4600,3.4],[500000,11400,4.32],[750000,22200,5.9],[1000000,36950,6.4],[1455000,null,4.54]],
+      home: [[0,0,0.28],[260000,728,2.2],[300000,1608,3.4],[500000,8408,4.32],[750000,19208,5.9],[1000000,33958,6.4],[1455000,null,4.54]] },
+    NT: { name: 'the Northern Territory', exact: true, src: ['Northern Territory Government', 'https://nt.gov.au/property/buying-and-selling-a-home/settle-the-sale/stamp-duty-buying-or-selling-a-home/conveyance-calculator'],
+      formulaTo: 525000, scale: [[525000,null,4.95],[3000000,null,5.75],[5000000,null,5.95]] }
+  };
+
+  /* ================= MODEL ================= */
+  const aud = n => '$' + Math.round(n).toLocaleString('en-AU');
+  const rate = r => '$' + r.toFixed(2);
+  function onScale(rows, v, st){
+    if (st.formulaTo && v <= st.formulaTo){ const k = v / 1000; return { duty: 0.06571441 * k * k + 15 * k, how: 'Set by a formula for prices up to ' + aud(st.formulaTo) }; }
+    let row = rows[0];
+    for (const x of rows) if (v > x[0]) row = x;
+    const [over, base, per] = row, units = x => st.exact ? x / 100 : Math.ceil(x / 100 - 1e-9);   // most states charge per $100 "or part"
+    if (base === null) return { duty: units(v) * per, how: rate(per) + ' for every $100 of the price' };
+    const duty = Math.max(st.min || 0, base + units(v - over) * per);
+    return { duty, how: (base ? aud(base) + ' plus ' : '') + rate(per) + ' for every $100' + (over ? ' over ' + aud(over) : '') };
+  }
+  function interp(pts, x){
+    for (let k = 1; k < pts.length; k++){ const [x0, y0] = pts[k - 1], [x1, y1] = pts[k]; if (x <= x1) return y0 + (y1 - y0) * (x - x0) / (x1 - x0); }
+    return pts[pts.length - 1][1];
+  }
+
+  /* i = { state, price, type: est|new|land, live, fhb } -> { standard, duty, how, steps: [[label, amount off]] } */
+  function assess(i){
+    const st = S[i.state], v = i.price, land = i.type === 'land', fhb = i.fhb && i.live;
+    if (!(v > 0)) return { standard: 0, duty: 0, how: '', steps: [] };
+    const std = onScale(st.scale, v, st), steps = [];
+    let duty = std.duty;
+    const drop = (label, to) => { if (to < duty - 0.005){ steps.push([label, duty - to]); duty = to; } };
+
+    /* owner-occupier rates */
+    if (i.live && st.home && v <= (st.homeCap || Infinity) && !(land && i.state !== 'ACT')) drop('Owner-occupier rate', onScale(st.home, v, st).duty);
+
+    /* first home buyers */
+    if (fhb){
+      const f = st.fhb, label = 'First home buyer concession';
+      if (i.state === 'NSW'){
+        const nil = land ? f.landNil : f.homeNil, cap = land ? f.landCap : f.homeCap;
+        if (v <= nil) drop(label, 0);
+        else if (v < cap) drop(label, land ? interp(f.landPts, v) : onScale(st.scale, cap, st).duty * (v - nil) / (cap - nil));
+      }
+      if (i.state === 'VIC'){
+        if (v <= f.nil) drop(label, 0);
+        else if (v <= f.cap) drop(label, std.duty * (v - f.nil) / (f.cap - f.nil));
+      }
+      if (i.state === 'QLD'){
+        if (i.type !== 'est') drop(label, 0);
+        else if (v < f.cap) drop(label, Math.max(0, duty - (f.off - f.step * Math.max(0, Math.floor((v - f.from) / f.band)))));
+      }
+      if (i.state === 'WA'){
+        const [nil, cap, per] = land ? f.land : f.home;
+        if (v <= nil) drop(label, 0);
+        else if (v <= cap) drop(label, Math.ceil((v - nil) / 100 - 1e-9) * per);
+      }
+      if (i.state === 'SA' && i.type !== 'est') drop(label, 0);
+      if (i.state === 'ACT') drop('Home Buyer Concession Scheme', 0);
+    }
+    return { standard: std.duty, duty, how: std.how, steps };
+  }
+
+  /* what to know in each state */
+  function notesFor(i, r){
+    const n = [], land = i.type === 'land', f = i.live && i.fhb;
+    const yes = i.live && !i.fhb ? assess({ ...i, fhb: true }) : null;
+    if (yes && yes.duty < r.duty - 0.5) n.push([i.state === 'ACT' ? 'Haven’t owned a home in the last 5 years?' : 'First home buyer?', 'You’d pay ' + (yes.duty < 0.5 ? 'no stamp duty' : 'about ' + aud(yes.duty)) + ' on this one if you qualify.']);
+    if (i.state === 'NSW'){
+      if (f) n.push(land ? ['The NSW first home limits for land:', 'nothing to pay up to $350,000, then a reduced rate until $450,000.'] : ['The NSW first home limits:', 'nothing to pay up to $800,000, then a reduced rate until $1 million.'], ['You need to live there.', 'Move in within 12 months and stay for at least 12 months in a row.']);
+      if (i.price > 3870000) n.push(['Premium duty applies.', 'Homes over $3.87 million pay $7 for every $100 above that.']);
+      if (!f) n.push(['The brackets move every 1 July.', 'These are the 2026–27 NSW rates.']);
+    }
+    if (i.state === 'VIC'){
+      if (f) n.push(['The Victorian first home limits:', 'nothing to pay up to $600,000, then a reduced rate up to $750,000.']);
+      else if (i.live && !land) n.push(['Owner-occupiers pay a lower rate', 'on homes up to $550,000.']);
+      if (land && i.live) n.push(['On land, duty is on the land only,', 'not on your building contract.']);
+      if (i.type === 'new') n.push(['Buying off the plan?', 'A strata apartment or townhouse contract signed before 21 April 2027 can be charged less, whoever is buying. That isn’t included here.']);
+    }
+    if (i.state === 'QLD'){
+      if (f) n.push(i.type === 'est' ? ['The Queensland first home limits:', 'nothing to pay up to $700,000, then a smaller saving until $800,000.'] : ['No price cap.', 'First home buyers pay no duty on a new home, or on land they’ll build their first home on.']);
+      if (i.live) n.push(['Concessions are for citizens and permanent residents.', 'That rule applies to contracts signed from 1 August 2026.']);
+      if (i.live && land && !i.fhb) n.push(['The lower home rate isn’t applied here,', 'because you’re buying land without a home on it.']);
+    }
+    if (i.state === 'WA'){
+      if (f) n.push(land ? ['The WA first home limits for land:', 'nothing to pay up to $450,000, then a reduced rate up to $550,000.'] : ['The WA first home limits:', 'nothing to pay up to $600,000, then a reduced rate up to $800,000.']);
+      if (i.type === 'new') n.push(['Buying off the plan?', 'WA has a separate concession that isn’t included here.']);
+    }
+    if (i.state === 'SA'){
+      if (f) n.push(i.type === 'est' ? ['South Australia’s first home relief is for new builds.', 'Established homes pay the standard rate.'] : ['No price cap.', 'First home buyers pay no duty on a new home, or on land to build one.']);
+      if (i.live && i.type !== 'est') n.push(['Aged 60 or over and downsizing?', 'There’s separate relief for some new homes and land that isn’t included here.']);
+    }
+    if (i.state === 'TAS' && i.live) n.push(['The first home buyer exemption has ended.', 'It covered established homes that settled by 30 June 2026.']);
+    if (i.state === 'ACT'){
+      if (i.live) n.push(['You need to live there.', 'Move in within 12 months and stay at least a year to get this rate.']);
+      if (f) n.push(['It isn’t only for first homes.', 'From 1 July 2026 the ACT scheme has no income test or price cap. No buyer can have owned property in the last 5 years.']);
+    }
+    if (i.state === 'NT'){
+      if (i.live) n.push(['No first home buyer concession.', 'The Northern Territory doesn’t have a general one.']);
+      if (i.live && i.type !== 'est') n.push(['House and land packages can be exempt.', 'Some new detached homes bought from a builder pay no duty if the contract is signed by 30 June 2027. That isn’t included here.']);
+    }
+    if (!n.length) n.push(i.live ? ['No concession at this price.', 'You’d pay the standard rate on this one.'] : ['Investors pay the standard rate.', 'The owner-occupier and first home concessions don’t apply.']);
+    return n;
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = { S, assess, notesFor };
+  if (typeof document === 'undefined') return;
+
+  /* ================= UI ================= */
+  const root = document.getElementById('sd');
+  if (!root) return;
+  const $ = id => document.getElementById(id);
+  const num = el => { const v = parseFloat(String(el.value).replace(/[^0-9.]/g, '')); return isFinite(v) ? v : 0; };
+  const radio = n => root.querySelector('input[name="' + n + '"]:checked').value;
+  const fmt = n => Math.round(n).toLocaleString('en-AU');
+
+  const box = $('sdPrice'), slider = root.querySelector('[data-for=sdPrice]');
+  slider.value = num(box);
+  slider.addEventListener('input', () => { box.value = fmt(+slider.value); render(); });
+  box.addEventListener('input', () => { slider.value = num(box); });
+  box.addEventListener('blur', () => { box.value = fmt(num(box)); });
+  $('sdForm').querySelectorAll('input:not([type=range])').forEach(el => { el.addEventListener('input', render); el.addEventListener('change', render); });
+  $('sdForm').addEventListener('submit', e => e.preventDefault());
+
+  let last = null;
+  function render(){
+    const i = { state: radio('sdState'), price: Math.min(num(box), 1e8), type: radio('sdType'), live: radio('sdGoal') === 'live', fhb: radio('sdFhb') === '1' };
+    const st = S[i.state], r = assess(i), saved = r.standard - r.duty;
+    last = r;
+    $('sdFhbF').hidden = !i.live;
+    $('sdFhbS').textContent = i.state === 'ACT' ? 'In the ACT, choose Yes if no buyer has owned property in the last 5 years.' : '';
+    $('sdPriceL').textContent = i.type === 'land' ? 'Land price' : 'Purchase price';
+    $('sdLbl').textContent = 'Stamp duty in ' + st.name;
+    $('sdBig').textContent = aud(r.duty);
+    $('sdSub').innerHTML = !(i.price > 0) ? 'Add a price to see the duty.'
+      : r.duty < 0.5 ? 'Nothing to pay, a saving of <b>' + aud(saved) + '</b>.'
+      : 'That’s <b>' + (r.duty / i.price * 100).toFixed(1) + '%</b> of the price' + (saved > 0.5 ? ', after saving <b>' + aud(saved) + '</b>.' : '.');
+    $('sdTot').textContent = aud(i.price + r.duty);
+    $('sdSave').textContent = saved > 0.5 ? aud(saved) : 'None';
+    $('sdSaveS').textContent = saved > 0.5 ? 'off the standard rate' : 'you’d pay the standard rate';
+    $('sdRows').innerHTML = '<div><span>Standard duty<small>' + r.how + '</small></span><b>' + aud(r.standard) + '</b></div>'
+      + r.steps.map(x => '<div><span>' + x[0] + '</span><b>-' + aud(x[1]) + '</b></div>').join('')
+      + '<div class="t"><span>You’d pay</span><b>' + aud(r.duty) + '</b></div>';
+    $('sdNotes').innerHTML = notesFor(i, r).map(x => '<li><b>' + x[0] + '</b> ' + x[1] + '</li>').join('');
+    $('sdSrc').textContent = 'Check the rules with ' + st.src[0]; $('sdSrc').href = st.src[1];
+    bar();
+  }
+
+  /* ---- mobile: keep the answer in view ---- */
+  const bar = (() => {
+    const el = document.createElement('a');
+    el.className = 'bc-bar'; el.href = '#'; el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1;
+    document.body.appendChild(el);
+    el.addEventListener('click', e => { e.preventDefault(); $('sdHero').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    let below = false;
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { below = !en.isIntersecting && en.boundingClientRect.top > 0; upd(); })).observe($('sdHero'));
+    function upd(){
+      el.classList.toggle('show', below && root.offsetParent !== null && innerWidth <= 900);
+      if (last) el.innerHTML = '<span class="l">Stamp duty</span><b>' + $('sdBig').textContent + '</b><span>' + radio('sdState') + '</span>';
+    }
+    window.addEventListener('hashchange', upd);
+    window.addEventListener('resize', upd);
+    return upd;
+  })();
+
+  render();
+})();

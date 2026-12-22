@@ -466,6 +466,27 @@ form.cf input:focus,form.cf textarea:focus,form.cf select:focus{outline:3px soli
 .bc-msg.bad{color:#8a2f1f}
 .bc-acts .btn[disabled]{opacity:.6;cursor:progress}
 
+/* Switching and stamp duty calculators */
+/* Switching (sw-) and stamp duty (sd-) calculators. Layout, boxes, tiles and cards reuse the bc- rules. */
+#sw [hidden],#sd [hidden]{display:none}
+.sw-svgw{position:relative}
+.sw-svg{width:100%;height:clamp(200px,22vw,250px);display:block;touch-action:pan-y}
+.sw-svg text{font-family:var(--body);font-size:12px;fill:#4d564e}
+.sw-svg text.k{fill:var(--olive);font-weight:700}
+.sw-tt{position:absolute;top:4px;pointer-events:none;background:#fff;border:2px solid var(--olive);border-radius:8px;padding:8px 12px;font-size:.82em;line-height:1.5;white-space:nowrap;opacity:0;transition:opacity .15s}
+.sw-tt b{font-family:var(--head)}
+.sw-tb{width:100%;border-collapse:collapse;font-size:.88em;font-variant-numeric:tabular-nums}
+.sw-tb th,.sw-tb td{padding:7px 0;text-align:right;border-bottom:1px solid rgba(35,47,36,.14)}
+.sw-tb th{font-weight:600;color:#4d564e}
+.sw-tb th:first-child,.sw-tb td:first-child{text-align:left}
+.sw-tb tr.on td{font-weight:700;color:var(--olive)}
+.sd-rows{display:grid;gap:8px;font-size:.9em}
+.sd-rows div{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.sd-rows div.t{border-top:1.5px solid rgba(35,47,36,.25);padding-top:8px;font-weight:700;color:var(--olive)}
+.sd-rows b{white-space:nowrap;color:var(--olive)}
+.sd-rows small{display:block;color:#4d564e;font-weight:400}
+.sd-src{font-weight:600;color:var(--olive);text-decoration:underline;text-underline-offset:3px}
+
 /* Footer (as the original site) */
 footer{padding:44px 0 26px;font-size:.82em}
 footer .socs{display:flex;justify-content:center;gap:10px;margin-bottom:18px}
