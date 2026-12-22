@@ -1152,6 +1152,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
       bal: clamp(num($('swBal')), 0, 2e7), years: clamp(Math.round(num($('swYears'))) || 25, 1, 30), value: num($('swVal')),
       oldRate: clamp(num($('swOld')), 0, 30), newRate: clamp(num($('swNew')), 0, 30),
       restart: radio('swTerm') === 'new', stay: clamp(Math.round(num($('swStay'))) || 1, 1, 30), fixed,
+      noFees: ['swApp', 'swValn', 'swSet'].every(id => !num($(id))),   // still at the $0 starting point
       fees: ['swDis', 'swReg', 'swApp', 'swValn', 'swSet'].reduce((t, id) => t + num($(id)), 0) + (fixed ? num($('swBreak')) : 0),
       breakCost: num($('swBreak')), cashback: num($('swCash')), lmi: $('swLmi').value.trim() === '' ? null : num($('swLmi'))
     };
@@ -1176,6 +1177,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     else if (r.months === 0) sub = 'The cashback covers the cost of switching. Look hard at the rate you’ll keep afterwards.';
     else if (r.ahead >= 0) sub = 'That’s around <b>' + dateIn(r.months) + '</b>. Keep the loan ' + yrs + ' and you’d be about <b>' + money(r.ahead) + '</b> ahead.';
     else sub = 'You plan to keep the loan ' + yrs + ', so you’d leave about <b>' + money(r.ahead) + '</b> behind. Staying put looks better.';
+    if (i.bal > 0 && r.saving > 0 && !never && i.noFees) sub += ' Add your new lender’s fees for the full picture.';
     $('swSub').innerHTML = sub;
 
     /* tiles */
@@ -1183,7 +1185,8 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     $('swPay').textContent = none ? '-' : dp === 0 ? 'No change' : money(dp) + (dp > 0 ? ' less' : ' more');
     $('swPayS').textContent = none ? '' : 'a month, from ' + money(r.oldPay) + ' to ' + money(r.newPay);
     $('swCost').textContent = (r.cost < 0 ? '-' : '') + money(r.cost);
-    $('swCostS').textContent = r.lmi > 0 ? 'including ' + money(r.lmi) + ' mortgage insurance' : i.cashback > 0 ? 'after the cashback' : 'up front';
+    $('swCostS').textContent = r.lmi > 0 ? 'including ' + money(r.lmi) + ' mortgage insurance' : i.cashback > 0 ? 'after the cashback' : i.noFees ? 'before any new lender fees' : 'up front';
+    $('swAsk').hidden = !i.noFees;
     $('swAheadL').textContent = 'After ' + yrs;
     $('swAhead').textContent = none ? '-' : money(r.ahead) + (r.ahead >= 0 ? ' ahead' : ' behind');
     $('swAheadS').textContent = i.restart ? 'if you still paid it off over ' + plural(i.years, 'year') : 'repayments saved, less the costs';

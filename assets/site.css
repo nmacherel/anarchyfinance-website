@@ -92,7 +92,16 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
 .drop a{padding:10px 14px;border-radius:8px}
 .navl a{font-size:.98em;color:var(--olive);padding:6px 12px;margin:0 -12px;border-radius:999px;transition:background .2s,color .2s}
 .navl > a + a, .navl > a + .more{margin-left:0}
-.navl a.active{font-weight:600;box-shadow:inset 0 -2px 0 var(--olive);border-radius:0}
+/* active page: underline drawn as a background, so the lime hover/press pill keeps its round corners */
+.navl a.active{font-weight:600;background-image:linear-gradient(var(--olive),var(--olive));background-size:calc(100% - 24px) 2px;background-position:center bottom;background-repeat:no-repeat}
+.drop a.active{background-size:calc(100% - 28px) 2px}
+.hphone{display:none;align-items:center;gap:8px;font-weight:600;color:var(--olive);padding:6px 12px;border-radius:999px;transition:background .2s;white-space:nowrap}
+.hphone svg{width:16px;height:16px}
+.hphone:hover{background:var(--lime)}
+@media (min-width:1600px){.hphone{display:inline-flex}}
+.cta .call{margin:14px 0 0;font-weight:300;color:var(--bone)}
+.cta .call a{font-weight:600;color:var(--bone);padding:2px 8px;margin:0 -8px;border-radius:999px;transition:background .2s,color .2s;white-space:nowrap}
+.cta .call a:hover{background:var(--lime);color:var(--olive)}
 .logo{display:block;flex:none;width:clamp(170px,13vw,230px);color:var(--olive)}
 .logo svg{width:100%;height:auto;display:block}
 
@@ -485,6 +494,7 @@ form.cf input:focus,form.cf textarea:focus,form.cf select:focus{outline:3px soli
 .sd-rows div.t{border-top:1.5px solid rgba(35,47,36,.25);padding-top:8px;font-weight:700;color:var(--olive)}
 .sd-rows b{white-space:nowrap;color:var(--olive)}
 .sd-rows small{display:block;color:#4d564e;font-weight:400}
+.sw-ask{margin:-6px 0 18px}
 
 /* Footer (as the original site) */
 footer{padding:44px 0 26px;font-size:.82em}
