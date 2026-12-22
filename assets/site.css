@@ -485,7 +485,6 @@ form.cf input:focus,form.cf textarea:focus,form.cf select:focus{outline:3px soli
 .sd-rows div.t{border-top:1.5px solid rgba(35,47,36,.25);padding-top:8px;font-weight:700;color:var(--olive)}
 .sd-rows b{white-space:nowrap;color:var(--olive)}
 .sd-rows small{display:block;color:#4d564e;font-weight:400}
-.sd-src{font-weight:600;color:var(--olive);text-decoration:underline;text-underline-offset:3px}
 
 /* Footer (as the original site) */
 footer{padding:44px 0 26px;font-size:.82em}
