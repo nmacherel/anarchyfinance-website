@@ -44,8 +44,8 @@
       <a href="/first-home/" data-nav="first-home">First Home</a>
       <a href="/next-home/" data-nav="next-home">Next Home</a>
       <a href="/refinance/" data-nav="refinance">Refinance</a>
-      <a href="/something-else/" data-nav="something-else">Something Else</a>
-      <a href="/calculators/" data-nav="calculators">Calculators</a>
+      <div class="dd"><a href="/something-else/" data-nav="something-else" aria-haspopup="true">Something Else</a><div class="ddm"><div class="ddb"><a href="/something-else/#investment" data-tab="investment">Investment</a><a href="/something-else/#vehicle" data-tab="vehicle">Vehicle &amp; Asset</a><a href="/something-else/#business" data-tab="business">Commercial &amp; Business</a><a href="/something-else/#smsf" data-tab="smsf">SMSF</a><a href="/something-else/#other" data-tab="other">Something else</a></div></div></div>
+      <div class="dd"><a href="/calculators/" data-nav="calculators" aria-haspopup="true">Calculators</a><div class="ddm"><div class="ddb"><a href="/calculators/">Borrowing power</a><a href="/calculators/#repayments">Repayments</a></div></div></div>
       <a href="/about/" data-nav="about">About</a>
       <a href="/contact/" data-nav="contact">Contact</a>
       <div class="more" id="more"><button type="button" aria-expanded="false" aria-haspopup="true">More</button><div class="drop" id="drop"></div></div>
@@ -55,6 +55,7 @@
       <a class="soc" href="https://www.youtube.com/@AnarchyFinance" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#yt"/></svg></a>
       <a class="chatlink" href="/contact/">Let's Chat</a>
     </div>
+    <a class="callbtn" href="tel:+61490705204" aria-label="Call Nic on 0490 705 204"><svg><use href="#phone"/></svg></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg><use href="#menu"/></svg></button>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile">
@@ -63,10 +64,13 @@
     <a href="/next-home/">Next Home</a>
     <a href="/refinance/">Refinance</a>
     <a href="/something-else/">Something Else</a>
+    <div class="msub"><a href="/something-else/#investment" data-tab="investment">Investment</a><a href="/something-else/#vehicle" data-tab="vehicle">Vehicle &amp; Asset</a><a href="/something-else/#business" data-tab="business">Commercial &amp; Business</a><a href="/something-else/#smsf" data-tab="smsf">SMSF</a></div>
     <a href="/calculators/">Calculators</a>
+    <div class="msub"><a href="/calculators/">Borrowing power</a><a href="/calculators/#repayments">Repayments</a></div>
     <a href="/about/">About</a>
     <a href="/contact/">Contact</a>
     <a href="/contact/" class="btn solid">Let's Chat</a>
+    <a href="tel:+61490705204" class="btn mcall"><svg><use href="#phone"/></svg>Call 0490 705 204</a>
     <div class="msoc"><a class="soc" href="https://www.instagram.com/anarchyfinance" aria-label="Instagram"><svg><use href="#ig"/></svg></a><a class="soc" href="https://www.youtube.com/@AnarchyFinance" aria-label="YouTube"><svg><use href="#yt"/></svg></a></div>
   </nav>
 </header>
@@ -85,6 +89,10 @@
       <div class="rv">
         <h1 style="font-size:clamp(2.6rem,5.4vw,4.8rem)">Let’s Connect</h1>
         <p class="sub thin">Let’s work through your next steps.</p>
+        <div class="nextsteps">
+          <h2>What happens next</h2>
+          <ol><li><b>You get in touch.</b> Book a time, send the form or give Nic a call.</li><li><b>We chat.</b> Nic talks through where you’re at and what you want to do. It’s commitment-free.</li><li><b>You get a plan.</b> If it makes sense to go ahead, we map out your options and next steps together.</li></ol>
+        </div>
         <div class="cdetails" style="margin-top:26px">
           <a href="mailto:nic@anarchyfinance.com.au"><svg><use href="#mail"/></svg>nic@anarchyfinance.com.au</a>
           <a href="tel:+61490705204"><svg><use href="#phone"/></svg>0490 705 204</a>
@@ -133,7 +141,7 @@
     </div>
     <p class="disc">This page provides general information only and has been prepared without taking into account your objectives, financial situation or needs. We recommend that you consider whether it is appropriate for your circumstances and your full financial situation will need to be reviewed prior to acceptance of any offer or product. It does not constitute legal, tax or financial advice and you should always seek professional advice in relation to your individual circumstances.</p>
     <div class="row">
-      <span>©Anarchy Finance 2026</span>
+      <span class="fl">©Anarchy Finance 2026 · <a class="fphone" href="tel:+61490705204">0490 705 204</a> · MFAA member</span>
       <span class="lic">Anarchy Finance is a Credit Representative 566410 authorised under Australian Credit Licence 389328 | ABN 74684223309</span>
       <a class="lg" href="/legal/">Legal</a>
     </div>

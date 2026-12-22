@@ -24,7 +24,8 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   function route(){
     const raw = (location.hash || '').slice(1).split('?')[0];
     const single = pages.length === 1;
-    let tab = (raw === 'calculator' || raw === 'repayments') ? raw : null;
+    const tabs = $$('.ct-pan').map(p => p.dataset.ct);
+    let tab = tabs.includes(raw) ? raw : null;
     let page = single ? pages[0] : pages.find(p => p.dataset.page === (tab ? 'calculators' : (raw || 'home')));
     let el = null;
     if (raw && !tab && (!page || single)) { el = document.getElementById(raw); if (el && el.classList.contains('page')) el = null; }
@@ -67,7 +68,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
 
   /* ---------- Priority nav: links that don't fit go into "More" ---------- */
   const navl = $('#navl'), more = $('#more'), drop = $('#drop'), moreBtn = more.querySelector('button');
-  const links = [...navl.querySelectorAll(':scope > a')];
+  const links = [...navl.querySelectorAll(':scope > a, :scope > .dd')];
   function fitNav(){
     links.forEach(a => { a.classList.remove('hide'); }); drop.innerHTML=''; more.classList.remove('show');
     if (getComputedStyle(navl).display === 'none') return;
@@ -149,7 +150,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
         return '<article class="rev"><p class="key">'+esc(keyLine(text))+'</p><div class="full">'+paras+'</div><button class="more" aria-expanded="false">Read more</button><div class="who"><strong>'+name+'</strong></div></article>';
       }).join('');
       $$('#reviews .rev').forEach(bindReview);
-      $('#gSrc').hidden = false;   // Google's terms require this attribution whenever live reviews are shown
+      // Google's terms require this attribution whenever live reviews are shown
       $('#gSrc').innerHTML = 'Google Maps' + (place.googleMapsURI ? ' · <a class="tlink" href="'+esc(place.googleMapsURI)+'" target="_blank" rel="noopener">See all reviews</a>' : '');
       syncReviews();
     }catch(e){ console.warn('Google reviews unavailable, showing saved reviews.', e); }
@@ -258,7 +259,8 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     $$('.panel').forEach(p => p.classList.toggle('on', p.dataset.p === t));
   }
   $$('#seTabs .tab').forEach(b => b.addEventListener('click', () => selectTab(b.dataset.t)));
-  $$('.off[data-tab]').forEach(a => a.addEventListener('click', () => { pendingTab = a.dataset.tab; }));
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-tab]'); if (!a) return; pendingTab = a.dataset.tab;
+    const pg = $('.page.active'); if (pg && pg.dataset.page === 'something-else' && (pages.length === 1 || location.hash === '#something-else')){ selectTab(pendingTab); pendingTab = null; } });
 
   /* ---------- Contact form: posts to the shared Apps Script endpoint, falls back to email ---------- */
   const cfShown = Date.now();
