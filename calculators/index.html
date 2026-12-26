@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+<title>Mortgage Calculators | Anarchy Finance</title>
+<meta name="description" content="Mortgage calculators for borrowing power, repayments, whether refinancing is worth it, and stamp duty in every state, including NSW first home buyer savings.">
+<link rel="canonical" href="https://anarchyfinance.com.au/calculators/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anarchy Finance">
+<meta property="og:title" content="Mortgage Calculators | Anarchy Finance">
+<meta property="og:description" content="Mortgage calculators for borrowing power, repayments, whether refinancing is worth it, and stamp duty in every state, including NSW first home buyer savings.">
+<meta property="og:url" content="https://anarchyfinance.com.au/calculators/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="yt" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></symbol>
+  <symbol id="arL" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="arR" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+  <!-- Anarchy Finance service icons: one line weight (5px on a 120 grid), round caps --><symbol id="ic-first-home" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 58 60 20l46 38"/><path d="M24 50v52h36"/><path d="M96 50v18"/><path d="M36 102V78h18v24"/><circle cx="84" cy="84" r="11"/><path d="M91 92l15 15"/><path d="M99 100l6-6"/><path d="M103 104l5-5"/></symbol><symbol id="ic-refinance" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 56 60 18l46 38"/><path d="M24 48v54h72V48"/><path d="M42 68a19 19 0 0 1 33-8"/><path d="M77 50v11H66"/><path d="M78 80a19 19 0 0 1-33 8"/><path d="M43 98V87h11"/></symbol><symbol id="ic-next-home" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 80 30 62l22 18"/><path d="M14 75v27h32V75"/><path d="M52 54 82 30l30 24"/><path d="M60 48v54h44V48"/><path d="M76 102V82h12v20"/><path d="M22 52C26 34 40 22 58 18"/><path d="M50 12l9 6-6 9"/></symbol><symbol id="ic-investment" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 64 34 42l26 22"/><path d="M16 58v44h36V58"/><path d="M28 102V84h12v18"/><path d="M74 102V82"/><path d="M90 102V68"/><path d="M106 102V54"/><path d="M68 54l18-16 10 8 16-18"/><path d="M103 26h10v10"/></symbol><symbol id="ic-vehicle-asset" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 84h-8V68l14-6 12-18h40l18 18h12a4 4 0 0 1 4 4v18h-10"/><path d="M38 44l-4 18h62"/><path d="M62 44v18"/><circle cx="32" cy="84" r="10"/><circle cx="90" cy="84" r="10"/><path d="M42 84h38"/></symbol><symbol id="ic-commercial-business" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 24h76l8 22H14z"/><path d="M14 46c0 7 5 12 11.5 12S37 53 37 46c0 7 5 12 11.5 12S60 53 60 46c0 7 5 12 11.5 12S83 53 83 46c0 7 5 12 11.5 12S106 53 106 46"/><path d="M22 58v44h76V58"/><path d="M34 102V74h20v28"/><path d="M66 74h20v14H66z"/><path d="M10 102h100"/></symbol><symbol id="ic-smsf" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 12l40 14v26c0 28-18 46-40 56-22-10-40-28-40-56V26z"/><path d="M38 66 60 48l22 18"/><path d="M45 61v21h30V61"/><path d="M56 82V72h8v10"/></symbol><symbol id="ic-something-else" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 22h80a8 8 0 0 1 8 8v46a8 8 0 0 1-8 8H54l-22 18V84H20a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z"/><path d="M49 44a11 11 0 1 1 15 10c-3 1.6-4 3.6-4 7.5"/><path d="M60 72v.5"/></symbol>
+  <symbol id="i-refi" viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M14 54 60 16l46 38"/><path d="M24 46v52h72V46"/><path d="M44 64a17 17 0 0 1 30-6"/><path d="M76 50v9h-9"/><path d="M76 74a17 17 0 0 1-30 6"/><path d="M44 88v-9h9"/></symbol>
+  <symbol id="i-car" viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M14 74V58l12-24h56l14 24h10v16z"/><path d="M30 34l-6 24h74"/><circle cx="34" cy="78" r="10"/><circle cx="88" cy="78" r="10"/><path d="M58 34v24"/></symbol>
+  <symbol id="i-biz" viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M16 96V40h40v56"/><path d="M56 56h48v40"/><path d="M8 96h104"/><path d="M28 54h16M28 70h16M68 70h24M68 82h24"/><path d="M36 40V22h0"/></symbol>
+  <symbol id="i-smsf" viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 56 52 24l40 32"/><path d="M20 50v46h64V50"/><path d="M44 96V74h16v22"/><circle cx="94" cy="34" r="16"/><path d="M94 26v16M88 30h9a4 4 0 0 1 0 8h-6"/></symbol>
+</svg>
+
+<header class="site" id="hdr">
+  <div class="bar">
+    <a href="/" class="logo" aria-label="Anarchy Finance home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 709 146" role="img" aria-label="Anarchy Finance"><path fill="currentColor" fill-rule="evenodd" d="M394.91,25.58 C394.91,29.46 394.26,32.64 392.95,35.13 C391.49,37.92 389.7,40.04 387.57,41.5 C385.04,43.23 382.35,44.49 379.49,45.29 C378.08,45.69 376.59,46.02 375.02,46.28 C377.73,46.53 380.11,46.89 382.18,47.37 C385.98,48.26 388.76,49.81 390.5,52.03 C392.3,54.18 393.2,57.49 393.2,61.94 L393.2,80.79 L376.92,80.79 L376.92,63.04 C376.92,59.92 376.39,57.6 375.32,56.07 C374.19,54.29 372.31,53.12 369.69,52.54 C366.69,51.87 362.73,51.54 357.82,51.54 L327.09,51.54 L327.09,80.79 L310.81,80.79 L310.81,1.59 L364.55,1.59 C370.71,1.59 376.06,2.45 380.59,4.16 C384.93,5.69 388.44,8.3 391.12,12 C393.65,15.49 394.91,20.02 394.91,25.58 L394.91,25.58 zM438.98,2.69 C444.97,0.9 451.74,0 459.3,0 C477,0 489.81,4.73 497.74,14.2 C501.54,18.74 503.75,24.21 504.35,30.6 L488.19,30.6 C485.92,23.53 480.94,18.68 473.26,16.04 C469.46,14.73 464.81,14.08 459.3,14.08 C452.67,14.08 446.79,15.14 441.67,17.26 C436.65,19.34 432.74,22.4 429.92,26.44 C427.15,30.42 425.76,35.4 425.76,41.38 C425.76,47.27 427.15,52.21 429.92,56.19 C435.61,64.35 445.4,68.43 459.3,68.43 C464.81,68.43 469.46,67.77 473.25,66.44 C477.12,65.09 480.3,63.22 482.81,60.84 C485.34,58.31 487.13,55.45 488.19,52.27 L504.35,52.27 C503.61,58.65 501.37,64.07 497.62,68.55 C493.79,73.12 488.69,76.55 482.32,78.84 C475.71,81.2 468.04,82.39 459.3,82.39 C451.88,82.39 445.1,81.54 438.97,79.84 C432.8,78.13 427.48,75.56 423.03,72.15 C418.62,68.76 415.18,64.5 412.7,59.35 C410.23,54.22 408.99,48.23 408.99,41.38 C408.99,34.52 410.21,28.52 412.66,23.38 C415.13,18.19 418.6,13.91 423.07,10.53 C427.42,7.02 432.72,4.41 438.98,2.69 L438.98,2.69 zM657.49,55.82 L622.73,1.59 L641.58,1.59 L665.9,40.97 L689.81,1.59 L708.66,1.59 L673.9,55.82 L673.9,80.79 L657.49,80.79 L657.49,55.82 L657.49,55.82 zM261.72,1.59 L299.3,80.79 L281.55,80.79 L273.68,63.53 L232.33,63.53 L224.51,80.79 L206.88,80.79 L244.1,1.59 L261.72,1.59 L261.72,1.59 zM120.21,1.59 L179.09,59.57 L179.09,1.59 L195.37,1.59 L195.37,80.79 L179.09,80.79 L120.21,23.26 L120.21,80.79 L103.93,80.79 L103.93,1.59 L120.21,1.59 L120.21,1.59 zM364.55,38.81 C371.36,38.81 375.73,36.45 377.69,31.73 C378.32,30.21 378.63,28.49 378.63,26.56 C378.63,22.96 377.45,20.23 375.08,18.36 C372.58,16.49 369.07,15.55 364.55,15.55 L327.09,15.55 L327.09,38.81 L364.55,38.81 L364.55,38.81 zM375.02,46.28 C373.38,46.55 373.38,46.55 375.02,46.28 L375.02,46.28 zM594.69,47.86 L536.55,47.86 L536.55,80.79 L520.26,80.79 L520.26,1.59 L536.55,1.59 L536.55,34.28 L594.69,34.28 L594.69,1.59 L610.97,1.59 L610.97,80.79 L594.69,80.79 L594.69,47.86 L594.69,47.86 zM238.48,49.95 L267.48,49.95 L252.92,18.04 L238.48,49.95 L238.48,49.95 zM92.19,81.00 L74.48,81.00 L66.63,63.78 L25.38,63.78 L17.58,81.00 L-0.00,81.00 L18.86,40.86 L36.09,40.85 L31.51,50.23 L60.44,50.23 L38.46,2.13 L54.70,2.00 L92.19,81.00 L92.19,81.00 z"/><path fill="currentColor" fill-rule="evenodd" d="M186.28,107.55 L186.28,119.47 L214.22,119.47 L214.22,126.6 L186.28,126.6 L186.28,144.27 L177.17,144.27 L177.17,99.95 L220.39,99.95 L220.39,107.55 L186.28,107.55 L186.28,107.55 zM359.43,144.27 L349.5,144.27 L345.1,134.61 L321.96,134.61 L317.58,144.27 L307.72,144.27 L328.54,99.95 L338.41,99.95 L359.43,144.27 L359.43,144.27 zM325.4,127.01 L341.63,127.01 L333.48,109.16 L325.4,127.01 L325.4,127.01 zM454.1,106.94 C450.38,106.94 447.1,107.53 444.23,108.72 C441.42,109.88 439.23,111.59 437.66,113.86 C436.1,116.08 435.33,118.87 435.33,122.21 C435.33,125.51 436.1,128.27 437.66,130.5 C440.84,135.07 446.32,137.35 454.1,137.35 C457.18,137.35 459.78,136.98 461.9,136.24 C464.06,135.48 465.85,134.44 467.25,133.1 C468.66,131.69 469.67,130.09 470.26,128.31 L479.3,128.31 C478.89,131.87 477.63,134.91 475.53,137.42 C473.39,139.98 470.54,141.89 466.97,143.17 C463.28,144.5 458.99,145.16 454.1,145.16 C449.94,145.16 446.15,144.68 442.72,143.73 C439.27,142.77 436.29,141.34 433.8,139.43 C431.33,137.54 429.41,135.15 428.02,132.27 C426.64,129.4 425.94,126.05 425.94,122.21 C425.94,118.38 426.63,115.02 428,112.14 C429.38,109.24 431.32,106.84 433.82,104.95 C436.26,102.99 439.22,101.53 442.72,100.57 C446.07,99.56 449.86,99.06 454.1,99.06 C464,99.06 471.16,101.71 475.6,107.01 C477.73,109.55 478.96,112.6 479.3,116.18 L470.26,116.18 C468.99,112.23 466.2,109.51 461.9,108.03 C459.78,107.3 457.18,106.94 454.1,106.94 L454.1,106.94 zM531.43,107.55 L497.32,107.55 L497.32,118.58 L525.26,118.58 L525.26,125.77 L497.32,125.77 L497.32,136.66 L531.5,136.66 L531.5,144.27 L488.21,144.27 L488.21,99.95 L531.43,99.95 L531.43,107.55 L531.43,107.55 zM365.87,144.27 L365.87,99.95 L374.98,99.95 L407.93,132.39 L407.93,99.95 L417.04,99.95 L417.04,144.27 L407.93,144.27 L374.98,112.08 L374.98,144.27 L365.87,144.27 L365.87,144.27 zM301.28,99.95 L301.28,144.27 L292.17,144.27 L259.22,112.08 L259.22,144.27 L250.11,144.27 L250.11,99.95 L259.22,99.95 L292.17,132.39 L292.17,99.95 L301.28,99.95 L301.28,99.95 zM229.22,144.27 L229.22,99.95 L238.33,99.95 L238.33,144.27 L229.22,144.27 L229.22,144.27 z"/></svg></a>
+    <nav class="navl" id="navl" aria-label="Main">
+      <a href="/first-home/" data-nav="first-home">First Home</a>
+      <a href="/next-home/" data-nav="next-home">Next Home</a>
+      <a href="/refinance/" data-nav="refinance">Refinance</a>
+      <div class="dd"><a href="/something-else/" data-nav="something-else" aria-haspopup="true">Something Else</a><div class="ddm"><div class="ddb"><a href="/something-else/#investment" data-tab="investment">Investment</a><a href="/something-else/#vehicle" data-tab="vehicle">Vehicle &amp; Asset</a><a href="/something-else/#business" data-tab="business">Commercial &amp; Business</a><a href="/something-else/#smsf" data-tab="smsf">SMSF</a><a href="/something-else/#other" data-tab="other">Something else</a></div></div></div>
+      <div class="dd"><a href="/calculators/" data-nav="calculators" aria-haspopup="true">Calculators</a><div class="ddm"><div class="ddb"><a href="/calculators/">Borrowing power</a><a href="/calculators/#repayments">Repayments</a><a href="/calculators/#switching">Is it worth switching?</a><a href="/calculators/#stamp-duty">Stamp duty</a></div></div></div>
+      <a href="/about/" data-nav="about">About</a>
+      <a href="/contact/" data-nav="contact">Contact</a>
+      <div class="more" id="more"><button type="button" aria-expanded="false" aria-haspopup="true">More</button><div class="drop" id="drop"></div></div>
+    </nav>
+    <div class="navr">
+      <a class="hphone" href="tel:+61490705204" aria-label="Call Nic on 0490 705 204"><svg><use href="#phone"/></svg>0490 705 204</a>
+      <a class="soc" href="https://www.instagram.com/anarchyfinance" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
+      <a class="soc" href="https://www.youtube.com/@AnarchyFinance" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#yt"/></svg></a>
+      <a class="chatlink" href="/contact/">Let's Chat</a>
+    </div>
+    <a class="callbtn" href="tel:+61490705204" aria-label="Call Nic on 0490 705 204"><svg><use href="#phone"/></svg></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg><use href="#menu"/></svg></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile">
+    <a href="/">Home</a>
+    <a href="/first-home/">First Home</a>
+    <a href="/next-home/">Next Home</a>
+    <a href="/refinance/">Refinance</a>
+    <a href="/something-else/">Something Else</a>
+    <div class="msub"><a href="/something-else/#investment" data-tab="investment">Investment</a><a href="/something-else/#vehicle" data-tab="vehicle">Vehicle &amp; Asset</a><a href="/something-else/#business" data-tab="business">Commercial &amp; Business</a><a href="/something-else/#smsf" data-tab="smsf">SMSF</a></div>
+    <a href="/calculators/">Calculators</a>
+    <div class="msub"><a href="/calculators/">Borrowing power</a><a href="/calculators/#repayments">Repayments</a><a href="/calculators/#switching">Is it worth switching?</a><a href="/calculators/#stamp-duty">Stamp duty</a></div>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+    <a href="/contact/" class="btn solid">Let's Chat</a>
+    <a href="tel:+61490705204" class="btn mcall"><svg><use href="#phone"/></svg>Call 0490 705 204</a>
+    <div class="msoc"><a class="soc" href="https://www.instagram.com/anarchyfinance" aria-label="Instagram"><svg><use href="#ig"/></svg></a><a class="soc" href="https://www.youtube.com/@AnarchyFinance" aria-label="YouTube"><svg><use href="#yt"/></svg></a></div>
+  </nav>
+</header>
+
+<main>
+<div class="page active" data-page="calculators" data-title="Mortgage Calculators | Anarchy Finance">
+  <section class="ct-top">
+    <div class="wrap">
+      <h1 class="ct-h">Mortgage calculators</h1>
+      <div class="ct-tabs" role="tablist" aria-label="Calculators">
+        <a href="/calculators/" role="tab" data-ct="calculator">Borrowing power</a>
+        <a href="/calculators/#repayments" role="tab" data-ct="repayments">Repayments</a>
+        <a href="/calculators/#switching" role="tab" data-ct="switching">Is it worth switching?</a>
+        <a href="/calculators/#stamp-duty" role="tab" data-ct="stamp-duty">Stamp duty</a>
+      </div>
+    </div>
+  </section>
+  <div class="ct-pan" data-ct="calculator" data-title="Borrowing Power Calculator | Anarchy Finance" role="tabpanel">
+  <section>
+    <div class="wrap">
+      <div class="bc-head rv">
+        <h2>Borrowing power calculator</h2>
+        <p>What could a lender actually lend you? We test your numbers the way lenders do, with their buffer rate, living cost benchmark and debt rules, so the answer is closer to the real thing.</p>
+      </div>
+
+      <div class="bc" id="bc">
+        <form class="bc-in rv" id="bcForm" novalidate>
+          <div class="bc-2">
+            <div class="bc-f">
+              <span class="bc-l">Who’s applying</span>
+              <div class="chips" role="radiogroup" aria-label="Who is applying">
+                <label><input type="radio" name="bcWho" value="1"><span>Just me</span></label>
+                <label><input type="radio" name="bcWho" value="2" checked><span>Two of us</span></label>
+              </div>
+            </div>
+            <div class="bc-f">
+              <span class="bc-l">Buying to</span>
+              <div class="chips" role="radiogroup" aria-label="Buying to live in or invest">
+                <label><input type="radio" name="bcGoal" value="live" checked><span>Live in</span></label>
+                <label><input type="radio" name="bcGoal" value="inv"><span>Invest</span></label>
+              </div>
+            </div>
+          </div>
+          <label class="bc-check bc-fhb"><input type="checkbox" id="bcFhb" checked><span>First home buyer in NSW <small>applies stamp duty savings and the 5% Deposit Scheme</small></span></label>
+          <div class="bc-f">
+            <span class="bc-l">Dependants</span>
+            <div class="chips" role="radiogroup" aria-label="Number of dependants">
+              <label><input type="radio" name="bcDeps" value="0" checked><span>0</span></label>
+              <label><input type="radio" name="bcDeps" value="1"><span>1</span></label>
+              <label><input type="radio" name="bcDeps" value="2"><span>2</span></label>
+              <label><input type="radio" name="bcDeps" value="3"><span>3</span></label>
+              <label><input type="radio" name="bcDeps" value="4"><span>4</span></label>
+              <label><input type="radio" name="bcDeps" value="5"><span>5+</span></label>
+            </div>
+          </div>
+
+          <h3 class="bc-sub">Income <small>before tax, per year</small></h3>
+          <div class="bc-f">
+            <label for="bcInc1"><span id="bcIncL">Your salary</span></label>
+            <div class="bc-box"><span>$</span><input id="bcInc1" data-money inputmode="numeric" autocomplete="off" value="95,000"></div>
+            <input type="range" data-for="bcInc1" min="0" max="400000" step="1000" aria-label="Salary slider">
+          </div>
+          <div class="bc-f">
+            <label for="bcVar1">Bonus, overtime or commission</label>
+            <div class="bc-box"><span>$</span><input id="bcVar1" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+          </div>
+          <label class="bc-check"><input type="checkbox" id="bcHelp1"><span>I have a HECS/HELP debt</span></label>
+
+          <div class="bc-p2">
+            <div class="bc-f">
+              <label for="bcInc2">Partner’s salary</label>
+              <div class="bc-box"><span>$</span><input id="bcInc2" data-money inputmode="numeric" autocomplete="off" value="75,000"></div>
+              <input type="range" data-for="bcInc2" min="0" max="400000" step="1000" aria-label="Partner salary slider">
+            </div>
+            <div class="bc-f">
+              <label for="bcVar2">Partner’s bonus, overtime or commission</label>
+              <div class="bc-box"><span>$</span><input id="bcVar2" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+            </div>
+            <label class="bc-check"><input type="checkbox" id="bcHelp2"><span>My partner has a HECS/HELP debt</span></label>
+          </div>
+
+          <div class="bc-f bc-invf">
+            <label for="bcRentNew">Expected rent on the new property <small>per week</small></label>
+            <div class="bc-box"><span>$</span><input id="bcRentNew" data-money inputmode="numeric" autocomplete="off" value="600"></div>
+          </div>
+
+          <details class="bc-more" id="bcMore">
+            <summary>Other income or property</summary>
+            <div class="in">
+              <div class="bc-f">
+                <label for="bcRentEx">Rent from property you already own <small>per year</small></label>
+                <div class="bc-box"><span>$</span><input id="bcRentEx" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+              </div>
+              <div class="bc-f">
+                <label for="bcMtg">Home loans you’ll keep <small>total balance</small></label>
+                <div class="bc-box"><span>$</span><input id="bcMtg" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+              </div>
+              <div class="bc-f">
+                <label for="bcOther">Tax-free income, like family payments <small>per year</small></label>
+                <div class="bc-box"><span>$</span><input id="bcOther" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+              </div>
+            </div>
+          </details>
+
+          <h3 class="bc-sub">Spending and debts</h3>
+          <div class="bc-f">
+            <label for="bcLiving">Living costs <small>per month, optional</small></label>
+            <div class="bc-box"><span>$</span><input id="bcLiving" data-money data-blank="1" inputmode="numeric" autocomplete="off" value="" placeholder="Leave blank to use the benchmark"></div>
+            <p class="bc-hint">Groceries, bills, transport, insurance and so on. Not rent or loan repayments.</p>
+          </div>
+          <div class="bc-2">
+            <div class="bc-f">
+              <label for="bcCc">Credit card limits <small>total</small></label>
+              <div class="bc-box"><span>$</span><input id="bcCc" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+            </div>
+            <div class="bc-f">
+              <label for="bcLoans">Car and personal loans <small>per month</small></label>
+              <div class="bc-box"><span>$</span><input id="bcLoans" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+            </div>
+          </div>
+
+          <h3 class="bc-sub">Your loan</h3>
+          <div class="bc-2">
+            <div class="bc-f">
+              <label for="bcRate">Interest rate</label>
+              <div class="bc-box"><input id="bcRate" inputmode="decimal" autocomplete="off" value="6.64"><span class="u">% p.a.</span></div>
+            </div>
+            <div class="bc-f">
+              <label for="bcTerm">Loan term</label>
+              <div class="bc-box"><input id="bcTerm" inputmode="numeric" autocomplete="off" value="30"><span class="u">years</span></div>
+            </div>
+          </div>
+          <div class="bc-f">
+            <label for="bcSave">Savings for a deposit <small>optional</small></label>
+            <div class="bc-box"><span>$</span><input id="bcSave" data-money inputmode="numeric" autocomplete="off" value="80,000"></div>
+            <input type="range" data-for="bcSave" min="0" max="500000" step="5000" aria-label="Savings slider">
+          </div>
+        </form>
+
+        <div class="bc-out rv d1" aria-live="polite">
+          <div class="bc-hero" id="bcHero">
+            <div class="lbl">You could borrow around</div>
+            <div class="big" id="bcBig">$0</div>
+            <div class="sub" id="bcRange"></div>
+          </div>
+          <div class="bc-tiles">
+            <div class="bc-t"><div class="lbl">Property budget</div><div class="v" id="bcPrice">-</div><div class="s" id="bcPriceS"></div></div>
+            <div class="bc-t"><div class="lbl">Repayments</div><div class="v" id="bcRepay">-</div><div class="s" id="bcRepayS"></div></div>
+            <div class="bc-t"><div class="lbl">Comparison rate</div><div class="v" id="bcComp">-</div><div class="s" id="bcCompS"></div></div>
+            <div class="bc-t"><div class="lbl">Living costs used</div><div class="v" id="bcLiv">-</div><div class="s" id="bcLivS"></div></div>
+          </div>
+
+          <div class="bc-card">
+            <div class="top"><h3>Where your pay goes</h3><span>Take-home <b id="bcNet">$0</b> a month</span></div>
+            <div class="bc-bar-chart" id="bcBar" aria-hidden="true"></div>
+            <div class="bc-leg" id="bcLeg"></div>
+            <p class="bc-hint">How a lender sees your month, with the new loan tested at <b id="bcAr">-</b> instead of your rate.</p>
+          </div>
+
+          <div class="bc-card" id="bcNotesW" hidden>
+            <div class="top"><h3>Worth knowing</h3></div>
+            <ul class="bc-notes" id="bcNotes"></ul>
+          </div>
+
+          <div class="bc-card bc-pdf" id="bcPdfW">
+            <div class="top"><h3>Get the full breakdown</h3></div>
+            <p class="bc-hint">A PDF with your numbers, stamp duty and buying costs, what happens if rates rise, ways to lift your borrowing and your next steps.</p>
+            <form id="bcPdfForm" novalidate>
+              <div class="bc-2">
+                <div class="bc-f"><label for="bcPdfName">First name</label><div class="bc-box"><input id="bcPdfName" autocomplete="given-name"></div></div>
+                <div class="bc-f"><label for="bcPdfEmail">Email</label><div class="bc-box"><input id="bcPdfEmail" type="email" autocomplete="email" required></div></div>
+              </div>
+              <input type="text" name="website" class="bc-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <label class="bc-check"><input type="checkbox" id="bcPdfConsent"><span>Send me the occasional home loan tip. Unsubscribe any time.</span></label>
+              <div class="bc-acts">
+                <button type="submit" class="btn solid">Email me the PDF</button>
+                <button type="button" class="btn" id="bcPdfDl">Download instead</button>
+              </div>
+              <p class="bc-msg" id="bcPdfMsg" role="status"></p>
+            </form>
+          </div>
+
+          <div class="bc-next">
+            <h3>How’s this looking?</h3>
+            <p>This is a fair middle-of-the-market figure. With around 70 lenders on our panel, the right one could see things differently, especially with bonus income, investment property or a smaller deposit. Want to go a bit deeper? It’s a free chat with no obligation and no hard sell.</p>
+            <div class="btns"><a href="/contact/" class="btn ghost-light">Book a free chat</a><a href="https://start.anarchyfinance.com.au" class="tlink">Start online</a></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="bc-note">An estimate only, not a quote, pre-approval or credit advice. We test the loan at your rate plus 3% (or a floor rate, whichever is higher) over principal and interest, count about 80% of bonus, overtime and rent, use the higher of your living costs and a household spending benchmark, treat credit cards as 3.8% of the limit each month, and use 2026–27 tax and HECS/HELP rates. Estimates are rounded down and set slightly below the modelled maximum. The range reflects how stricter and more flexible lenders treat the same numbers. Property budget uses NSW 2026–27 stamp duty (with the First Home Buyers Assistance Scheme if ticked), about $3,000 of other buying costs, and indicative mortgage insurance above 80% unless the 5% Deposit Scheme applies. Your real borrowing power depends on your full situation and each lender’s policy on the day.<br><br>*Comparison rate is calculated on a secured loan of $150,000 over 25 years at the interest rate entered, assuming a $600 establishment fee, a $395 annual fee and a $350 discharge fee. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate. Figures current December 2026.</p>
+    </div>
+  </section>
+
+  <section class="sec flat cta"><div class="wrap ctab rv"><div><h2>Want the real number?</h2><p class="sub thin">Let’s run it properly together.</p></div><div class="side"><div class="btns"><a href="/contact/" class="btn lime">Let's Chat</a><a href="https://start.anarchyfinance.com.au" class="btn ghost-light">Start Online</a></div><p class="call">Or call Nic on <a href="tel:+61490705204">0490 705 204</a></p><p class="note">Every lender’s policy is different. We’ll look at your full situation.</p></div></div></section>
+  </div>
+  <div class="ct-pan" data-ct="repayments" data-title="Repayment Calculator | Anarchy Finance" role="tabpanel" hidden>
+  <section>
+    <div class="wrap">
+      <div class="rp-head rv">
+        <h2>Repayment calculator</h2>
+        <p>See your repayments, then see how fast extra repayments and an offset can make the loan disappear.</p>
+      </div>
+
+      <div class="rp" id="rp">
+        <form class="rp-in rv" id="rpForm" novalidate>
+          <div class="rp-f">
+            <label for="rpAmt">Loan amount</label>
+            <div class="rp-box"><span>$</span><input id="rpAmt" data-k="a" data-money inputmode="numeric" autocomplete="off" value="600,000"></div>
+            <input type="range" data-for="rpAmt" min="50000" max="3000000" step="5000" aria-label="Loan amount slider">
+          </div>
+          <div class="rp-2">
+            <div class="rp-f">
+              <label for="rpRate">Interest rate</label>
+              <div class="rp-box"><input id="rpRate" data-k="r" inputmode="decimal" autocomplete="off" value="5.99"><span class="u">% p.a.</span></div>
+              <input type="range" data-for="rpRate" min="1" max="12" step="0.01" aria-label="Interest rate slider">
+            </div>
+            <div class="rp-f">
+              <label for="rpTerm">Loan term</label>
+              <div class="rp-box"><input id="rpTerm" data-k="t" inputmode="numeric" autocomplete="off" value="30"><span class="u">years</span></div>
+              <input type="range" data-for="rpTerm" min="1" max="40" step="1" aria-label="Loan term slider">
+            </div>
+          </div>
+          <div class="rp-f">
+            <span class="rp-l">Repayments</span>
+            <div class="chips" role="radiogroup" aria-label="Repayment frequency">
+              <label><input type="radio" name="rpFreq" value="12" checked><span>Monthly</span></label>
+              <label><input type="radio" name="rpFreq" value="26"><span>Fortnightly</span></label>
+              <label><input type="radio" name="rpFreq" value="52"><span>Weekly</span></label>
+            </div>
+          </div>
+          <div class="rp-f">
+            <span class="rp-l">Loan type</span>
+            <div class="chips" role="radiogroup" aria-label="Loan type">
+              <label><input type="radio" name="rpType" value="pi" checked><span>Principal &amp; interest</span></label>
+              <label><input type="radio" name="rpType" value="io"><span>Interest only first</span></label>
+            </div>
+          </div>
+          <div class="rp-f" id="rpIoF" hidden>
+            <label for="rpIo">Interest-only period</label>
+            <div class="rp-box"><input id="rpIo" data-k="io" inputmode="numeric" autocomplete="off" value="5"><span class="u">years</span></div>
+          </div>
+
+          <h2 class="rp-sub">Pay it off faster</h2>
+          <div class="rp-f">
+            <label for="rpExtra">Extra repayment <small id="rpExtraU">per month</small></label>
+            <div class="rp-box"><span>$</span><input id="rpExtra" data-k="x" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+            <input type="range" data-for="rpExtra" min="0" max="5000" step="25" aria-label="Extra repayment slider">
+          </div>
+          <div class="rp-f">
+            <label for="rpOff">Offset balance</label>
+            <div class="rp-box"><span>$</span><input id="rpOff" data-k="o" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+            <input type="range" data-for="rpOff" min="0" max="500000" step="1000" aria-label="Offset balance slider">
+          </div>
+          <details class="more" id="rpMore">
+            <summary>More options</summary>
+            <div class="in">
+              <div class="rp-f">
+                <label for="rpOffAdd">Added to offset <small>per month</small></label>
+                <div class="rp-box"><span>$</span><input id="rpOffAdd" data-k="oa" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+              </div>
+              <div class="rp-2">
+                <div class="rp-f">
+                  <label for="rpLump">One-off lump sum</label>
+                  <div class="rp-box"><span>$</span><input id="rpLump" data-k="l" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+                </div>
+                <div class="rp-f">
+                  <label for="rpLumpYr">Paid in year</label>
+                  <div class="rp-box"><input id="rpLumpYr" data-k="ly" inputmode="numeric" autocomplete="off" value="1"></div>
+                </div>
+              </div>
+              <div class="rp-f">
+                <label for="rpFee">Loan fees <small>per year</small></label>
+                <div class="rp-box"><span>$</span><input id="rpFee" data-k="fe" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+              </div>
+            </div>
+          </details>
+        </form>
+
+        <div class="rp-out rv d1" aria-live="polite">
+          <div class="rp-hero" id="rpHero">
+            <div class="lbl" id="rpPayL">Your repayment</div>
+            <div class="big"><span id="rpPay">$0</span> <small id="rpPayU">/ month</small></div>
+            <div class="sub" id="rpPayS"></div>
+          </div>
+          <div class="rp-tiles">
+            <div class="rp-t"><div class="lbl">Debt-free</div><div class="v" id="rpFree">-</div><div class="s" id="rpFreeS"></div></div>
+            <div class="rp-t" id="rpSavedT"><div class="lbl">Time saved</div><div class="v" id="rpSaved">-</div><div class="s" id="rpSavedS"></div></div>
+            <div class="rp-t" id="rpIntSavedT"><div class="lbl">Interest saved</div><div class="v" id="rpIntSaved">-</div><div class="s" id="rpIntSavedS"></div></div>
+            <div class="rp-t"><div class="lbl">Total interest</div><div class="v" id="rpInt">-</div><div class="s" id="rpIntS"></div></div>
+          </div>
+          <div class="rp-row tip" id="rpTip" hidden></div>
+          <div class="rp-row">
+            <span>Debt-free in</span>
+            <span class="rp-box"><input id="rpGoal" inputmode="numeric" autocomplete="off" value="20" aria-label="Target years"></span>
+            <span>years?</span>
+            <span id="rpGoalO" style="display:contents"></span>
+          </div>
+          <div class="rp-row">
+            <span>If rates rise <small id="rpRiseU" style="color:var(--muted)"></small></span>
+            <span class="rp-rr" id="rpRise"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rp rp-chartw" style="display:block">
+        <div class="rp-chart rv">
+          <div class="top">
+            <h2>Loan balance</h2>
+            <div class="rp-leg"><span><i></i>Your plan</span><span><i class="b"></i>Standard repayments</span><span id="rpLegO" hidden><i class="o"></i>Offset</span></div>
+          </div>
+          <div class="rp-svgw"><svg class="rp-svg" id="rpSvg" role="img" aria-label="Loan balance over time"></svg><div class="rp-tt" id="rpTt"></div></div>
+          <details class="tbl">
+            <summary>Year by year</summary>
+            <div class="rp-tw"><table><thead><tr><th>Year</th><th>Paid</th><th>Interest</th><th>Offset</th><th>Balance</th></tr></thead><tbody id="rpTb"></tbody></table></div>
+          </details>
+          <div class="rp-acts">
+            <button type="button" class="btn" id="rpShare">Copy link</button>
+            <button type="button" class="btn" id="rpCsv">Download CSV</button>
+          </div>
+        </div>
+        <p class="rp-note">Estimates only, not a quote or credit advice. Assumes the rate stays the same for the whole loan, interest is charged each repayment period on the balance less your offset, and fees are paid separately. Your lender’s figures will differ slightly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec flat cta"><div class="wrap ctab rv"><div><h2>Want a sharper rate?</h2><p class="sub thin">Let’s look at your loan.</p></div><div class="side"><div class="btns"><a href="/contact/" class="btn lime">Let's Chat</a><a href="https://start.anarchyfinance.com.au" class="btn ghost-light">Start Online</a></div><p class="call">Or call Nic on <a href="tel:+61490705204">0490 705 204</a></p><p class="note">A commitment-free chat, in Gosford or over the phone.</p></div></div></section>
+  </div>
+  <div class="ct-pan" data-ct="switching" data-title="Is It Worth Switching? | Anarchy Finance" role="tabpanel" hidden>
+    <section>
+      <div class="wrap">
+        <div class="bc-head rv">
+          <h2>Is it worth switching?</h2>
+          <p>A lower rate only helps once it has paid for the cost of moving. Put your numbers in and see how long that takes, and whether staying put is the better call.</p>
+        </div>
+  
+        <div class="bc" id="sw">
+          <form class="bc-in rv" id="swForm" novalidate>
+            <div class="bc-f">
+              <label for="swBal">What you owe now</label>
+              <div class="bc-box"><span>$</span><input id="swBal" data-money inputmode="numeric" autocomplete="off" value="500,000"></div>
+              <input type="range" data-for="swBal" min="50000" max="2000000" step="5000" aria-label="Loan balance slider">
+            </div>
+            <div class="bc-2">
+              <div class="bc-f">
+                <label for="swYears">Years left</label>
+                <div class="bc-box"><input id="swYears" inputmode="numeric" autocomplete="off" value="25"><span class="u">years</span></div>
+              </div>
+              <div class="bc-f">
+                <label for="swVal">Home value <small>roughly</small></label>
+                <div class="bc-box"><span>$</span><input id="swVal" data-money inputmode="numeric" autocomplete="off" value="750,000"></div>
+              </div>
+            </div>
+            <div class="bc-2">
+              <div class="bc-f">
+                <label for="swOld">Your rate now</label>
+                <div class="bc-box"><input id="swOld" inputmode="decimal" autocomplete="off" value="6.44"><span class="u">% p.a.</span></div>
+              </div>
+              <div class="bc-f">
+                <label for="swNew">Rate if you switch</label>
+                <div class="bc-box"><input id="swNew" inputmode="decimal" autocomplete="off" value="6.19"><span class="u">% p.a.</span></div>
+              </div>
+            </div>
+            <div class="bc-f">
+              <span class="bc-l">Your current loan is</span>
+              <div class="chips" role="radiogroup" aria-label="Current loan type">
+                <label><input type="radio" name="swFix" value="var" checked><span>Variable</span></label>
+                <label><input type="radio" name="swFix" value="fix"><span>Fixed</span></label>
+              </div>
+            </div>
+            <div class="bc-f">
+              <span class="bc-l">Pay the new loan off over</span>
+              <div class="chips" role="radiogroup" aria-label="New loan term">
+                <label><input type="radio" name="swTerm" value="keep" checked><span id="swKeepL">The same 25 years</span></label>
+                <label><input type="radio" name="swTerm" value="new"><span>A new 30 years</span></label>
+              </div>
+            </div>
+            <div class="bc-f">
+              <label for="swStay">How long you’ll keep this loan <small>before selling or refinancing again</small></label>
+              <div class="bc-box"><input id="swStay" inputmode="numeric" autocomplete="off" value="5"><span class="u">years</span></div>
+              <input type="range" data-for="swStay" min="1" max="30" step="1" aria-label="Years you will keep the loan slider">
+            </div>
+  
+            <h3 class="bc-sub">What it costs to switch <small>change any of these</small></h3>
+            <div class="bc-f" id="swBreakF" hidden>
+              <label for="swBreak">Fixed-rate break cost</label>
+              <div class="bc-box"><span>$</span><input id="swBreak" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+              <p class="bc-hint">This can be large. Ask your lender for the figure in writing.</p>
+            </div>
+            <div class="bc-2">
+              <div class="bc-f">
+                <label for="swDis">Discharge fee <small>current lender</small></label>
+                <div class="bc-box"><span>$</span><input id="swDis" data-money inputmode="numeric" autocomplete="off" value="350"></div>
+              </div>
+              <div class="bc-f">
+                <label for="swReg">Registration <small>old off, new on</small></label>
+                <div class="bc-box"><span>$</span><input id="swReg" data-money inputmode="numeric" autocomplete="off" value="365"></div>
+              </div>
+            </div>
+            <div class="bc-2">
+              <div class="bc-f">
+                <label for="swApp">Application fee <small>new lender</small></label>
+                <div class="bc-box"><span>$</span><input id="swApp" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+              </div>
+              <div class="bc-f">
+                <label for="swValn">Valuation</label>
+                <div class="bc-box"><span>$</span><input id="swValn" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+              </div>
+            </div>
+            <div class="bc-2">
+              <div class="bc-f">
+                <label for="swSet">Settlement fee</label>
+                <div class="bc-box"><span>$</span><input id="swSet" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+              </div>
+              <div class="bc-f">
+                <label for="swCash">Cashback <small>comes off the cost</small></label>
+                <div class="bc-box"><span>$</span><input id="swCash" data-money inputmode="numeric" autocomplete="off" value="0"></div>
+              </div>
+            </div>
+            <p class="bc-hint sw-ask" id="swAsk">Application, valuation and settlement fees start at $0 because they vary by lender. Add yours, or the break-even will look too early.</p>
+            <div class="bc-f">
+              <label for="swLmi">Lenders mortgage insurance</label>
+              <div class="bc-box"><span>$</span><input id="swLmi" data-money data-blank="1" inputmode="numeric" autocomplete="off" value="" placeholder="Leave blank to estimate"></div>
+              <p class="bc-hint" id="swLmiS"></p>
+            </div>
+          </form>
+  
+          <div class="bc-out rv d1" aria-live="polite">
+            <div class="bc-hero" id="swHero">
+              <div class="lbl" id="swLbl">You’d break even in about</div>
+              <div class="big" id="swBig">-</div>
+              <div class="sub" id="swSub"></div>
+            </div>
+            <div class="bc-tiles">
+              <div class="bc-t"><div class="lbl">Repayments</div><div class="v" id="swPay">-</div><div class="s" id="swPayS"></div></div>
+              <div class="bc-t"><div class="lbl">Cost to switch</div><div class="v" id="swCost">-</div><div class="s" id="swCostS"></div></div>
+              <div class="bc-t"><div class="lbl" id="swAheadL">After 5 years</div><div class="v" id="swAhead">-</div><div class="s" id="swAheadS"></div></div>
+              <div class="bc-t"><div class="lbl">Over the full loan</div><div class="v" id="swLife">-</div><div class="s" id="swLifeS"></div></div>
+            </div>
+  
+            <div class="bc-card" id="swChartW">
+              <div class="top"><h3>When you get ahead</h3><span>Savings so far, less the cost to switch</span></div>
+              <div class="sw-svgw"><svg class="sw-svg" id="swSvg" role="img" aria-label="Savings less switching costs over time"></svg><div class="sw-tt" id="swTt"></div></div>
+            </div>
+  
+            <div class="bc-card">
+              <div class="top"><h3>How much lower is low enough?</h3></div>
+              <table class="sw-tb"><thead><tr><th scope="col">Rate drop</th><th scope="col">Saves a month</th><th scope="col">Break-even</th></tr></thead><tbody id="swGaps"></tbody></table>
+              <p class="bc-hint" id="swNeed"></p>
+            </div>
+  
+            <div class="bc-card" id="swNotesW" hidden>
+              <div class="top"><h3>Worth knowing</h3></div>
+              <ul class="bc-notes" id="swNotes"></ul>
+            </div>
+  
+            <div class="bc-next">
+              <h3>Not sure either way?</h3>
+              <p>Sometimes the shiny rate isn’t worth it, and we’ll tell you if yours isn’t. Bring your loan statement and we’ll check the real costs with you. It’s a free chat with no obligation and no hard sell.</p>
+              <div class="btns"><a href="/contact/" class="btn ghost-light">Book a free chat</a><a href="https://start.anarchyfinance.com.au" class="tlink">Start online</a></div>
+            </div>
+          </div>
+        </div>
+  
+        <p class="bc-note">An estimate only, not a quote or credit advice. The rates shown are examples to change, not offers. When you compare real loans, look at the comparison rate as well as the interest rate. Break-even is the cost to switch divided by the monthly saving, with principal and interest repayments, both rates staying the same, and both loans paid off over the years you have left. The discharge fee is a typical amount, not a quote. Application, valuation and settlement fees start at $0, so add what your lenders charge. Registration uses the NSW 2026–27 fee of $182.73 to remove the old mortgage and the same again to add the new one. Mortgage insurance is a rough guide, applies when you owe more than 80% of the home’s value, and is counted as paid up front. Ongoing account fees, offset accounts and tax aren’t included. Figures current December 2026.</p>
+      </div>
+    </section>
+  
+    <section class="sec flat cta"><div class="wrap ctab rv"><div><h2>Thinking about switching?</h2><p class="sub thin">Let’s check it’s worth it.</p></div><div class="side"><div class="btns"><a href="/contact/" class="btn lime">Let's Chat</a><a href="https://start.anarchyfinance.com.au" class="btn ghost-light">Start Online</a></div><p class="note">If staying put is the better call, we’ll say so.</p></div></div></section>
+  </div>
+  <div class="ct-pan" data-ct="stamp-duty" data-title="Stamp Duty Calculator | Anarchy Finance" role="tabpanel" hidden>
+    <section>
+      <div class="wrap">
+        <div class="bc-head rv">
+          <h2>Stamp duty calculator</h2>
+          <p>Stamp duty is usually the biggest cost after your deposit. See what you’d pay, what a first home buyer would save, and how the figure is worked out.</p>
+        </div>
+  
+        <div class="bc" id="sd">
+          <form class="bc-in rv" id="sdForm" novalidate>
+            <div class="bc-f">
+              <span class="bc-l">Where you’re buying</span>
+              <div class="chips" role="radiogroup" aria-label="State or territory">
+                <label><input type="radio" name="sdState" value="NSW" aria-label="New South Wales" checked><span>NSW</span></label>
+                <label><input type="radio" name="sdState" value="VIC" aria-label="Victoria"><span>VIC</span></label>
+                <label><input type="radio" name="sdState" value="QLD" aria-label="Queensland"><span>QLD</span></label>
+                <label><input type="radio" name="sdState" value="WA" aria-label="Western Australia"><span>WA</span></label>
+                <label><input type="radio" name="sdState" value="SA" aria-label="South Australia"><span>SA</span></label>
+                <label><input type="radio" name="sdState" value="TAS" aria-label="Tasmania"><span>TAS</span></label>
+                <label><input type="radio" name="sdState" value="ACT" aria-label="Australian Capital Territory"><span>ACT</span></label>
+                <label><input type="radio" name="sdState" value="NT" aria-label="Northern Territory"><span>NT</span></label>
+              </div>
+            </div>
+            <div class="bc-f">
+              <label for="sdPrice"><span id="sdPriceL">Purchase price</span></label>
+              <div class="bc-box"><span>$</span><input id="sdPrice" data-money inputmode="numeric" autocomplete="off" value="850,000"></div>
+              <input type="range" data-for="sdPrice" min="100000" max="3000000" step="10000" aria-label="Purchase price slider">
+            </div>
+            <div class="bc-f">
+              <span class="bc-l">What you’re buying</span>
+              <div class="chips" role="radiogroup" aria-label="Property type">
+                <label><input type="radio" name="sdType" value="est" checked><span>Established home</span></label>
+                <label><input type="radio" name="sdType" value="new"><span>New home</span></label>
+                <label><input type="radio" name="sdType" value="land"><span>Land to build on</span></label>
+              </div>
+            </div>
+            <div class="bc-f">
+              <span class="bc-l">Buying to</span>
+              <div class="chips" role="radiogroup" aria-label="Buying to live in or invest">
+                <label><input type="radio" name="sdGoal" value="live" checked><span>Live in</span></label>
+                <label><input type="radio" name="sdGoal" value="inv"><span>Invest</span></label>
+              </div>
+            </div>
+            <div class="bc-f" id="sdFhbF">
+              <span class="bc-l">First home buyer?</span>
+              <div class="chips" role="radiogroup" aria-label="First home buyer">
+                <label><input type="radio" name="sdFhb" value="0" checked><span>No</span></label>
+                <label><input type="radio" name="sdFhb" value="1"><span>Yes</span></label>
+              </div>
+              <p class="bc-hint" id="sdFhbS"></p>
+            </div>
+          </form>
+  
+          <div class="bc-out rv d1" aria-live="polite">
+            <div class="bc-hero" id="sdHero">
+              <div class="lbl" id="sdLbl">Stamp duty in New South Wales</div>
+              <div class="big" id="sdBig">$0</div>
+              <div class="sub" id="sdSub"></div>
+            </div>
+            <div class="bc-tiles">
+              <div class="bc-t"><div class="lbl">Price plus duty</div><div class="v" id="sdTot">-</div><div class="s">before your other buying costs</div></div>
+              <div class="bc-t"><div class="lbl">Concession</div><div class="v" id="sdSave">-</div><div class="s" id="sdSaveS"></div></div>
+            </div>
+  
+            <div class="bc-card">
+              <div class="top"><h3>How it’s worked out</h3></div>
+              <div class="sd-rows" id="sdRows"></div>
+            </div>
+  
+            <div class="bc-card">
+              <div class="top"><h3>Worth knowing</h3></div>
+              <ul class="bc-notes" id="sdNotes"></ul>
+              <p class="bc-hint"><a class="tlink" id="sdSrc" target="_blank" rel="noopener"></a></p>
+            </div>
+  
+            <div class="bc-next">
+              <h3>What does that leave for a deposit?</h3>
+              <p>Stamp duty comes out of the same savings as your deposit, so it changes what you can buy. Let’s work out both together. It’s a free chat with no obligation and no hard sell.</p>
+              <div class="btns"><a href="/contact/" class="btn ghost-light">Book a free chat</a><a href="/calculators/" class="tlink">Check your borrowing power</a></div>
+            </div>
+          </div>
+        </div>
+  
+        <p class="bc-note">An estimate only, not tax, legal or credit advice. Uses rates and concessions published by each state and territory revenue office, checked in December 2026, for a contract signed now by individuals who are Australian citizens or permanent residents buying the whole property at market value. Foreign buyers can pay an extra surcharge. Concessions have other conditions, such as moving in by a deadline, staying for a minimum time and not having owned property before, and you may need to apply for them. Off-the-plan, pensioner, seniors, farm, family transfer and other special concessions aren’t included. Legal fees and government registration fees are separate. Check the final figure with your conveyancer or the revenue office before you sign.</p>
+      </div>
+    </section>
+  
+    <section class="sec flat cta"><div class="wrap ctab rv"><div><h2>Know what you’ll need?</h2><p class="sub thin">Let’s map out the full cost.</p></div><div class="side"><div class="btns"><a href="/contact/" class="btn lime">Let's Chat</a><a href="https://start.anarchyfinance.com.au" class="btn ghost-light">Start Online</a></div><p class="note">Deposit, duty and buying costs, worked out together.</p></div></div></section>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="socs">
+      <a class="soc" href="https://www.instagram.com/anarchyfinance" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
+      <a class="soc" href="https://www.youtube.com/@AnarchyFinance" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#yt"/></svg></a>
+    </div>
+    <p class="disc">This page provides general information only and has been prepared without taking into account your objectives, financial situation or needs. We recommend that you consider whether it is appropriate for your circumstances and your full financial situation will need to be reviewed prior to acceptance of any offer or product. It does not constitute legal, tax or financial advice and you should always seek professional advice in relation to your individual circumstances.</p>
+    <div class="row">
+      <span class="fl">©Anarchy Finance 2026 · <a class="fphone" href="tel:+61490705204">0490 705 204</a> · MFAA member</span>
+      <span class="lic">Anarchy Finance is a Credit Representative 566410 authorised under Australian Credit Licence 389328 | ABN 74684223309</span>
+      <a class="lg" href="/legal/">Legal</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Back to top"><svg><use href="#up"/></svg></button>
+<script src="/assets/site.js"></script>
+</body>
+</html>
