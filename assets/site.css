@@ -498,6 +498,12 @@ form.cf input:focus,form.cf textarea:focus,form.cf select:focus{outline:3px soli
 
 /* Footer (as the original site) */
 footer{padding:44px 0 26px;font-size:.82em}
+.fmap{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:12px clamp(32px,8vw,120px);padding-bottom:28px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.fmap p{font-family:var(--head);font-weight:700;color:var(--olive);margin:0 0 6px;font-size:1.05em}
+.fmap ul{list-style:none;margin:0;padding:0}
+.fmap a{display:inline-block;padding:5px 10px;margin:0 -10px;border-radius:999px;font-weight:300;color:var(--olive);transition:background .2s}
+.fmap a:hover{background:var(--lime)}
+@media (max-width:600px){.fmap{grid-template-columns:1fr 1fr;justify-content:stretch;gap:20px 16px}.fmap a{padding-top:8px;padding-bottom:8px}}
 footer .socs{display:flex;justify-content:center;gap:10px;margin-bottom:18px}
 footer .disc{text-align:center;max-width:none;margin:0 auto 26px;font-weight:300;font-size:.9em;line-height:1.75;opacity:.85}
 footer .row{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;font-size:1.05em}
@@ -519,6 +525,7 @@ footer .row .lg:hover,.cdetails a:hover svg{background:var(--lime)!important;bor
 .tlink{padding:2px 8px;margin:0 -8px;border-radius:999px;transition:background .2s}
 .rev .more{padding:4px 10px;margin-left:-10px;border-radius:999px;transition:background .2s}
 footer .row .lg{padding:4px 12px;border-radius:999px;justify-self:end;transition:background .2s}
+@media (max-width:760px){footer .row .lg{justify-self:center}}
 .cdetails a:hover{color:var(--olive)}
 .off:hover{background:var(--lime)!important;border-color:var(--lime)!important;color:var(--olive)!important}
 .off:hover h3,.off:hover .ico svg{color:var(--olive)!important}
