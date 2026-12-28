@@ -508,6 +508,9 @@ footer{padding:44px 0 26px;font-size:.82em}
 #privacy{scroll-margin-top:100px}
 footer .disc{text-align:left;max-width:none;margin:0 0 18px;font-weight:300;font-size:.9em;line-height:1.75;opacity:.85}
 footer .row{display:flex;flex-direction:column;gap:6px;text-align:left;font-size:1.05em}
+footer .base{display:flex;align-items:center;justify-content:flex-start;gap:24px 40px;flex-wrap:wrap}
+footer .mfaa{display:flex;align-items:center;justify-content:center;width:132px;min-height:64px;padding:12px;border-radius:12px;background:#fff;border:1px solid rgba(35,47,36,.14);color:#232F24;font-weight:600;text-align:center;box-sizing:border-box}
+footer .mfaa img{display:block;width:100%;height:auto}
 footer .fphone{font-weight:600;white-space:nowrap}
 .fmap .fphone:hover{color:var(--olive)}
 
