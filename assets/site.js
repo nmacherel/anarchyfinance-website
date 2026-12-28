@@ -84,6 +84,9 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   document.addEventListener('click', () => { more.classList.remove('open'); moreBtn.setAttribute('aria-expanded','false'); });
   addEventListener('resize', fitNav); document.fonts && document.fonts.ready.then(fitNav); fitNav();
 
+  /* ---------- Skip link: move focus without changing the address ---------- */
+  document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); document.getElementById('main').focus(); });
+
   /* ---------- Carousels ---------- */
   function carousel(track, prev, next, dotsEl){
     const cards = () => [...track.children];
@@ -106,9 +109,9 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
       prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= maxL() - 2;
       if (dotsEl){
         const n = pages();
-        if (dotsEl.children.length !== n){ dotsEl.innerHTML=''; for(let i=0;i<n;i++){ const b=document.createElement('button'); b.addEventListener('click',()=>track.scrollTo({left:pos(i)})); dotsEl.appendChild(b);} }
+        if (dotsEl.children.length !== n){ dotsEl.innerHTML=''; for(let i=0;i<n;i++){ const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Go to slide '+(i+1)+' of '+n); b.addEventListener('click',()=>track.scrollTo({left:pos(i)})); dotsEl.appendChild(b);} }
         const cur = curPage();
-        [...dotsEl.children].forEach((d,i)=>d.classList.toggle('on', i===cur));
+        [...dotsEl.children].forEach((d,i)=>{ d.classList.toggle('on', i===cur); if (i===cur) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); });
       }
     }
     track.addEventListener('scroll', () => requestAnimationFrame(sync), {passive:true});
