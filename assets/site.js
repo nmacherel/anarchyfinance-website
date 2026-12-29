@@ -143,7 +143,6 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
       const place = new Place({ id: AF_GOOGLE.placeId });
       await place.fetchFields({ fields: ['rating','userRatingCount','reviews','googleMapsURI'] });
       if (place.rating) $('#gRating').textContent = place.rating.toFixed(1);
-      if (place.userRatingCount) $('#gCount').textContent = 'From ' + place.userRatingCount + ' Google reviews.';
       const revs = (place.reviews || []).filter(r => (r.rating||0) >= 4 && (r.text||'').trim());
       if (!revs.length) return;
       $('#reviews').innerHTML = revs.map(r => {
@@ -154,7 +153,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
       }).join('');
       $$('#reviews .rev').forEach(bindReview);
       // Google's terms require this attribution whenever live reviews are shown
-      $('#gSrc').innerHTML = 'Google Maps' + (place.googleMapsURI ? ' · <a class="tlink" href="'+esc(place.googleMapsURI)+'" target="_blank" rel="noopener">See all reviews</a>' : '');
+      $('#gSrc').innerHTML = 'Google Maps' + (place.googleMapsURI ? ' · <a class="tlink" href="'+esc(place.googleMapsURI)+'" target="_blank" rel="noopener">See all '+(place.userRatingCount ? place.userRatingCount+' ' : '')+'reviews</a>' : '');
       syncReviews();
     }catch(e){ console.warn('Google reviews unavailable, showing saved reviews.', e); }
   };

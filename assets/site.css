@@ -203,6 +203,14 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
   background:radial-gradient(closest-side,rgba(35,47,36,.28),transparent);transform:translateX(-50%) scale(var(--gs,1));transition:transform .25s ease-out}
 .guide:hover img{--gz:0deg;--gr:-4deg}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.hero h1 sup{font-size:.5em;line-height:0;vertical-align:.55em;margin-left:.06em}
+.hnote{max-width:32em;margin:0;font-size:1.1em;font-weight:300;line-height:1.5;opacity:0;animation:up .9s .8s ease forwards}
+.revsec{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(36px,3.6vw,52px)}
+.check.compact .guide img{width:clamp(190px,19vw,265px)}
+.clpriv a{font-weight:600}
+.clpriv{font-size:.85em;font-weight:300;margin-top:6px}
+.office{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:22px}
+.office .addr{margin-top:0}
 .skip{position:fixed;left:12px;top:12px;z-index:1000;padding:12px 22px;border-radius:999px;background:#232F24;color:#fff;font-weight:600;transform:translateY(-300%)}
 .skip:focus-visible{transform:none;outline:3px solid #C3E84A;outline-offset:2px}
 main:focus{outline:none}
@@ -285,10 +293,10 @@ main:focus{outline:none}
 .addr{display:inline-flex;gap:12px;align-items:flex-start;margin-top:26px;font-weight:600;padding:8px 14px;margin-left:-14px;border-radius:12px;transition:background .2s}
 .addr svg{width:22px;height:22px;flex:none;margin-top:3px}
 .addr:hover{background:var(--lime)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(48px,6vw,84px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--line)}
+.stats{display:flex;justify-content:space-between;text-align:center;gap:24px;margin-top:clamp(48px,6vw,84px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--line)}
 .stats strong{font-family:var(--head);font-size:clamp(2rem,3.6vw,3.2rem);display:block;color:var(--olive);line-height:1}
 .stats span{display:block;margin-top:8px;font-weight:300}
-@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.stats{display:grid;grid-template-columns:1fr 1fr;gap:32px 16px}}
 .nic p{max-width:34em}
 @media (max-width:900px){.brand{grid-template-columns:1fr}.nic{border-left:0;padding-left:0;padding-top:28px;border-top:1px solid var(--line)}}
 @media (max-width:520px){.nic{grid-template-columns:1fr}}
@@ -517,13 +525,11 @@ footer{padding:44px 0 26px;font-size:.82em}
 @media (max-width:900px){.fmap{grid-template-columns:repeat(3,auto)}}
 @media (max-width:600px){.fmap{grid-template-columns:1fr 1fr;justify-content:stretch;gap:20px 16px}.fmap a{padding-top:8px;padding-bottom:8px}}
 #privacy{scroll-margin-top:100px}
-footer .disc{text-align:left;max-width:none;margin:0 0 18px;font-weight:300;font-size:.9em;line-height:1.75;opacity:.85}
+footer .disc{text-align:left;max-width:none;margin:22px 0 0;font-weight:300;font-size:.9em;line-height:1.75;opacity:.85}
 footer .row{display:flex;flex-direction:column;gap:6px;text-align:left;font-size:1.05em}
-footer .base{display:flex;align-items:center;justify-content:flex-start;gap:24px 40px;flex-wrap:wrap}
-footer .mfaa{display:block;flex:none;width:136px;line-height:0;margin:8px 0}
+footer .base{display:flex;align-items:center;justify-content:flex-start;gap:20px}
+footer .mfaa{display:block;flex:none;width:84px;line-height:0}
 footer .mfaa img{display:block;width:100%;height:auto}
-footer .fphone{font-weight:600;white-space:nowrap}
-.fmap .fphone:hover{color:var(--olive)}
 
 /* =========================================================
    Hover: every clickable element turns Lime Spark
