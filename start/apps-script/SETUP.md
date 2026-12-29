@@ -8,12 +8,12 @@ The sheet gets two tabs:
 - **Contact enquiries**: the main website's Contact form. Each one also emails you.
 - **Checklist downloads**: people who asked for the First Home Buyer Checklist, with their marketing consent. The script emails them the PDF and sends you a short alert.
 - **Calculator leads**: people who asked for their borrowing calculator results. The script emails them a PDF snapshot and sends you a short alert.
-- **Drop-offs**: one row per visitor, updated after every step, showing how far they got and what they answered. No contact details are saved here. Rows marked **Completed** became leads. This takes about 10 minutes, once.
+- **Drop-offs**: one row per visitor, updated after every step, showing how far they got and what they answered. It can include their first name and money answers (income, deposit, debts), but never their email or phone number, so treat it as private too. Rows marked **Completed** became leads. This takes about 10 minutes, once.
 
 ## 1. Create the sheet and script
 
 1. Sign in to Google as the business account (nic@anarchyfinance.com.au).
-2. Create a new Google Sheet, for example **Anarchy Finance – Funnel Leads**. Keep it private. Don't share it by link.
+2. Create a new Google Sheet, for example **Anarchy Finance – Funnel Leads**. Keep it private: under **Share**, general access must say **Restricted**.
 3. In the sheet, open **Extensions → Apps Script**.
 4. Delete the sample code, paste everything from `Code.gs` in this folder, and click **Save**.
 5. Check `NOTIFY_EMAIL` near the top is the inbox you want alerts in.
@@ -49,6 +49,13 @@ Add a `utm_source` to each link so the sheet shows where every lead and drop-off
 ## Testing the page without sending anything
 
 Add `?test=1` to the address, for example `https://anarchyfinance.com.au/start/?test=1`. Nothing is sent to the sheet.
+
+## Keep the data safe
+
+- Turn on 2-Step Verification for the Google account that owns the sheet. Anyone who gets into that account can read every lead.
+- Share the sheet only with named people who need it, never by link.
+- The web app only accepts submissions. It has no way to read leads back out.
+- The script limits the emails it sends to visitors: 3 per address in a 6 hour window, and `MAX_EMAILS_PER_HOUR` overall. This stops strangers using the forms to send mail from your account. Leads are still saved, and you are told when a PDF wasn't sent.
 
 ## Privacy notes
 

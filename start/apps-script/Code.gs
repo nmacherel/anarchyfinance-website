@@ -32,6 +32,9 @@ const CHECKLIST_FILE_ID = '';
 
 const CALCULATOR_SHEET_NAME = 'Calculator leads';
 
+// Most emails the script will send to visitors (checklist and calculator PDFs) in an hour.
+const MAX_EMAILS_PER_HOUR = 30;
+
 const TRACKING_COLUMNS = [
   ['utm_source', 'utm_source'],
   ['utm_medium', 'utm_medium'],
@@ -212,6 +215,37 @@ function recentlySeen(prefix, email) {
   cache.put(key, '1', 120);
   return false;
 }
+// Lets someone try again straight away after an email to them failed.
+function forgetSeen(prefix, email) {
+  CacheService.getScriptCache().remove(prefix + Utilities.base64EncodeWebSafe(email.toLowerCase()));
+}
+
+// The checklist and calculator forms email whatever address is typed in, so without limits a
+// stranger could use them to send mail from your account. Allows 3 emails per address in a
+// 6 hour window and MAX_EMAILS_PER_HOUR overall. Leads are still saved when a limit is reached.
+function canEmailVisitor(email) {
+  let ok = false;
+  withLock(function () {
+    const cache = CacheService.getScriptCache();
+    const hourKey = 'sent_hour_' + Math.floor(Date.now() / 3600000);
+    const toKey = 'sent_to_' + Utilities.base64EncodeWebSafe(email.toLowerCase());
+    const hour = Number(cache.get(hourKey)) || 0;
+    const to = Number(cache.get(toKey)) || 0;
+    if (hour >= MAX_EMAILS_PER_HOUR || to >= 3) return;
+    cache.put(hourKey, String(hour + 1), 3600);
+    cache.put(toKey, String(to + 1), 21600);
+    ok = true;
+  });
+  return ok;
+}
+
+// First name for emails sent to visitors. Anything that isn't a plain name (a link, a sentence,
+// numbers) is dropped, so nobody can put their own message in an email from your account.
+function safeName(v) {
+  const s = String(v === undefined || v === null ? '' : v).trim();
+  return /^[A-Za-z\u00C0-\u024F][A-Za-z\u00C0-\u024F'\u2019 \-]{0,29}$/.test(s) && s.split(/\s+/).length <= 3 ? s : '';
+}
+
 function toRow(columns, d, extra) {
   return columns.map(function (c) {
     if (extra && Object.prototype.hasOwnProperty.call(extra, c[0])) return extra[c[0]];
@@ -245,32 +279,45 @@ function saveChecklist(d) {
   const phone = clean(d.phone);
   if (recentlySeen('checklist_', email)) return reply({ ok: true });
   const first = clean(d.first_name);
+  const marketing = d.marketing_consent === true ? 'Yes' : 'No';
   let sent = 'No';
-  if (CHECKLIST_FILE_ID) {
-    const pdf = DriveApp.getFileById(CHECKLIST_FILE_ID).getBlob();
-    MailApp.sendEmail({
-      to: email,
-      replyTo: NOTIFY_EMAIL,
-      name: 'Anarchy Finance',
-      subject: 'Your First Home Buyer Checklist',
-      body: 'Hi ' + (first || 'there') + ',\n\nThanks for downloading the First Home Buyer Checklist. It\'s attached to this email.\n\n'
-        + 'If you\'d like to talk through where you\'re at, just reply to this email or book a time at https://anarchyfinance.com.au/start/\n\n'
-        + 'Nic\nAnarchy Finance',
-      attachments: [pdf],
-    });
-    sent = 'Yes';
-  }
-  const row = toRow(CHECKLIST_COLUMNS, d, {
-    received_at: new Date(),
-    marketing_consent: d.marketing_consent === true ? 'Yes' : 'No',
-    sent: sent,
+
+  // Save first, so the lead is kept even if an email fails.
+  const row = toRow(CHECKLIST_COLUMNS, d, { received_at: new Date(), marketing_consent: marketing, sent: sent });
+  let rowNumber = 0;
+  withLock(function () {
+    const sheet = getSheet(CHECKLIST_SHEET_NAME, CHECKLIST_COLUMNS);
+    sheet.appendRow(row);
+    rowNumber = sheet.getLastRow();
   });
-  withLock(function () { getSheet(CHECKLIST_SHEET_NAME, CHECKLIST_COLUMNS).appendRow(row); });
+
+  let problem = '';
+  if (!CHECKLIST_FILE_ID) problem = 'CHECKLIST_FILE_ID is not set in the script';
+  else if (!canEmailVisitor(email)) problem = 'The limit on emails to visitors was reached';
+  else {
+    try {
+      MailApp.sendEmail({
+        to: email,
+        replyTo: NOTIFY_EMAIL,
+        name: 'Anarchy Finance',
+        subject: 'Your First Home Buyer Checklist',
+        body: 'Hi ' + (safeName(d.first_name) || 'there') + ',\n\nThanks for downloading the First Home Buyer Checklist. It\'s attached to this email.\n\n'
+          + 'If you\'d like to talk through where you\'re at, just reply to this email or book a time at https://anarchyfinance.com.au/start/\n\n'
+          + 'Nic\nAnarchy Finance',
+        attachments: [DriveApp.getFileById(CHECKLIST_FILE_ID).getBlob()],
+      });
+      sent = 'Yes';
+      getSheet(CHECKLIST_SHEET_NAME, CHECKLIST_COLUMNS).getRange(rowNumber, colOf(CHECKLIST_COLUMNS, 'sent')).setValue(sent);
+    } catch (err) {
+      console.error(err);
+      problem = 'The email could not be sent';
+    }
+  }
   MailApp.sendEmail({
     to: NOTIFY_EMAIL,
     subject: 'Checklist download: ' + (first || email),
-    body: 'Name: ' + first + '\nEmail: ' + email + (phone ? '\nPhone: ' + phone : '') + '\nMarketing consent: ' + row[4] + '\nChecklist emailed: ' + sent
-      + (sent === 'No' ? '\n\nCHECKLIST_FILE_ID is not set in the script, so the PDF was not sent. Please send it manually.' : ''),
+    body: 'Name: ' + first + '\nEmail: ' + email + (phone ? '\nPhone: ' + phone : '') + '\nMarketing consent: ' + marketing + '\nChecklist emailed: ' + sent
+      + (sent === 'No' ? '\n\n' + problem + ', so the PDF was not sent. Please check the address looks genuine, then send it yourself.' : ''),
   });
   return reply({ ok: true });
 }
@@ -286,7 +333,7 @@ function saveCalculator(d) {
 
   const num = function (v) { const n = Number(v); return isFinite(n) && n >= 0 && n < 1e9 ? n : ''; };
   const f = {
-    first_name: clean(d.first_name, 60),
+    first_name: safeName(d.first_name),
     borrowing: num(d.borrowing), range_low: num(d.range_low), range_high: num(d.range_high),
     price: num(d.price), rate: num(d.rate), applicants: num(d.applicants), dependants: num(d.dependants),
     savings: num(d.savings),
@@ -299,20 +346,9 @@ function saveCalculator(d) {
   };
   if (f.borrowing === '') return reply({ ok: false, error: 'invalid_figures' });
 
-  MailApp.sendEmail({
-    to: email,
-    replyTo: NOTIFY_EMAIL,
-    name: 'Anarchy Finance',
-    subject: 'Your borrowing power snapshot',
-    body: 'Hi ' + (f.first_name || 'there') + ',\n\nThanks for using our borrowing calculator. Your snapshot is attached.\n\n'
-      + 'It\'s an estimate only. Every lender assesses things a little differently, so the real number can move either way.\n\n'
-      + 'If you\'d like to see what\'s actually possible for you, book a free chat at https://anarchyfinance.com.au/start/ or just reply to this email.\n\n'
-      + 'Nic\nAnarchy Finance',
-    attachments: [calculatorPdf(f)],
-  });
-
+  // Save first, so the lead is kept even if an email fails.
   const row = toRow(CALCULATOR_COLUMNS, d, {
-    received_at: new Date(), first_name: f.first_name, email: email,
+    received_at: new Date(), email: email,
     marketing_consent: d.marketing_consent === true ? 'Yes' : 'No',
     borrowing: f.borrowing, range_low: f.range_low, range_high: f.range_high, price: f.price, rate: f.rate,
     applicants: f.applicants, dependants: f.dependants, first_home_buyer: f.first_home_buyer,
@@ -320,15 +356,36 @@ function saveCalculator(d) {
   });
   withLock(function () { getSheet(CALCULATOR_SHEET_NAME, CALCULATOR_COLUMNS).appendRow(row); });
 
+  let problem = canEmailVisitor(email) ? '' : 'email_limit';
+  if (!problem) try {
+    MailApp.sendEmail({
+      to: email,
+      replyTo: NOTIFY_EMAIL,
+      name: 'Anarchy Finance',
+      subject: 'Your borrowing power snapshot',
+      body: 'Hi ' + (f.first_name || 'there') + ',\n\nThanks for using our borrowing calculator. Your snapshot is attached.\n\n'
+        + 'It\'s an estimate only. Every lender assesses things a little differently, so the real number can move either way.\n\n'
+        + 'If you\'d like to see what\'s actually possible for you, book a free chat at https://anarchyfinance.com.au/start/ or just reply to this email.\n\n'
+        + 'Nic\nAnarchy Finance',
+      attachments: [calculatorPdf(f)],
+    });
+  } catch (err) {
+    console.error(err);
+    problem = 'email_failed';
+  }
+  if (problem) forgetSeen('calc_', email);
+
+  const name = clean(d.first_name, 60);
   MailApp.sendEmail({
     to: NOTIFY_EMAIL,
     replyTo: email,
-    subject: 'Calculator lead: ' + (f.first_name || email) + ' (' + money(f.borrowing) + ')',
-    body: 'Name: ' + f.first_name + '\nEmail: ' + email + '\nBorrowing: ' + money(f.borrowing)
+    subject: 'Calculator lead: ' + (name || email) + ' (' + money(f.borrowing) + ')',
+    body: 'Name: ' + name + '\nEmail: ' + email + '\nPDF emailed: ' + (problem ? 'No' : 'Yes') + '\nBorrowing: ' + money(f.borrowing)
       + '\nPrice: ' + money(f.price) + '\nFirst home buyer: ' + f.first_home_buyer + '\nPurpose: ' + f.purpose
       + '\nMarketing consent: ' + (d.marketing_consent === true ? 'Yes' : 'No') + '\n\nFull details are in the Calculator leads tab.',
   });
-  return reply({ ok: true });
+  // When ok is false the page offers the PDF as a download instead.
+  return reply(problem ? { ok: false, error: problem } : { ok: true });
 }
 
 function money(n) {
