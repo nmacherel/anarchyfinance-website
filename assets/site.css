@@ -203,14 +203,21 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
   background:radial-gradient(closest-side,rgba(35,47,36,.28),transparent);transform:translateX(-50%) scale(var(--gs,1));transition:transform .25s ease-out}
 .guide:hover img{--gz:0deg;--gr:-4deg}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
-.hero h1 sup{font-size:.5em;line-height:0;vertical-align:.55em;margin-left:.06em}
-.hnote{max-width:32em;margin:0;font-size:1.1em;font-weight:300;line-height:1.5;opacity:0;animation:up .9s .8s ease forwards}
-.revsec{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(36px,3.6vw,52px)}
+.hero h1 .ln:nth-child(2){overflow:visible;clip-path:inset(-1.2em -3em 0 -1em)}
+.hero h1 sup{font-size:1.7em;line-height:0;vertical-align:-.16em;margin-left:.02em}
+.hero:has(.hnote){flex-direction:column;align-items:stretch}
+.hero:has(.hnote) > .wrap{margin-top:auto;margin-bottom:auto}
+.hnote{text-wrap:balance;position:relative;z-index:2;margin:0 auto;padding:0 var(--gut) 26px;text-align:center;font-size:.92em;font-weight:400;line-height:1.5;opacity:0;animation:up .9s 1.2s ease forwards}
+.hnote .ast{color:var(--lime);font-family:var(--head);font-weight:700;font-size:1.5em;line-height:0;vertical-align:-.18em;margin-right:.15em}
+.revsec{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(64px,7vw,100px)}
 .check.compact .guide img{width:clamp(190px,19vw,265px)}
 .clpriv a{font-weight:600}
 .clpriv{font-size:.85em;font-weight:300;margin-top:6px}
-.office{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:22px}
-.office .addr{margin-top:0}
+.brand.obrand{margin-top:clamp(28px,3vw,44px);grid-template-columns:.7fr 1.3fr;align-items:start}
+.office{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.office .addr{margin-top:0;padding-top:6px;padding-bottom:6px;font-weight:400;line-height:1.5}
+.office .addr svg{margin-top:1px}
+@media (max-width:900px){.brand.obrand{grid-template-columns:1fr}}
 .skip{position:fixed;left:12px;top:12px;z-index:1000;padding:12px 22px;border-radius:999px;background:#232F24;color:#fff;font-weight:600;transform:translateY(-300%)}
 .skip:focus-visible{transform:none;outline:3px solid #C3E84A;outline-offset:2px}
 main:focus{outline:none}
