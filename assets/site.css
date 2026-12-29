@@ -241,6 +241,7 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
 .pickmid .pan,.pickmid .panel{grid-area:1/1;display:block;visibility:hidden}
 .pickmid .pan.on,.pickmid .panel.on{visibility:visible}
 .pickmid .panel{width:100%}
+.calclinks{margin-top:28px}
 .pickmid .tabs{justify-content:center;margin-bottom:34px}
 .pickmid .panel{max-width:46em;margin-left:auto;margin-right:auto;text-wrap:pretty}
 .bookin .btns{justify-content:center}
