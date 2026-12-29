@@ -35,7 +35,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     pages.forEach(p => p.classList.toggle('active', p === page));
     document.title = page.dataset.title;
     if (tab){ page.querySelectorAll('.ct-pan').forEach(p => { p.hidden = p.dataset.ct !== tab; if (!p.hidden) document.title = p.dataset.title; }); page.querySelectorAll('.ct-tabs a').forEach(a => a.setAttribute('aria-selected', a.dataset.ct === tab)); }
-    $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === page.dataset.page));
+    $$('[data-nav]').forEach(a => { const on = a.dataset.nav === page.dataset.page; a.classList.toggle('active', on); on ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'); });
     if (typeof more !== 'undefined') more.classList.remove('open');
     if (el) requestAnimationFrame(() => el.scrollIntoView()); else window.scrollTo(0,0);
     closeMenu();
@@ -81,6 +81,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     }
   }
   moreBtn.addEventListener('click', e => { e.stopPropagation(); const o = more.classList.toggle('open'); moreBtn.setAttribute('aria-expanded', o); });
+  more.addEventListener('mouseleave', () => { more.classList.remove('open'); moreBtn.setAttribute('aria-expanded','false'); });
   document.addEventListener('click', () => { more.classList.remove('open'); moreBtn.setAttribute('aria-expanded','false'); });
   addEventListener('resize', fitNav); document.fonts && document.fonts.ready.then(fitNav); fitNav();
 

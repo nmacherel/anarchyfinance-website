@@ -89,12 +89,13 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
 .more.open > button::after{transform:rotate(-135deg) translateY(-1px)}
 .drop{position:absolute;top:calc(100% + 10px);left:0;min-width:220px;background:var(--alabaster);border:2px solid var(--olive);border-radius:12px;padding:8px;display:none;box-shadow:0 14px 30px rgba(35,47,36,.15)}
 .more.open .drop{display:grid}
+.drop::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+@media (hover:hover){.more:hover .drop{display:grid}.more:hover > button::after{transform:rotate(-135deg) translateY(-1px)}}
 .drop a{padding:10px 14px;border-radius:8px}
 .navl a{font-size:.98em;color:var(--olive);padding:6px 12px;margin:0 -12px;border-radius:999px;transition:background .2s,color .2s}
 .navl > a + a, .navl > a + .more{margin-left:0}
-/* active page: underline drawn as a background, so the lime hover/press pill keeps its round corners */
-.navl a.active{font-weight:600;background-image:linear-gradient(var(--olive),var(--olive));background-size:calc(100% - 24px) 2px;background-position:center bottom;background-repeat:no-repeat}
-.drop a.active{background-size:calc(100% - 28px) 2px}
+/* active page: slightly heavier letters, drawn without changing their width so nothing in the menu shifts */
+.navl a.active{-webkit-text-stroke:.45px currentColor}
 .hphone{display:none;align-items:center;gap:8px;font-weight:600;color:var(--olive);padding:6px 12px;border-radius:999px;transition:background .2s;white-space:nowrap}
 .hphone svg{width:16px;height:16px}
 .hphone:hover{background:var(--lime)}
@@ -225,7 +226,14 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
 .check.compact.compact{grid-template-columns:auto minmax(0,50em);justify-content:space-between}
 .check.compact .guide{order:-1}
 }
-@media (max-width:640px){[data-page=first-home] .phero2 .pq{display:none}}
+@media (max-width:640px){.phero2 .pq{display:none}}
+.pickmid .h2{text-align:center}
+.pickmid .picks{justify-content:center;margin:26px 0 30px}
+.pickmid .pans{max-width:44em;margin:0 auto}
+.pickmid .pan{line-height:1.65;text-wrap:pretty}
+.navl .drop a,.navl .drop .dd > a{margin:0}
+.bookin{margin-top:clamp(40px,5vw,64px);display:grid;justify-items:center;gap:20px;text-align:center}
+.bookin .sub{margin:0;text-wrap:balance}
 .revsec{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(64px,7vw,100px)}
 .check.compact{grid-template-columns:minmax(0,50em) auto;justify-content:start;gap:clamp(40px,7vw,110px)}
 .check.compact .cl-form{max-width:43em;margin-top:clamp(32px,3.2vw,44px)}
@@ -610,7 +618,7 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
 .ph-in{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:1.3fr .8fr;gap:clamp(28px,5vw,80px);align-items:end;padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(48px,6vw,88px)}
 .ph-copy h1{font-size:clamp(2.4rem,5vw,4.4rem);color:var(--alabaster)}
 .ph-copy .sub{color:var(--bone);margin:12px 0 30px}
-.phero2 .pq{background:rgba(35,47,36,.55);border:1.5px solid rgba(219,213,199,.3);backdrop-filter:blur(6px)}
+.phero2 .pq{background:none;border:0;border-radius:0;padding:0}
 @media (max-width:900px){.ph-in{grid-template-columns:1fr;align-items:start}}
 
 /* Product pages */
