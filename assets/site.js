@@ -6,7 +6,7 @@
    Leave blank to show the reviews written into the page.
    ========================================================= */
 /* Form endpoint (Google Apps Script web app URL). The same endpoint the Start Online funnel uses. Leave empty to fall back to email. */
-const SUBMIT_URL = "";
+const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbxYUJxUU2IroiDU3WwfuHBcM60ZWsu2G5DZWwiz0YCv919ew8IdZ667rzcurDMeDnM/exec";
 /* Where the First Home Buyer Checklist PDF lives on the website (kept beside this file) */
 const CHECKLIST_PDF_URL = "/AF-First-Home-Buyer-Checklist.pdf";
 /* Google Calendar appointment schedule: paste the booking page link here to show the calendar on the Contact page */
