@@ -199,9 +199,9 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
 .gstack{position:relative;width:clamp(290px,29vw,420px);aspect-ratio:1/1.06}
 .gpage{position:absolute;width:73%;transition:transform .45s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .gpage img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 18px 34px rgba(35,47,36,.26),0 2px 6px rgba(35,47,36,.16)}
-.gback{left:0;top:0;transform:translate(calc(var(--fan)*-14px),calc(var(--p)*-26px)) rotate(calc(-5deg - var(--p)*3deg - var(--fan)*2deg))}
-.gfront{right:0;top:2%;transform:translate(calc(var(--fan)*8px),calc(var(--p)*30px)) rotateY(calc(-7deg + var(--p)*8deg)) rotate(calc(2deg + var(--p)*3deg))}
-.gfront img{box-shadow:0 0 0 1px rgba(241,239,231,.22),-6px 10px 26px rgba(10,14,11,.42),0 18px 34px rgba(35,47,36,.22)}
+.gback{right:0;top:0;transform:translate(calc(var(--fan)*14px),calc(var(--p)*-26px)) rotate(calc(5deg + var(--p)*3deg + var(--fan)*2deg))}
+.gfront{left:0;top:2%;transform:translate(calc(var(--fan)*-8px),calc(var(--p)*30px)) rotateY(calc(7deg - var(--p)*8deg)) rotate(calc(-2deg - var(--p)*3deg))}
+.gfront img{box-shadow:0 0 0 1px rgba(241,239,231,.22),6px 10px 26px rgba(10,14,11,.42),0 18px 34px rgba(35,47,36,.22)}
 .gback img{animation:bob 6.5s -2s ease-in-out infinite}
 .gfront img{animation:bob 5s ease-in-out infinite}
 @media (hover:hover){.guide:hover{--fan:1}}
