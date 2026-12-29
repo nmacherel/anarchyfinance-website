@@ -206,14 +206,26 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
 .hero h1:has(.bigast){position:relative;width:fit-content}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .bigast{position:absolute;left:calc(100% + .12em);top:-.27em;width:1.8em;height:1.8em;fill:var(--lime);opacity:0;animation:up .8s .75s ease forwards}
-@media (max-width:374px){.hero h1:has(.bigast){font-size:2.5rem}.bigast{width:1.6em;height:1.6em}}
+@media (max-width:374px){.hero h1:has(.bigast){font-size:2.7rem}}
 .hero:has(.hnote){flex-direction:column;align-items:stretch}
 .hero:has(.hnote) > .wrap{padding-top:24px;margin-top:auto;margin-bottom:auto}
 .hnote{text-wrap:balance;position:relative;z-index:2;margin:0;padding:34px var(--gut) 20px;text-align:center;font-size:.8em;font-weight:300;line-height:1.5;color:rgba(241,239,231,.78);background:linear-gradient(transparent,rgba(20,26,21,.5));opacity:0;animation:up .9s 1.2s ease forwards}
 .revsec{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(64px,7vw,100px)}
-.check.compact .guide img{width:clamp(190px,19vw,265px)}
+.check.compact{grid-template-columns:minmax(0,50em) auto;justify-content:start;gap:clamp(40px,7vw,110px)}
+.check.compact .guide{padding:10px 12px 40px}
+.check.compact .guide img{width:clamp(210px,20vw,285px)}
+.check.compact .cl-form{max-width:43em;margin-top:clamp(32px,3.2vw,44px)}
+.check.compact .clrow{gap:14px}
+.check.compact .clc{margin-top:22px}
+.check.compact .clpriv{margin-top:8px}
+.clc,.clpriv{font-size:.8em;color:rgba(35,47,36,.82)}
+@media (max-width:860px){.check.compact{grid-template-columns:minmax(0,1fr);gap:44px}}
+@media (max-width:640px){.hero .hproof{display:none}.hero h1:has(.bigast){margin-bottom:44px}}
+@media (max-width:500px){.hero h1:has(.bigast){width:auto;isolation:isolate}
+.hero h1 .ln{position:relative;z-index:1;width:fit-content;padding-right:.1em;text-shadow:0 0 1px var(--olive),2px 0 var(--olive),-2px 0 var(--olive),0 2px var(--olive),0 -2px var(--olive),1.5px 1.5px var(--olive),-1.5px 1.5px var(--olive),1.5px -1.5px var(--olive),-1.5px -1.5px var(--olive)}
+.bigast{--s:calc(100vw - var(--gut) - 3.55em);z-index:0;left:4.55em;top:-.12em;width:var(--s);height:var(--s)}}
 .clpriv a{font-weight:600}
-.clpriv{font-size:.85em;font-weight:300;margin-top:6px}
+.clpriv{font-weight:300;margin-top:6px}
 .brand.obrand{margin-top:clamp(28px,3vw,44px);grid-template-columns:.7fr 1.3fr;align-items:start}
 .osec{padding-bottom:clamp(28px,3vw,40px)}
 .nic.solo{display:block}
@@ -626,7 +638,7 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
 .clrow input{font:inherit;padding:13px 16px;border:2px solid var(--olive);border-radius:999px;background:rgba(241,239,231,.7);color:var(--ink);min-width:0}
 .clrow input:focus{outline:3px solid var(--forest);outline-offset:2px}
 .clrow .btn{min-width:0;padding:13px 22px}
-.clc{display:flex;gap:8px;align-items:center;font-size:.85em;font-weight:300;margin-top:10px;cursor:pointer}
+.clc{display:flex;gap:8px;align-items:center;font-weight:300;margin-top:10px;cursor:pointer}
 .clc input{accent-color:var(--olive);width:16px;height:16px}
 .cl-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .clnote{font-size:.9em;margin-top:8px;min-height:1.2em}
