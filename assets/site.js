@@ -175,6 +175,11 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     addEventListener('scroll', () => requestAnimationFrame(moveGuide), {passive:true}); moveGuide();
   }
 
+  /* ---------- Questions: opening one closes the last ---------- */
+  $$('.faq').forEach(f => f.addEventListener('toggle', e => {
+    if (e.target.open) f.querySelectorAll('details[open]').forEach(d => { if (d !== e.target) d.open = false; });
+  }, true));
+
   /* ---------- Situation pickers ---------- */
   $$('[data-picker]').forEach(g => g.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
     g.querySelectorAll('.pick').forEach(x => x.setAttribute('aria-selected', x === b));

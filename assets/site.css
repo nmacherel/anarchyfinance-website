@@ -234,6 +234,13 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
 }
 @media (max-width:640px){.phero2 .pq{display:none}}
 .pickmid .h2{text-align:center}
+#fh-checklist{padding-bottom:6px}
+.faq p a{font-weight:600}
+/* every option shares one space, so the page below never moves when you switch */
+.pickmid .pans{display:grid}
+.pickmid .pan,.pickmid .panel{grid-area:1/1;display:block;visibility:hidden}
+.pickmid .pan.on,.pickmid .panel.on{visibility:visible}
+.pickmid .panel{width:100%}
 .pickmid .tabs{justify-content:center;margin-bottom:34px}
 .pickmid .panel{max-width:46em;margin-left:auto;margin-right:auto;text-wrap:pretty}
 .bookin .btns{justify-content:center}
