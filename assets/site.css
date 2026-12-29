@@ -213,7 +213,7 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
 .revsec{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(64px,7vw,100px)}
 .check.compact{grid-template-columns:minmax(0,50em) auto;justify-content:start;gap:clamp(40px,7vw,110px)}
 .check.compact .guide{padding:10px 12px 40px}
-.check.compact .guide img{width:clamp(210px,20vw,285px)}
+.check.compact .guide img{width:clamp(250px,24vw,346px)}
 .check.compact .cl-form{max-width:43em;margin-top:clamp(32px,3.2vw,44px)}
 .check.compact .clrow{gap:14px}
 .check.compact .clc{margin-top:22px}
