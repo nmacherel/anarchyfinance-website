@@ -163,16 +163,13 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     s.async = true; document.head.appendChild(s);
   }
 
-  /* ---------- Floating First Home Buyer guide: drifts and turns as you scroll ---------- */
+  /* ---------- Floating First Home Buyer guide: the cover and glossary page drift apart as you scroll ---------- */
   const guide = $('#guide');
   if (guide && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     const moveGuide = () => {
       const r = guide.getBoundingClientRect();
       const p = Math.max(-1, Math.min(1, (r.top + r.height/2 - innerHeight/2) / (innerHeight/2)));
-      guide.style.setProperty('--gy', (p * 40).toFixed(1) + 'px');
-      guide.style.setProperty('--gr', (-14 + p * 18).toFixed(1) + 'deg');
-      guide.style.setProperty('--gz', (-4 + p * 6).toFixed(1) + 'deg');
-      guide.style.setProperty('--gs', (1 - Math.abs(p) * .18).toFixed(2));
+      guide.style.setProperty('--p', p.toFixed(3));
     };
     addEventListener('scroll', () => requestAnimationFrame(moveGuide), {passive:true}); moveGuide();
   }
