@@ -294,7 +294,7 @@ main:focus{outline:none}
 .addr svg{width:22px;height:22px;flex:none;margin-top:3px}
 .addr:hover{background:var(--lime)}
 .stats{display:flex;justify-content:space-between;text-align:center;gap:24px;margin-top:clamp(48px,6vw,84px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--line)}
-.stats strong{font-family:var(--head);font-size:clamp(2rem,3.6vw,3.2rem);display:block;color:var(--olive);line-height:1}
+.stats strong{white-space:nowrap;font-family:var(--head);font-size:clamp(2rem,3.6vw,3.2rem);display:block;color:var(--olive);line-height:1}
 .stats span{display:block;margin-top:8px;font-weight:300}
 @media (max-width:760px){.stats{display:grid;grid-template-columns:1fr 1fr;gap:32px 16px}}
 .nic p{max-width:34em}
