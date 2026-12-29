@@ -164,13 +164,13 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   }
 
   /* ---------- Floating First Home Buyer guide: the cover and glossary page drift apart as you scroll ---------- */
-  const guide = $('#guide');
-  if (guide && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const moveGuide = () => {
-      const r = guide.getBoundingClientRect();
+  const guides = $$('.guide');
+  if (guides.length && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const moveGuide = () => guides.forEach(g => {
+      const r = g.getBoundingClientRect(); if (!r.height) return;
       const p = Math.max(-1, Math.min(1, (r.top + r.height/2 - innerHeight/2) / (innerHeight/2)));
-      guide.style.setProperty('--p', p.toFixed(3));
-    };
+      g.style.setProperty('--p', p.toFixed(3));
+    });
     addEventListener('scroll', () => requestAnimationFrame(moveGuide), {passive:true}); moveGuide();
   }
 
