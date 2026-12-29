@@ -10,8 +10,8 @@ const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbxYUJxUU2IroiDU3Wwfu
 /* Where the First Home Buyer Checklist PDF lives on the website (kept beside this file) */
 const CHECKLIST_PDF_URL = "/AF-First-Home-Buyer-Checklist.pdf";
 /* Google Calendar appointment schedule: paste the booking page link here to show the calendar on the Contact page */
-const AF_BOOKING_URL = "";
-if (AF_BOOKING_URL){ document.getElementById('booking').classList.add('on'); document.getElementById('bookFrame').src = AF_BOOKING_URL + (AF_BOOKING_URL.includes('?') ? '&' : '?') + 'gv=true'; }
+const AF_BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0iEeK3uSxi-pBjAVp11gHqNxfotZL1PZAWSIKYifAUVeGDu-dqRNE3rXvSDxJ9nrGUSgTIqWXG";
+if (AF_BOOKING_URL && document.getElementById("booking")){ document.getElementById('booking').classList.add('on'); document.getElementById('bookFrame').src = AF_BOOKING_URL + (AF_BOOKING_URL.includes('?') ? '&' : '?') + 'gv=true'; }
 const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: "ChIJd7ivNRAOEaURQuunfFGiPxY" };
 
 (function(){
