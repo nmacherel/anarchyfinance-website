@@ -203,17 +203,21 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
   background:radial-gradient(closest-side,rgba(35,47,36,.28),transparent);transform:translateX(-50%) scale(var(--gs,1));transition:transform .25s ease-out}
 .guide:hover img{--gz:0deg;--gr:-4deg}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
-.hero h1 .ln:nth-child(2){overflow:visible;clip-path:inset(-1.2em -3em 0 -1em)}
-.hero h1 sup{font-size:1.7em;line-height:0;vertical-align:-.16em;margin-left:.02em}
+.hero h1:has(.bigast){position:relative;width:fit-content}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bigast{position:absolute;left:calc(100% + .12em);top:-.27em;width:1.8em;height:1.8em;fill:var(--lime);opacity:0;animation:up .8s .75s ease forwards}
+@media (max-width:374px){.hero h1:has(.bigast){font-size:2.5rem}.bigast{width:1.6em;height:1.6em}}
 .hero:has(.hnote){flex-direction:column;align-items:stretch}
-.hero:has(.hnote) > .wrap{margin-top:auto;margin-bottom:auto}
-.hnote{text-wrap:balance;position:relative;z-index:2;margin:0 auto;padding:0 var(--gut) 26px;text-align:center;font-size:.92em;font-weight:400;line-height:1.5;opacity:0;animation:up .9s 1.2s ease forwards}
-.hnote .ast{color:var(--lime);font-family:var(--head);font-weight:700;font-size:1.5em;line-height:0;vertical-align:-.18em;margin-right:.15em}
+.hero:has(.hnote) > .wrap{padding-top:24px;margin-top:auto;margin-bottom:auto}
+.hnote{text-wrap:balance;position:relative;z-index:2;margin:0;padding:34px var(--gut) 20px;text-align:center;font-size:.8em;font-weight:300;line-height:1.5;color:rgba(241,239,231,.78);background:linear-gradient(transparent,rgba(20,26,21,.5));opacity:0;animation:up .9s 1.2s ease forwards}
 .revsec{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(64px,7vw,100px)}
 .check.compact .guide img{width:clamp(190px,19vw,265px)}
 .clpriv a{font-weight:600}
 .clpriv{font-size:.85em;font-weight:300;margin-top:6px}
 .brand.obrand{margin-top:clamp(28px,3vw,44px);grid-template-columns:.7fr 1.3fr;align-items:start}
+.osec{padding-bottom:clamp(28px,3vw,40px)}
+.nic.solo{display:block}
+.nic.solo p{max-width:44em}
 .office{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .office .addr{margin-top:0;padding-top:6px;padding-bottom:6px;font-weight:400;line-height:1.5}
 .office .addr svg{margin-top:1px}
