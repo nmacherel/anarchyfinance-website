@@ -39,7 +39,8 @@
     if (!allowed()) return;
     const s = stored();
     const hasAd = o => AD_KEYS.some(k => o[k]);
-    if (!s || (!hasAd(s) && hasAd(now))) set('localStorage', SRC, JSON.stringify({ at: Date.now(), v: here }));
+    const paid = ['gclid','gbraid','wbraid','fbclid'].some(k => now[k]);   // a newer ad click replaces an older source
+    if (!s || paid || (!hasAd(s) && hasAd(now))) set('localStorage', SRC, JSON.stringify({ at: Date.now(), v: here }));
   }
   window.afAdSource = () => Object.assign({}, (allowed() && stored()) || here);
 
