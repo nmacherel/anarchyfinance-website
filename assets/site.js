@@ -1500,3 +1500,18 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
 
   render();
 })();
+;
+/* Tracking notice: remembers the visitor's choice ("on" or "off") as af_tracking.
+   No Google or Meta tags are on the site yet. When they are added, they must not load if the choice is "off". */
+(() => {
+  const box = document.getElementById('tn'), K = 'af_tracking';
+  let from = null;
+  const get = () => { try { return localStorage.getItem(K); } catch (e) { return null; } };
+  const show = on => { box.hidden = !on; document.body.style.paddingBottom = on ? box.offsetHeight + 24 + 'px' : ''; };
+  if (!get()) show(true);
+  box.querySelectorAll('[data-tn]').forEach(b => b.addEventListener('click', () => {
+    try { localStorage.setItem(K, b.dataset.tn); } catch (e) {}
+    show(false); if (from) from.focus({preventScroll: true}); from = null;
+  }));
+  document.querySelectorAll('[data-tn-open]').forEach(b => b.addEventListener('click', () => { from = b; show(true); box.querySelector('button').focus({preventScroll: true}); }));
+})();

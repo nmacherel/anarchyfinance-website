@@ -88,6 +88,18 @@ ul.lede{margin:-12px 0 18px 1.1em}
 .small-note{font-size:.85em;color:var(--muted);margin-top:20px;max-width:46em}
 .foot{font-size:.78em;color:var(--muted);padding:20px var(--gut) 28px;line-height:1.55}
 .foot a{font-weight:600}
+/* Tracking notice */
+.tn{position:fixed;left:20px;bottom:20px;z-index:95;width:min(440px,calc(100% - 40px));padding:18px 20px;border-radius:12px;background:var(--olive);color:var(--bone);font-size:.9em;font-weight:300;line-height:1.5;box-shadow:0 0 0 1px rgba(219,213,199,.3),0 10px 30px rgba(20,26,21,.28)}
+.tn[hidden]{display:none}
+.tn p{margin:0;color:var(--bone)}
+.tn p a{font-weight:600;color:var(--bone);text-decoration:none;border-radius:999px;transition:background .2s,color .2s}
+.tn p a:hover{background:var(--lime);color:var(--olive)}
+.tn div{display:flex;gap:10px;margin-top:12px}
+.tn button{font:inherit;font-weight:600;color:var(--bone);background:none;border:2px solid var(--bone);border-radius:999px;padding:7px 20px;min-width:96px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tn button:hover{background:var(--lime);border-color:var(--lime);color:var(--olive)}
+.tn :focus-visible{outline-color:var(--bone)}
+@media (max-width:640px){.tn{left:12px;bottom:12px;width:calc(100% - 24px);padding:14px 16px;font-size:.84em}.tn div{margin-top:10px}}
+.foot button{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .m-only{display:none}
 @media (max-width:1000px){
   body{display:block}
@@ -125,10 +137,14 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
 <main><div id="app" aria-live="polite"></div></main>
 <footer class="foot">
   Anarchy Finance · Credit Representative 566410 authorised under Australian Credit Licence 389328 · ABN 74684223309<br>
-  General information only. It doesn't take your objectives, financial situation or needs into account. · <a href="https://anarchyfinance.com.au/legal/#privacy">Privacy policy</a>
+  General information only. It doesn't take your objectives, financial situation or needs into account. · <a href="https://anarchyfinance.com.au/legal/#privacy">Privacy policy</a> · <button type="button" data-tn-open>Tracking choices</button>
 </footer>
 </div>
 
+<div class="tn" id="tn" role="region" aria-label="Tracking choices" hidden>
+  <p>We use Google and Meta cookies to see how people find us and to show you our ads later. See our <a href="https://anarchyfinance.com.au/legal/#privacy">privacy policy</a>.</p>
+  <div><button type="button" data-tn="on">OK</button><button type="button" data-tn="off">Turn off</button></div>
+</div>
 <script>
 /* ===== Settings ===== */
 // Paste the Apps Script web app URL here after deploying it (see start/apps-script/SETUP.md).
@@ -534,6 +550,22 @@ async function send(data){
 }
 
 render();
+</script>
+<script>
+/* Tracking notice: remembers the visitor's choice ("on" or "off") as af_tracking.
+   No Google or Meta tags are on the site yet. When they are added, they must not load if the choice is "off". */
+(() => {
+  const box = document.getElementById('tn'), K = 'af_tracking';
+  let from = null;
+  const get = () => { try { return localStorage.getItem(K); } catch (e) { return null; } };
+  const show = on => { box.hidden = !on; document.body.style.paddingBottom = on ? box.offsetHeight + 24 + 'px' : ''; };
+  if (!get()) show(true);
+  box.querySelectorAll('[data-tn]').forEach(b => b.addEventListener('click', () => {
+    try { localStorage.setItem(K, b.dataset.tn); } catch (e) {}
+    show(false); if (from) from.focus({preventScroll: true}); from = null;
+  }));
+  document.querySelectorAll('[data-tn-open]').forEach(b => b.addEventListener('click', () => { from = b; show(true); box.querySelector('button').focus({preventScroll: true}); }));
+})();
 </script>
 </body>
 </html>
