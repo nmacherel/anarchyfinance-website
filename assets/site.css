@@ -751,8 +751,6 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
 .rp-svg text{font-family:var(--body);font-size:12px;fill:var(--muted)}
 .rp-tt{position:absolute;pointer-events:none;background:#fff;border:2px solid var(--green);border-radius:8px;padding:8px 12px;font-size:.82em;line-height:1.5;white-space:nowrap;opacity:0;transition:opacity .15s;box-shadow:0 6px 18px rgba(35,47,36,.15)}
 .rp-tt b{font-family:var(--head)}
-.rp-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.rp-acts .btn{min-width:0;padding:9px 20px;font-size:.92em}
 .rp details.tbl{margin-top:16px}
 .rp details.tbl summary{cursor:pointer;font-weight:600}
 .rp-tw{max-height:420px;overflow:auto;margin-top:10px;border-radius:8px;border:1px solid rgba(35,47,36,.2)}
@@ -786,3 +784,10 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
 .totop.show{opacity:1;pointer-events:auto;transform:none}
 .totop svg{width:20px;height:20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
+/* calculators: same space above the bottom band as every other page */
+.ct-pan .bc-note,.ct-pan .rp-note{margin-bottom:clamp(64px,8vw,112px)}
+/* whichever column is shorter follows down, so both finish level (--st is set in script) */
+@media (min-width:901px){.ct-pan .bc>*,.ct-pan .rp:not(.rp-chartw)>*{position:sticky;top:var(--st,110px)}}
+/* menus fold away once the page moves or an option is picked */
+.fold .ddm.ddm,.fold .more .drop.drop{display:none}
+.drop .ddm.ddm{display:block}

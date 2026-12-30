@@ -53,13 +53,24 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   /* ---------- Header + back to top ---------- */
   const hdr = $('#hdr'), totop = $('#totop');
   let lastY = scrollY;
+  const foldMenus = () => {
+    if (hdr.classList.contains('fold')) return;
+    hdr.classList.add('fold');
+    const f = document.activeElement; if (f && f.closest('#navl')) f.blur();   // a picked link keeps focus, which would hold the menu open
+    more.classList.remove('open'); moreBtn.setAttribute('aria-expanded','false');
+  };
+  const unfold = () => hdr.classList.remove('fold');
+  hdr.addEventListener('mouseleave', unfold);
+  hdr.addEventListener('mouseover', e => { const t = e.target.closest('.dd,.more'); if (t && !t.contains(e.relatedTarget)) unfold(); });
+  hdr.addEventListener('focusin', unfold);
+  hdr.addEventListener('click', e => { if (e.target.closest('.ddm a,.drop a')) foldMenus(); });
   addEventListener('scroll', () => {
     const y = scrollY;
     hdr.classList.toggle('scrolled', y > 20);
     if (Math.abs(y - lastY) > 6){
       const down = y > lastY && y > 120;
-      const menuOpen = document.body.classList.contains('menu-open') || (typeof more !== 'undefined' && more.classList.contains('open'));
-      hdr.classList.toggle('hide', down && !menuOpen);
+      if (down) foldMenus();
+      hdr.classList.toggle('hide', down && !mnav.classList.contains('open'));
       lastY = y;
     }
     totop.classList.toggle('show', y > 700); updateSteps();
@@ -86,6 +97,15 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   addEventListener('resize', fitNav); document.fonts && document.fonts.ready.then(fitNav); fitNav();
 
   /* ---------- Skip link: move focus without changing the address ---------- */
+  /* ---------- Calculators: the shorter column follows down so both columns finish level ---------- */
+  if ('ResizeObserver' in window){
+    const cols = $$('.ct-pan .bc > *, .ct-pan .rp:not(.rp-chartw) > *');
+    const setTop = el => { if (el.offsetHeight) el.style.setProperty('--st', Math.min(110, innerHeight - el.offsetHeight - 24) + 'px'); };
+    const ro = new ResizeObserver(es => es.forEach(e => setTop(e.target)));
+    cols.forEach(c => ro.observe(c));
+    addEventListener('resize', () => cols.forEach(setTop));
+  }
+
   document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); document.getElementById('main').focus(); });
 
   /* ---------- Carousels ---------- */
@@ -539,32 +559,14 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   svg.addEventListener('pointerleave', () => { tt.style.opacity = 0; const g = $('rpHov'); if (g) g.style.display = 'none'; });
   if ('ResizeObserver' in window) new ResizeObserver(() => drawChart()).observe(svg);
 
-  /* ---- table + csv ---- */
+  /* ---- table ---- */
   function drawTable(){
     const {plan} = last;
     $('rpTb').innerHTML = plan.years.map(y => '<tr><td>' + y.y + '</td><td>' + aud(y.paid) + '</td><td>' + aud(y.int) + '</td><td>' + aud(y.off) + '</td><td>' + aud(y.bal) + '</td></tr>').join('');
   }
-  $('rpCsv').addEventListener('click', () => {
-    const rows = [['Year','Paid','Interest','Offset','Balance']].concat(last.plan.years.map(y => [y.y, y.paid.toFixed(2), y.int.toFixed(2), y.off.toFixed(2), y.bal.toFixed(2)]));
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(',')).join('\n')], {type:'text/csv'}));
-    a.download = 'anarchy-finance-repayments.csv'; document.body.appendChild(a); a.click(); a.remove();
-  });
 
-  /* ---- shareable link ---- */
+  /* ---- opens with figures passed in the address ---- */
   const KEYS = {a:'rpAmt', r:'rpRate', t:'rpTerm', io:'rpIo', x:'rpExtra', o:'rpOff', oa:'rpOffAdd', l:'rpLump', ly:'rpLumpYr', fe:'rpFee'};
-  function link(){
-    const q = new URLSearchParams();
-    Object.entries(KEYS).forEach(([k, id]) => { const v = num($(id)); if (v) q.set(k, v); });
-    q.set('f', freq); if (radio('rpType') === 'io') q.set('type', 'io');
-    return location.origin + location.pathname + '#repayments?' + q.toString();
-  }
-  $('rpShare').addEventListener('click', e => {
-    const url = link(), b = e.currentTarget;
-    history.replaceState(null, '', url);
-    const done = () => { b.textContent = 'Link copied'; setTimeout(() => b.textContent = 'Copy link', 1800); };
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else done();
-  });
   function load(){
     const h = location.hash, i = h.indexOf('?');
     if (!h.startsWith('#repayments') || i < 0) return;
