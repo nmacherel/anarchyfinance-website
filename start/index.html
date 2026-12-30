@@ -35,7 +35,7 @@ a{color:inherit}img{display:block;max-width:100%}
 .gift .btn{margin-top:14px;min-width:0;padding:10px 22px;font-size:.95em}
 .side .gift b{color:var(--alabaster)}
 main .gift{border:2px solid var(--olive);border-radius:12px;padding:22px;margin:4px 0 28px;max-width:34em;background:rgba(245,243,236,.85)}
-.right{display:flex;flex-direction:column;min-width:0;min-height:100vh}
+.right{display:flex;flex-direction:column;min-width:0;min-height:calc(100vh - var(--tn,0px))}
 .top{display:flex;align-items:center;gap:24px;padding:34px var(--gut) 0}
 .top .logo{display:none}
 .top .exit{margin:0 -10px 0 0;font-size:.95em}
@@ -98,8 +98,8 @@ ul.lede{margin:-12px 0 18px 1.1em}
 .tn button{font:inherit;font-weight:600;color:var(--bone);background:none;border:2px solid var(--bone);border-radius:999px;padding:7px 20px;min-width:96px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .tn button:hover{background:var(--lime);border-color:var(--lime);color:var(--olive)}
 .tn :focus-visible{outline-color:var(--bone)}
-/* phones and tablets: a slim strip at the very top that pushes the page down, so it never covers anything */
-@media (max-width:1100px){.tn{position:static;grid-column:1/-1;width:auto;border-radius:0;box-shadow:none;padding:10px var(--gut);font-size:.8em;line-height:1.4;border-bottom:1px solid rgba(219,213,199,.3)}.tn:not([hidden]){display:flex;align-items:center;gap:14px}.tn div{margin:0;flex:none;gap:6px}.tn button{min-width:0;padding:6px 12px}}
+/* a slim strip at the very top that pushes the page down, so it never covers anything */
+@media all{.tn{position:static;grid-column:1/-1;width:auto;border-radius:0;box-shadow:none;padding:10px var(--gut);font-size:.8em;line-height:1.4;border-bottom:1px solid rgba(219,213,199,.3)}.tn:not([hidden]){display:flex;align-items:center;gap:14px}.tn div{margin:0;flex:none;gap:6px}.tn button{min-width:0;padding:6px 12px}}
 .foot button{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .m-only{display:none}
 @media (max-width:1000px){
