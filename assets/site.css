@@ -99,7 +99,8 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
 .hphone{display:none;align-items:center;gap:8px;font-weight:600;color:var(--olive);padding:6px 12px;border-radius:999px;transition:background .2s;white-space:nowrap}
 .hphone svg{width:16px;height:16px}
 .hphone:hover{background:var(--lime)}
-@media (min-width:1600px){.hphone{display:inline-flex}}
+@media (min-width:761px){.hphone{display:inline-flex}}
+@media (min-width:761px) and (max-width:1599px){.navr .soc{display:none}.navr{gap:4px}.navr .chatlink{margin-left:4px;padding:10px 18px}.bar{gap:clamp(18px,1.7vw,28px)}.navl{gap:clamp(11px,1.15vw,20px)}.navl a,.more>button,.hphone{font-size:.94em}}
 .cta .call{margin:14px 0 0;font-weight:300;color:var(--bone)}
 .cta .call a{font-weight:600;color:var(--bone);padding:2px 8px;margin:0 -8px;border-radius:999px;transition:background .2s,color .2s;white-space:nowrap}
 .cta .call a:hover{background:var(--lime);color:var(--olive)}
@@ -147,7 +148,7 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;min-height:calc(100vh - 78px);display:flex;align-items:center;overflow:hidden;background:var(--olive);color:var(--alabaster)}
+.hero{position:relative;min-height:calc(100vh - 78px - var(--tn,0px));display:flex;align-items:center;overflow:hidden;background:var(--olive);color:var(--alabaster)}
 .hero .bg{position:absolute;inset:0;background:url("https://images.squarespace-cdn.com/content/v1/67d0cba57d8f707673dc902a/c3109c98-742c-41bf-a405-db9bade9bfec/528389F1-FCDB-4741-9AA3-F30FFE31D445_1_201_a.jpg?format=2500w") center/cover no-repeat;filter:grayscale(1);transform:scale(1.14);animation:kb 24s ease-out forwards}
 @keyframes kb{to{transform:scale(1)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,26,21,.72) 0%,rgba(20,26,21,.45) 48%,rgba(20,26,21,.08) 100%)}
@@ -213,7 +214,7 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
 @media (max-width:374px){.hero h1:has(.bigast){font-size:2.7rem}}
 .hero:has(.hnote){flex-direction:column;align-items:stretch}
 .hero:has(.hnote) > .wrap{padding-top:24px;margin-top:auto;margin-bottom:auto}
-.hnote{text-wrap:balance;position:relative;z-index:2;margin:0;padding:34px var(--gut) 20px;text-align:center;font-size:.8em;font-weight:300;line-height:1.5;color:rgba(241,239,231,.78);background:linear-gradient(transparent,rgba(20,26,21,.5));opacity:0;animation:up .9s 1.2s ease forwards}
+.hnote{text-wrap:balance;position:relative;z-index:2;margin:0;padding:34px var(--gut) 20px;text-align:center;font-size:1em;font-weight:300;line-height:1.5;color:rgba(241,239,231,.92);background:linear-gradient(transparent,rgba(20,26,21,.5));opacity:0;animation:up .9s 1.2s ease forwards}
 .arrows:not(:has(button:not(:disabled))){visibility:hidden}
 .ctam .ctab.ctab{grid-template-columns:1fr;justify-items:center;text-align:center;gap:30px}
 .ctam h2,.ctam .note{text-wrap:balance}
@@ -420,6 +421,9 @@ main:focus{outline:none}
 /* Contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
 .nextsteps{margin-top:26px;max-width:34em}
+/* phones: the message form comes first, the calendar underneath */
+@media (max-width:800px){.page[data-page=contact].active{display:flex;flex-direction:column}.page[data-page=contact] .booking{order:1;padding-top:0!important;padding-bottom:clamp(56px,7vw,110px)!important}.page[data-page=contact] .cta{order:2}
+.page[data-page=contact] .contact{gap:0}.page[data-page=contact] .contact>div{display:contents}.page[data-page=contact] .contact h2,.page[data-page=contact] .contact .sub{order:0}.page[data-page=contact] .cf{order:1;margin:26px 0 0}.page[data-page=contact] .nextsteps{order:2;margin-top:36px}.page[data-page=contact] .cdetails{order:3}}
 .nextsteps h2{font-family:var(--body);font-weight:600;font-size:1.05rem;margin:0 0 10px;color:var(--olive)}
 .nextsteps ol{margin:0;padding-left:1.2em;display:grid;gap:8px;font-weight:300}
 .nextsteps b{font-weight:600}
@@ -442,7 +446,7 @@ form.cf input:focus,form.cf textarea:focus,form.cf select:focus{outline:3px soli
 @media (max-width:800px){.contact,form.cf .row{grid-template-columns:1fr}}
 
 /* Legal (as the original site) */
-.legal-page h1{font-size:clamp(2.6rem,5vw,4.4rem);text-align:center;margin-bottom:34px}
+.legal-page h1{font-size:clamp(2.6rem,5vw,4.4rem);margin-bottom:34px}
 .legal-page h2{font-size:clamp(2rem,3.6vw,3rem);margin:56px 0 22px}
 .legal-page h4{font-size:1.35em;margin:30px 0 12px}
 .legal-page p{max-width:none}
@@ -579,8 +583,9 @@ form.cf input:focus,form.cf textarea:focus,form.cf select:focus{outline:3px soli
 .sw-ask{margin:-6px 0 18px}
 
 /* Tracking notice */
-.tn{position:fixed;left:20px;bottom:20px;z-index:95;width:min(440px,calc(100% - 40px));padding:18px 20px;border-radius:12px;background:var(--olive);color:var(--bone);font-size:.9em;font-weight:300;line-height:1.5;box-shadow:0 0 0 1px rgba(219,213,199,.3),0 10px 30px rgba(20,26,21,.28)}
+.tn{position:fixed;right:20px;bottom:20px;z-index:95;width:380px;padding:18px 20px;border-radius:12px;background:var(--olive);color:var(--bone);font-size:.9em;font-weight:300;line-height:1.5;box-shadow:0 0 0 1px rgba(219,213,199,.3),0 10px 30px rgba(20,26,21,.28)}
 .tn[hidden]{display:none}
+.tn:not([hidden]) ~ .totop{display:none}
 .tn p{margin:0;color:var(--bone)}
 .tn p a{font-weight:600;color:var(--bone);text-decoration:none;border-radius:999px;transition:background .2s,color .2s}
 .tn p a:hover{background:var(--lime);color:var(--olive)}
@@ -588,7 +593,13 @@ form.cf input:focus,form.cf textarea:focus,form.cf select:focus{outline:3px soli
 .tn button{font:inherit;font-weight:600;color:var(--bone);background:none;border:2px solid var(--bone);border-radius:999px;padding:7px 20px;min-width:96px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .tn button:hover{background:var(--lime);border-color:var(--lime);color:var(--olive)}
 .tn :focus-visible{outline-color:var(--bone)}
-@media (max-width:640px){.tn{left:12px;bottom:12px;width:calc(100% - 24px);padding:14px 16px;font-size:.84em}.tn div{margin-top:10px}}
+/* phones and tablets: a slim strip at the very top that pushes the page down, so it never covers anything */
+@media (max-width:1100px){.tn{position:static;grid-column:1/-1;width:auto;border-radius:0;box-shadow:none;padding:10px var(--gut);font-size:.8em;line-height:1.4;border-bottom:1px solid rgba(219,213,199,.3)}.tn:not([hidden]){display:flex;align-items:center;gap:14px}.tn div{margin:0;flex:none;gap:6px}.tn button{min-width:0;padding:6px 12px}body:has(.mnav.open) .tn{display:none}}
+/* Page not found */
+.nfound{padding-top:clamp(20px,5vw,60px);padding-bottom:clamp(20px,5vw,60px)}
+.nfound h1{font-size:clamp(2.6rem,5.4vw,4.8rem)}.nfound .btns{margin-top:28px}
+.nfound ul{list-style:none;margin:34px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px}
+.nfound li a{display:inline-block;padding:5px 10px;margin:0 -10px;border-radius:999px;font-weight:600;color:var(--olive);transition:background .2s}.nfound li a:hover{background:var(--lime)}
 /* Footer (as the original site) */
 footer{padding:44px 0 26px;font-size:.82em}
 .fmap{display:grid;grid-template-columns:repeat(5,auto);justify-content:start;gap:20px clamp(28px,5vw,80px);padding-bottom:28px;margin-bottom:24px;border-bottom:1px solid var(--line)}
@@ -676,8 +687,8 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
 .journey p{font-weight:300;line-height:1.4}
 @media (max-width:820px){.journey{grid-template-columns:1fr;gap:22px}.journey::before{left:8px;right:auto;top:8px;bottom:8px;width:2px;height:auto}.journey li{padding:0 0 0 38px}}
 .fine{font-size:.82em;font-weight:300;margin-top:22px;opacity:.85}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:34px}
-.nums strong{font-family:var(--head);font-size:clamp(3rem,6vw,5rem);line-height:1;color:var(--alabaster);display:block}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,48px);margin-top:34px}
+.nums strong{font-family:var(--head);font-size:clamp(2.4rem,3.6vw,3.6rem);line-height:1;color:var(--alabaster);display:block}
 .nums h3{font-size:1.2em;margin:10px 0 6px;color:var(--alabaster)}
 .nums p{font-weight:300;color:var(--bone);max-width:22em}
 @media (max-width:820px){.nums{grid-template-columns:1fr}}

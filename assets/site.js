@@ -86,10 +86,14 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     const avail = navl.clientWidth;
     if (navl.scrollWidth <= avail + 1) return;
     more.classList.add('show');
-    for (let i = links.length - 1; i >= 0 && navl.scrollWidth > navl.clientWidth + 1; i--){
-      links[i].classList.add('hide');
-      const c = links[i].cloneNode(true); drop.prepend(c);
-    }
+    // Contact is the last to go, so it stays in view on laptops
+    const last = links.filter(a => a.dataset.nav === 'contact'), out = [];
+    const first = ['articles','about','something-else','calculators','refinance','next-home','first-home'], order = a => first.indexOf(a.dataset.nav || a.firstElementChild.dataset.nav);
+    [...links.filter(a => !last.includes(a)).sort((a, b) => order(a) - order(b)), ...last].some(a => {
+      if (navl.scrollWidth <= navl.clientWidth + 1) return true;
+      a.classList.add('hide'); out.push(a);
+    });
+    links.filter(a => out.includes(a)).forEach(a => drop.append(a.cloneNode(true)));
   }
   moreBtn.addEventListener('click', e => { e.stopPropagation(); const o = more.classList.toggle('open'); moreBtn.setAttribute('aria-expanded', o); });
   more.addEventListener('mouseleave', () => { more.classList.remove('open'); moreBtn.setAttribute('aria-expanded','false'); });
@@ -178,7 +182,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
       syncReviews();
     }catch(e){ console.warn('Google reviews unavailable, showing saved reviews.', e); }
   };
-  if (AF_GOOGLE.apiKey && AF_GOOGLE.placeId){
+  if (AF_GOOGLE.apiKey && AF_GOOGLE.placeId && document.getElementById('reviews')){   // only the home page shows them, and each load counts towards Google's limit
     const s = document.createElement('script');
     s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(AF_GOOGLE.apiKey) + '&v=weekly&loading=async&callback=afInitReviews';
     s.async = true; document.head.appendChild(s);
@@ -239,7 +243,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
         source:'checklist', first_name:fn.value.trim(), email:em.value.trim(), marketing_consent:f.elements.marketing_consent.checked,
         page:location.origin + location.pathname, website:f.elements.website.value, elapsed_ms:Date.now() - formShown, ...afSource() })});
       const out = await res.json();
-      if (out.ok){ if (window.afTrack) afTrack('checklist'); note.textContent = 'Thanks, ' + fn.value.trim() + '. The checklist is on its way to ' + em.value.trim() + '.'; f.querySelector('.clrow').hidden = true; f.querySelector('.clc').hidden = true; return; }
+      if (out.ok){ if (window.afTrack) afTrack('checklist'); done('Thanks, ' + fn.value.trim() + '. We’re emailing the checklist to ' + em.value.trim() + '. If it doesn’t turn up, you can get it here.'); f.querySelector('.clrow').hidden = true; f.querySelector('.clc').hidden = true; return; }
       note.textContent = out.error === 'invalid_email' ? 'That email address doesn’t look right. Please check it.' : 'Something went wrong. Please try again.';
     }catch(err){ note.textContent = 'We couldn’t send it just now. Please try again in a moment.'; }
     btn.disabled = false;
@@ -251,7 +255,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   function mini(){
     const inc = +$('#mInc').value, sav = +$('#mSav').value;
     $('#mIncO').textContent = aud(inc); $('#mSavO').textContent = aud(sav);
-    const lo = inc * 4.0, hi = inc * 5.5;              // indicative income multiples, under the 6x DTI cap
+    const lo = inc * 3.7, hi = inc * 5;                // indicative income multiples, under the 6x DTI cap
     const usable = sav * 0.92;                         // keep ~8% of savings aside for upfront costs
     $('#mBorrow').textContent = k(lo) + ' – ' + k(hi);
     $('#mPrice').textContent = k(lo + usable) + ' – ' + k(hi + usable);
@@ -289,10 +293,10 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   const cfShown = Date.now();
   $('#cf').addEventListener('submit', async e => {
     e.preventDefault();
-    const req = ['#fn','#ln','#em','#msg'].map(s => $(s));
+    const req = ['#fn','#em'].map(s => $(s));
     const bad = req.filter(i => !i.value.trim() || (i.type==='email' && !/^\S+@\S+\.\S+$/.test(i.value)));
     req.forEach(i => i.style.borderColor = bad.includes(i) ? '#8a3b2b' : '');
-    if (bad.length){ $('#cfNote').textContent = 'Please fill in the required fields.'; bad[0].focus(); return; }
+    if (bad.length){ $('#cfNote').textContent = 'Please add your first name and a valid email.'; bad[0].focus(); return; }
     const topic = e.target.querySelector('input[name=topic]:checked').value;
     const payload = { source:'contact', topic, first_name:$('#fn').value.trim(), surname:$('#ln').value.trim(), email:$('#em').value.trim(),
       phone:$('#ph').value.trim(), best_time:$('#when').value, message:$('#msg').value.trim(), page:location.origin + location.pathname,
@@ -1507,11 +1511,10 @@ window.afSource = () => {
   o.referrer = document.referrer.slice(0, 300);
   return o;
 };
-/* Tells tracking.js, once, when someone opens or clicks into the booking calendar. */
+/* Tells tracking.js, once, when a link opens the booking calendar. */
 (() => {
   let sent = false;
   const opened = () => { if (!sent && window.afTrack){ sent = true; afTrack('booking'); } };
-  addEventListener('blur', () => setTimeout(() => { const e = document.activeElement; if (e && e.tagName === 'IFRAME' && /calendar/.test(e.src)) opened(); }));
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href*="calendar.app.google"]')) opened(); });
 })();
 /* Tracking notice: remembers the visitor's choice ("on" or "off") as af_tracking.
@@ -1520,11 +1523,14 @@ window.afSource = () => {
   const box = document.getElementById('tn'), K = 'af_tracking';
   let from = null;
   const get = () => { try { return localStorage.getItem(K); } catch (e) { return null; } };
-  const show = on => { box.hidden = !on; document.body.style.paddingBottom = on ? box.offsetHeight + 24 + 'px' : ''; };
+  const show = on => { box.hidden = !on; const strip = on && getComputedStyle(box).position === 'static';
+    document.body.style.paddingBottom = on && !strip ? box.offsetHeight + 24 + 'px' : '';
+    document.documentElement.style.setProperty('--tn', strip ? box.offsetHeight + 'px' : '0px'); };
+  addEventListener('resize', () => { if (!box.hidden) show(true); });
   if (!get()) show(true);
   box.querySelectorAll('[data-tn]').forEach(b => b.addEventListener('click', () => {
     try { localStorage.setItem(K, b.dataset.tn); } catch (e) {}
     show(false); if (from) from.focus({preventScroll: true}); from = null;
   }));
-  document.querySelectorAll('[data-tn-open]').forEach(b => b.addEventListener('click', () => { from = b; show(true); box.querySelector('button').focus({preventScroll: true}); }));
+  document.querySelectorAll('[data-tn-open]').forEach(b => b.addEventListener('click', () => { from = b; show(true); box.querySelector('button').focus({preventScroll: true}); if (getComputedStyle(box).position === 'static') scrollTo({top: 0}); }));
 })();

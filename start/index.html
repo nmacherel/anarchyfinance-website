@@ -89,7 +89,7 @@ ul.lede{margin:-12px 0 18px 1.1em}
 .foot{font-size:.78em;color:var(--muted);padding:20px var(--gut) 28px;line-height:1.55}
 .foot a{font-weight:600}
 /* Tracking notice */
-.tn{position:fixed;left:20px;bottom:20px;z-index:95;width:min(440px,calc(100% - 40px));padding:18px 20px;border-radius:12px;background:var(--olive);color:var(--bone);font-size:.9em;font-weight:300;line-height:1.5;box-shadow:0 0 0 1px rgba(219,213,199,.3),0 10px 30px rgba(20,26,21,.28)}
+.tn{position:fixed;right:20px;bottom:20px;z-index:95;width:380px;padding:18px 20px;border-radius:12px;background:var(--olive);color:var(--bone);font-size:.9em;font-weight:300;line-height:1.5;box-shadow:0 0 0 1px rgba(219,213,199,.3),0 10px 30px rgba(20,26,21,.28)}
 .tn[hidden]{display:none}
 .tn p{margin:0;color:var(--bone)}
 .tn p a{font-weight:600;color:var(--bone);text-decoration:none;border-radius:999px;transition:background .2s,color .2s}
@@ -98,13 +98,14 @@ ul.lede{margin:-12px 0 18px 1.1em}
 .tn button{font:inherit;font-weight:600;color:var(--bone);background:none;border:2px solid var(--bone);border-radius:999px;padding:7px 20px;min-width:96px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .tn button:hover{background:var(--lime);border-color:var(--lime);color:var(--olive)}
 .tn :focus-visible{outline-color:var(--bone)}
-@media (max-width:640px){.tn{left:12px;bottom:12px;width:calc(100% - 24px);padding:14px 16px;font-size:.84em}.tn div{margin-top:10px}}
+/* phones and tablets: a slim strip at the very top that pushes the page down, so it never covers anything */
+@media (max-width:1100px){.tn{position:static;grid-column:1/-1;width:auto;border-radius:0;box-shadow:none;padding:10px var(--gut);font-size:.8em;line-height:1.4;border-bottom:1px solid rgba(219,213,199,.3)}.tn:not([hidden]){display:flex;align-items:center;gap:14px}.tn div{margin:0;flex:none;gap:6px}.tn button{min-width:0;padding:6px 12px}}
 .foot button{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .m-only{display:none}
 @media (max-width:1000px){
   body{display:block}
   .side{display:none}
-  .right{min-height:100vh;min-height:100svh}
+  .right{min-height:calc(100vh - var(--tn,0px));min-height:calc(100svh - var(--tn,0px))}
   .top{background:var(--olive);color:var(--bone);padding:16px var(--gut);flex-wrap:wrap;gap:14px;justify-content:space-between}
   .top .logo{display:block}.top .logo img{width:138px;height:auto}
   .bar{order:3;flex:0 0 100%;height:5px;background:rgba(219,213,199,.25)}.bar span{background:var(--lime)}
@@ -119,6 +120,10 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
 </style>
 </head>
 <body>
+<div class="tn" id="tn" role="region" aria-label="Cookie settings" hidden>
+  <p>We use cookies to improve your experience and measure our advertising. <a href="https://anarchyfinance.com.au/legal/#privacy">Privacy policy</a></p>
+  <div><button type="button" data-tn="on">OK</button><button type="button" data-tn="off">Decline</button></div>
+</div>
 <aside class="side" aria-label="Anarchy Finance">
   <a class="logo" href="https://anarchyfinance.com.au/" aria-label="Anarchy Finance home"><img src="assets/AF-Wordmark-Bone.svg" alt="Anarchy Finance"></a>
   <div>
@@ -137,17 +142,13 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
 <main><div id="app" aria-live="polite"></div></main>
 <footer class="foot">
   Anarchy Finance · Credit Representative 566410 authorised under Australian Credit Licence 389328 · ABN 74684223309<br>
-  General information only. It doesn't take your objectives, financial situation or needs into account. · <a href="https://anarchyfinance.com.au/legal/#privacy">Privacy policy</a> · <button type="button" data-tn-open>Tracking choices</button>
+  General information only. It doesn't take your objectives, financial situation or needs into account. · <a href="https://anarchyfinance.com.au/legal/#privacy">Privacy policy</a> · <button type="button" data-tn-open>Cookie settings</button>
 </footer>
 </div>
 
-<div class="tn" id="tn" role="region" aria-label="Tracking choices" hidden>
-  <p>We use Google and Meta cookies to see how people find us and to show you our ads later. See our <a href="https://anarchyfinance.com.au/legal/#privacy">privacy policy</a>.</p>
-  <div><button type="button" data-tn="on">OK</button><button type="button" data-tn="off">Turn off</button></div>
-</div>
 <script>
 /* ===== Settings ===== */
-// Paste the Apps Script web app URL here after deploying it (see start/apps-script/SETUP.md).
+// Paste the Apps Script web app URL here after deploying it.
 const SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbxYUJxUU2IroiDU3WwfuHBcM60ZWsu2G5DZWwiz0YCv919ew8IdZ667rzcurDMeDnM/exec';
 const BOOKING_URL = 'https://calendar.app.google/z8genJuddNBszRd77';
 const PRIVACY_URL = 'https://anarchyfinance.com.au/legal/#privacy';
@@ -567,11 +568,10 @@ window.afSource = () => {
   o.referrer = document.referrer.slice(0, 300);
   return o;
 };
-/* Tells tracking.js, once, when someone opens or clicks into the booking calendar. */
+/* Tells tracking.js, once, when a link opens the booking calendar. */
 (() => {
   let sent = false;
   const opened = () => { if (!sent && window.afTrack){ sent = true; afTrack('booking'); } };
-  addEventListener('blur', () => setTimeout(() => { const e = document.activeElement; if (e && e.tagName === 'IFRAME' && /calendar/.test(e.src)) opened(); }));
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href*="calendar.app.google"]')) opened(); });
 })();
 /* Tracking notice: remembers the visitor's choice ("on" or "off") as af_tracking.
@@ -580,13 +580,16 @@ window.afSource = () => {
   const box = document.getElementById('tn'), K = 'af_tracking';
   let from = null;
   const get = () => { try { return localStorage.getItem(K); } catch (e) { return null; } };
-  const show = on => { box.hidden = !on; document.body.style.paddingBottom = on ? box.offsetHeight + 24 + 'px' : ''; };
+  const show = on => { box.hidden = !on; const strip = on && getComputedStyle(box).position === 'static';
+    document.body.style.paddingBottom = on && !strip ? box.offsetHeight + 24 + 'px' : '';
+    document.documentElement.style.setProperty('--tn', strip ? box.offsetHeight + 'px' : '0px'); };
+  addEventListener('resize', () => { if (!box.hidden) show(true); });
   if (!get()) show(true);
   box.querySelectorAll('[data-tn]').forEach(b => b.addEventListener('click', () => {
     try { localStorage.setItem(K, b.dataset.tn); } catch (e) {}
     show(false); if (from) from.focus({preventScroll: true}); from = null;
   }));
-  document.querySelectorAll('[data-tn-open]').forEach(b => b.addEventListener('click', () => { from = b; show(true); box.querySelector('button').focus({preventScroll: true}); }));
+  document.querySelectorAll('[data-tn-open]').forEach(b => b.addEventListener('click', () => { from = b; show(true); box.querySelector('button').focus({preventScroll: true}); if (getComputedStyle(box).position === 'static') scrollTo({top: 0}); }));
 })();
 </script>
 <script src="../assets/tracking.js"></script>

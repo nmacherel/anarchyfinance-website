@@ -35,14 +35,16 @@
     try { const s = JSON.parse(get('localStorage', SRC)); if (s && Date.now() - s.at < KEEP) return s.v; } catch (e) {}
     return null;
   }
+  /* The ad source is our own record, not a tag: kept unless declined, even while the tags are off. */
+  const keepSource = () => CFG.mode === 'optin' ? choice === 'on' : choice !== 'off';
   function remember(){
-    if (!allowed()) return;
+    if (!keepSource()) return;
     const s = stored();
     const hasAd = o => AD_KEYS.some(k => o[k]);
     const paid = ['gclid','gbraid','wbraid','fbclid'].some(k => now[k]);   // a newer ad click replaces an older source
     if (!s || paid || (!hasAd(s) && hasAd(now))) set('localStorage', SRC, JSON.stringify({ at: Date.now(), v: here }));
   }
-  window.afAdSource = () => Object.assign({}, (allowed() && stored()) || here);
+  window.afAdSource = () => Object.assign({}, (keepSource() && stored()) || here);
 
   /* ---- tags ---- */
   let loaded = false, stopped = false;
@@ -99,7 +101,8 @@
   window.afTrack = function(name){
     const e = EVENTS[name];
     if (!e || !loaded || stopped || !allowed()) return;
-    if (window.gtag) gtag('event', e[0]);        // names only, never values
+    const form = name === 'lead' ? (/^\/start\//.test(location.pathname) ? 'start_online' : 'contact') : name === 'checklist' ? 'checklist' : '';
+    if (window.gtag) gtag('event', e[0], form ? { form_name: form } : {});   // names only, never values
     if (window.fbq) fbq(e[1], e[2]);
   };
 
