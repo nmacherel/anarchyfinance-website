@@ -150,7 +150,7 @@ const STEPS = {
     kind:'choice', p:5, eyebrow:"Let's see what's possible",
     title:'What are you looking to do?',
     lede:'A few quick questions, no wrong answers.',
-    note:"Your answers are saved as you go so we can improve this page. Your contact details are only sent when you choose to share them.",
+    note:"Your answers, including your first name, are saved as you go, even if you don\u2019t finish. They help us see what people need and improve this form. Your contact details are only sent when you choose to share them.",
     options:['Buy my first home','Upgrade my current home','Buy an investment property','Refinance my existing home loan','Just exploring what\u2019s possible'],
     next:() => 'first_name'
   },
@@ -408,7 +408,7 @@ function contactForm(){
     + field('c_last','Surname','text','family-name')
     + '</div>'
     + field('c_email','Email','email','email')
-    + '<div class="notice"><strong>Your privacy.</strong> Anarchy Finance collects your answers and the details in this form so we can contact you about your enquiry and get ready for our chat. It is stored securely in our business Google account. If you don\u2019t provide it, we can\u2019t follow up with you. Our <a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">privacy policy</a> explains how we handle your information, how you can access or correct it, and how to make a complaint.</div>'
+    + '<div class="notice"><strong>Your privacy.</strong> Anarchy Finance collects your answers and the details in this form so we can contact you about your enquiry, even if you don\u2019t finish the form, and get ready for our chat. It is stored securely in our business Google account. If you don\u2019t provide it, we can\u2019t follow up with you. Our <a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">privacy policy</a> explains how we handle your information, how you can access or correct it, and how to make a complaint.</div>'
     + '<div class="field"><label class="check"><input type="checkbox" id="c_consent"' + (A.consent ? ' checked' : '') + '> <span>I agree to Anarchy Finance collecting and using my information as described above, and contacting me about my enquiry.</span></label><div class="err" id="c_consent_err"></div></div>'
     + '<div class="err" id="c_submit_err" role="alert"></div>'
     + '<div class="actions"><button class="btn" type="submit">Next</button>' + backBtn() + '</div>'
