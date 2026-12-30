@@ -319,8 +319,12 @@ const app = document.getElementById('app');
 const barFill = document.querySelector('.bar span');
 const barEl = document.querySelector('.bar');
 const trail = [];
-let current = 'goal';
-let submitted = false;
+// After the phone page, people move to /start/thanks/ for the booking and finished screens, so ad
+// tracking can load there and never on the questions. Only the goal is carried over, in this tab.
+const THANKS = /\/start\/thanks\//.test(location.pathname);
+if (THANKS) try { A.goal = sessionStorage.getItem('af_goal') || ''; } catch (e) {}
+let current = THANKS ? 'book' : 'goal';
+let submitted = THANKS;
 const startedAt = Date.now();
 const SESSION = (() => {
   try {
@@ -451,15 +455,9 @@ function go(id){ trail.push(current); current = id; render(); if (!submitted) tr
 // Saves answers so far (never contact details) so drop-offs can be reviewed. Fire and forget.
 function trackProgress(){
   if (TEST_MODE || !SUBMIT_URL) return;
-  const data = Object.assign({ type:'progress', session:SESSION, step:current, path:trail.concat(current).join(' > ') }, tracking());
+  const data = Object.assign({ type:'progress', session:SESSION, step:current, path:trail.concat(current).join(' > ') }, afSource());
   ANSWER_KEYS.forEach(k => data[k] = A[k] || '');
   fetch(SUBMIT_URL, { method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data) }).catch(() => {});
-}
-function tracking(){
-  const q = new URLSearchParams(location.search), out = {};
-  ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','src'].forEach(k => { if (q.get(k)) out[k] = q.get(k).slice(0, 200); });
-  out.referrer = document.referrer.slice(0, 300);
-  return out;
 }
 
 function wire(s){
@@ -515,7 +513,14 @@ async function submitPhone(form, s){
   check('c_pref', A.contact_text || A.contact_call, 'Pick text, call or both.');
   if (bad){ document.getElementById(bad === 'c_pref' ? 'c_text' : bad).focus(); return; }
   const data = { type:'lead_phone', session:SESSION, phone:A.phone, contact_pref:[A.contact_text && 'Text', A.contact_call && 'Call'].filter(Boolean).join(' + '), path:trail.concat(current).join(' > ') };
-  await sendStep(form, data, 'Next', () => { submitted = true; go(s.next()); });
+  await sendStep(form, data, 'Next', () => { submitted = true; if (!toThanks()) go(s.next()); });
+}
+
+function toThanks(){
+  if (TEST_MODE || !/^\/start\/(index\.html)?$/.test(location.pathname) || !location.protocol.startsWith('http')) return false;
+  try { sessionStorage.setItem('af_goal', A.goal || ''); sessionStorage.setItem('af_lead', '1'); } catch (e) { return false; }
+  location.replace('/start/thanks/');
+  return true;
 }
 
 async function sendStep(form, data, label, onOk){
@@ -537,7 +542,7 @@ function payload(){
   ANSWER_KEYS.concat(['surname','email']).forEach(k => out[k] = A[k] || '');
   out.consent = A.consent === true;
   out.path = trail.concat(current).join(' > ');
-  return Object.assign(out, tracking());
+  return Object.assign(out, afSource());
 }
 
 async function send(data){
@@ -552,8 +557,25 @@ async function send(data){
 render();
 </script>
 <script>
+/* Where the visitor came from, sent with every form. tracking.js supplies afAdSource() (it remembers the first ad or link);
+   without it, only what is in this page's address is used. Nothing is sent if tracking is turned off. */
+window.afSource = () => {
+  try { if (localStorage.getItem('af_tracking') === 'off') return {}; } catch (e) {}
+  if (window.afAdSource) return window.afAdSource() || {};
+  const q = new URLSearchParams(location.search), o = {};
+  ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','fbclid','src'].forEach(k => { if (q.get(k)) o[k] = q.get(k).slice(0, 200); });
+  o.referrer = document.referrer.slice(0, 300);
+  return o;
+};
+/* Tells tracking.js, once, when someone opens or clicks into the booking calendar. */
+(() => {
+  let sent = false;
+  const opened = () => { if (!sent && window.afTrack){ sent = true; afTrack('booking'); } };
+  addEventListener('blur', () => setTimeout(() => { const e = document.activeElement; if (e && e.tagName === 'IFRAME' && /calendar/.test(e.src)) opened(); }));
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href*="calendar.app.google"]')) opened(); });
+})();
 /* Tracking notice: remembers the visitor's choice ("on" or "off") as af_tracking.
-   No Google or Meta tags are on the site yet. When they are added, they must not load if the choice is "off". */
+   tracking.js reads the choice and is the only place Google or Meta are called. */
 (() => {
   const box = document.getElementById('tn'), K = 'af_tracking';
   let from = null;
@@ -567,5 +589,6 @@ render();
   document.querySelectorAll('[data-tn-open]').forEach(b => b.addEventListener('click', () => { from = b; show(true); box.querySelector('button').focus({preventScroll: true}); }));
 })();
 </script>
+<script src="../assets/tracking.js"></script>
 </body>
 </html>

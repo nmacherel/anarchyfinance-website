@@ -234,14 +234,12 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     const done = (msg) => { note.innerHTML = ''; note.append(msg + ' '); const a = document.createElement('a'); a.href = CHECKLIST_PDF_URL; a.target = '_blank'; a.rel = 'noopener'; a.className = 'tlink'; a.textContent = 'Download it now'; note.append(a); btn.disabled = false; };
     if (!SUBMIT_URL){ done('Here’s your checklist.'); return; }
     note.textContent = 'Sending…';
-    const q = new URLSearchParams(location.search);
     try{
       const res = await fetch(SUBMIT_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({
         source:'checklist', first_name:fn.value.trim(), email:em.value.trim(), marketing_consent:f.elements.marketing_consent.checked,
-        page:location.href, website:f.elements.website.value, elapsed_ms:Date.now() - formShown, referrer:document.referrer,
-        utm_source:q.get('utm_source')||'', utm_medium:q.get('utm_medium')||'', utm_campaign:q.get('utm_campaign')||'' })});
+        page:location.origin + location.pathname, website:f.elements.website.value, elapsed_ms:Date.now() - formShown, ...afSource() })});
       const out = await res.json();
-      if (out.ok){ note.textContent = 'Thanks, ' + fn.value.trim() + '. The checklist is on its way to ' + em.value.trim() + '.'; f.querySelector('.clrow').hidden = true; f.querySelector('.clc').hidden = true; return; }
+      if (out.ok){ if (window.afTrack) afTrack('checklist'); note.textContent = 'Thanks, ' + fn.value.trim() + '. The checklist is on its way to ' + em.value.trim() + '.'; f.querySelector('.clrow').hidden = true; f.querySelector('.clc').hidden = true; return; }
       note.textContent = out.error === 'invalid_email' ? 'That email address doesn’t look right. Please check it.' : 'Something went wrong. Please try again.';
     }catch(err){ note.textContent = 'We couldn’t send it just now. Please try again in a moment.'; }
     btn.disabled = false;
@@ -296,18 +294,16 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     req.forEach(i => i.style.borderColor = bad.includes(i) ? '#8a3b2b' : '');
     if (bad.length){ $('#cfNote').textContent = 'Please fill in the required fields.'; bad[0].focus(); return; }
     const topic = e.target.querySelector('input[name=topic]:checked').value;
-    const q = new URLSearchParams(location.search);
     const payload = { source:'contact', topic, first_name:$('#fn').value.trim(), surname:$('#ln').value.trim(), email:$('#em').value.trim(),
-      phone:$('#ph').value.trim(), best_time:$('#when').value, message:$('#msg').value.trim(), page:location.href,
-      website:$('#cfHp').value, elapsed_ms:Date.now() - cfShown, referrer:document.referrer,
-      utm_source:q.get('utm_source')||'', utm_medium:q.get('utm_medium')||'', utm_campaign:q.get('utm_campaign')||'' };
+      phone:$('#ph').value.trim(), best_time:$('#when').value, message:$('#msg').value.trim(), page:location.origin + location.pathname,
+      website:$('#cfHp').value, elapsed_ms:Date.now() - cfShown, ...afSource() };
     const btn = e.target.querySelector('button[type=submit]');
     if (SUBMIT_URL){
       btn.disabled = true; $('#cfNote').textContent = 'Sending…';
       try{
         const res = await fetch(SUBMIT_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)});
         const out = await res.json();
-        if (out.ok){ e.target.reset(); $('#cfNote').textContent = 'Thanks, ' + payload.first_name + '. We’ll be in touch shortly.'; btn.disabled = false; return; }
+        if (out.ok){ if (window.afTrack) afTrack('lead'); e.target.reset(); $('#cfNote').textContent = 'Thanks, ' + payload.first_name + '. We’ll be in touch shortly.'; btn.disabled = false; return; }
         $('#cfNote').textContent = out.error === 'invalid_email' ? 'That email address doesn’t look right. Please check it.' : 'Something went wrong. Please try again, or email nic@anarchyfinance.com.au.';
       }catch(err){ $('#cfNote').textContent = 'Something went wrong. Please try again, or email nic@anarchyfinance.com.au.'; }
       btn.disabled = false; return;
@@ -1028,7 +1024,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     const url = submitUrl();
     if (!url){ $('bcPdfDl').click(); return; }
     const btn = f.querySelector('button[type=submit]'); btn.disabled = true; pdfMsg('Sending...');
-    const r = last || calc(), q = new URLSearchParams(location.search);
+    const r = last || calc();
     const n2 = v => Math.round(v * 100) / 100;
     fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
         source: 'calculator', first_name: name, email, marketing_consent: $('bcPdfConsent').checked, website: f.elements.website.value,
@@ -1038,7 +1034,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
         stamp_duty: r.b ? Math.round(r.b.duty) : 0, lmi: r.b ? Math.round(r.b.lmi) : 0, total_loan: r.b ? Math.round(r.b.loan) : 0, lvr: r.b ? n2(r.b.base / r.b.price * 100) : 0,
         net_monthly: Math.round(r.t.netM), living_monthly: Math.round(r.t.living), commitments_monthly: Math.round(r.t.commit),
         repay_up_0_5: Math.round(pmt(r.i.rate + 0.5, r.i.term * 12, r.t.loan)), repay_up_1: Math.round(pmt(r.i.rate + 1, r.i.term * 12, r.t.loan)), repay_up_2: Math.round(pmt(r.i.rate + 2, r.i.term * 12, r.t.loan)),
-        utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '' }) })
+        page: location.origin + location.pathname, ...afSource() }) })
       .then(res => res.json()).then(j => {
         if (!j.ok) throw new Error(j.error || 'failed');
         pdfMsg('Sent. Check your inbox (and junk folder) in a minute or two.'); f.reset();
@@ -1501,8 +1497,25 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   render();
 })();
 ;
+/* Where the visitor came from, sent with every form. tracking.js supplies afAdSource() (it remembers the first ad or link);
+   without it, only what is in this page's address is used. Nothing is sent if tracking is turned off. */
+window.afSource = () => {
+  try { if (localStorage.getItem('af_tracking') === 'off') return {}; } catch (e) {}
+  if (window.afAdSource) return window.afAdSource() || {};
+  const q = new URLSearchParams(location.search), o = {};
+  ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','fbclid','src'].forEach(k => { if (q.get(k)) o[k] = q.get(k).slice(0, 200); });
+  o.referrer = document.referrer.slice(0, 300);
+  return o;
+};
+/* Tells tracking.js, once, when someone opens or clicks into the booking calendar. */
+(() => {
+  let sent = false;
+  const opened = () => { if (!sent && window.afTrack){ sent = true; afTrack('booking'); } };
+  addEventListener('blur', () => setTimeout(() => { const e = document.activeElement; if (e && e.tagName === 'IFRAME' && /calendar/.test(e.src)) opened(); }));
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href*="calendar.app.google"]')) opened(); });
+})();
 /* Tracking notice: remembers the visitor's choice ("on" or "off") as af_tracking.
-   No Google or Meta tags are on the site yet. When they are added, they must not load if the choice is "off". */
+   tracking.js reads the choice and is the only place Google or Meta are called. */
 (() => {
   const box = document.getElementById('tn'), K = 'af_tracking';
   let from = null;

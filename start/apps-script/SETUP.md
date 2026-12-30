@@ -34,6 +34,14 @@ The sheet gets two tabs:
 
 If you change `Code.gs` later, use **Deploy → Manage deployments → Edit → Version: New version** so the URL stays the same.
 
+### Updating an earlier copy of the script
+
+1. In your current script, copy the line that starts `const CHECKLIST_FILE_ID`. The copy in this folder has it blank.
+2. Replace everything with the new `Code.gs`, then paste your own `CHECKLIST_FILE_ID` line back over the blank one. Check `NOTIFY_EMAIL` too. Click **Save**.
+3. Click **Deploy → Manage deployments → Edit → Version: New version → Deploy**.
+
+New columns are added to the right of each tab the next time a form is sent. Rows already there don't move, and a column you added yourself at the end is shifted along, not written over. Don't rename the script's own headings.
+
 ## 4. Point the website at the new funnel
 
 The main website's "Get started" buttons currently go to `start.anarchyfinance.com.au` (Tally). Once the new funnel is tested, they change to `https://anarchyfinance.com.au/start/`. Keep Tally live until then.

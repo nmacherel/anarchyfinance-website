@@ -44,6 +44,19 @@ const TRACKING_COLUMNS = [
   ['referrer', 'Referrer'],
 ];
 
+// Ad details, added at the end of every tab so rows already in the sheet stay lined up.
+const AD_COLUMNS = [
+  ['utm_term', 'utm_term'],
+  ['utm_content', 'utm_content'],
+  ['gclid', 'gclid'],
+  ['gbraid', 'gbraid'],
+  ['wbraid', 'wbraid'],
+  ['fbclid', 'fbclid'],
+  ['landing_page', 'Landing page'],
+];
+// The click IDs are long codes for matching ads, so they stay in the sheet and out of alert emails.
+const NOT_IN_ALERTS = ['path', 'session', 'next_step', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
+
 const CONTACT_COLUMNS = [
   ['received_at', 'Received'],
   ['topic', 'Topic'],
@@ -53,7 +66,7 @@ const CONTACT_COLUMNS = [
   ['phone', 'Phone'],
   ['best_time', 'Best time to call'],
   ['message', 'Message'],
-].concat(TRACKING_COLUMNS);
+].concat(TRACKING_COLUMNS, AD_COLUMNS);
 
 const CALCULATOR_COLUMNS = [
   ['received_at', 'Received'],
@@ -73,7 +86,7 @@ const CALCULATOR_COLUMNS = [
   ['repayment', 'Monthly repayment'],
   ['total_loan', 'Total loan'],
   ['lvr', 'LVR %'],
-].concat(TRACKING_COLUMNS);
+].concat(TRACKING_COLUMNS, AD_COLUMNS);
 
 const CHECKLIST_COLUMNS = [
   ['received_at', 'Received'],
@@ -82,7 +95,7 @@ const CHECKLIST_COLUMNS = [
   ['phone', 'Phone'],
   ['marketing_consent', 'Marketing consent'],
   ['sent', 'Checklist emailed'],
-].concat(TRACKING_COLUMNS);
+].concat(TRACKING_COLUMNS, AD_COLUMNS);
 
 // Column order in the sheet. [key sent by the form, column heading]
 const COLUMNS = [
@@ -118,6 +131,9 @@ const COLUMNS = [
   ['referrer', 'Referrer'],
   ['path', 'Steps taken'],
   ['session', 'Session ID'],
+  ['gbraid', 'gbraid'],
+  ['wbraid', 'wbraid'],
+  ['landing_page', 'Landing page'],
 ];
 
 // Columns for the Drop-offs tab: one row per visitor, updated as they move through.
@@ -146,7 +162,7 @@ const PROGRESS_COLUMNS = [
   ['src', 'src'],
   ['referrer', 'Referrer'],
   ['path', 'Steps taken'],
-];
+].concat(AD_COLUMNS);
 
 function doPost(e) {
   try {
@@ -266,7 +282,7 @@ function saveContact(d) {
     to: NOTIFY_EMAIL,
     replyTo: email,
     subject: 'Website enquiry: ' + name + (d.topic ? ' (' + clean(d.topic) + ')' : ''),
-    body: CONTACT_COLUMNS.map(function (c, i) { return row[i] === '' ? null : c[1] + ': ' + row[i]; }).filter(String).join('\n'),
+    body: CONTACT_COLUMNS.map(function (c, i) { return row[i] === '' || NOT_IN_ALERTS.indexOf(c[0]) >= 0 ? null : c[1] + ': ' + row[i]; }).filter(Boolean).join('\n'),
   });
   return reply({ ok: true });
 }
@@ -560,6 +576,19 @@ function getSheet(name, columns) {
     sheet.appendRow(columns.map(function (c) { return c[1]; }));
     sheet.setFrozenRows(1);
     sheet.getRange(1, 1, 1, columns.length).setFontWeight('bold');
+    return sheet;
+  }
+  // When this script gains columns, add their headings to a tab that already has rows. If you've
+  // added your own column to the right, it is moved along rather than written over.
+  if (sheet.getMaxColumns() < columns.length) sheet.insertColumnsAfter(sheet.getMaxColumns(), columns.length - sheet.getMaxColumns());
+  const have = sheet.getRange(1, 1, 1, columns.length).getValues()[0];
+  let from = 0;
+  while (from < columns.length && have[from] === columns[from][1]) from++;
+  const missing = columns.slice(from).map(function (c) { return c[1]; });
+  // Only when every earlier heading matches, so a renamed heading never moves anything.
+  if (missing.length && from >= columns.length - AD_COLUMNS.length) {
+    if (have[from] !== '') sheet.insertColumnsBefore(from + 1, missing.length);
+    sheet.getRange(1, from + 1, 1, missing.length).setValues([missing]).setFontWeight('bold');
   }
   return sheet;
 }
@@ -588,7 +617,7 @@ function withLock(fn) {
 function notify(row) {
   const name = (row.first_name + ' ' + row.surname).trim() || 'New lead';
   const lines = COLUMNS
-    .filter(function (c) { return row[c[0]] !== '' && c[0].indexOf('utm_') !== 0 && ['path', 'session', 'next_step'].indexOf(c[0]) < 0; })
+    .filter(function (c) { return row[c[0]] !== '' && c[0].indexOf('utm_') !== 0 && NOT_IN_ALERTS.indexOf(c[0]) < 0; })
     .map(function (c) { return c[1] + ': ' + row[c[0]]; });
   MailApp.sendEmail({
     to: NOTIFY_EMAIL,
