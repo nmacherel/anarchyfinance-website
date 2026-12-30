@@ -23,7 +23,7 @@ The sheet gets two tabs:
 
 1. In the Apps Script editor, pick `testSubmission` from the function list and click **Run**.
 2. Google asks for permission the first time. Click **Review permissions**, choose your account, then **Advanced → Go to (project name)** and **Allow**. The script asks for access to this sheet, to send email as you, and to read Drive (only to attach the checklist PDF).
-3. You should see a new **Leads** tab with a test row, and get a test lead email. Delete the test row.
+3. You should see a new **Leads** tab with a test row for "Test Lead", and get a "New lead" email at `NOTIFY_EMAIL` (check spam if it isn't in your inbox). Delete the test row.
 
 ## 3. Publish it as a web app
 

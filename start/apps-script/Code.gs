@@ -621,4 +621,10 @@ function testSubmission() {
       elapsed_ms: 60000, path: 'test', type: 'lead', session: 'test-session' }) },
   };
   console.log(doPost(fake).getContent());
+  // The alert email is only sent once the phone number arrives, so send that step too.
+  const phoneStep = {
+    postData: { contents: JSON.stringify({
+      type: 'lead_phone', session: 'test-session', phone: '0400 000 000', contact_pref: 'Text' }) },
+  };
+  console.log(doPost(phoneStep).getContent());
 }
