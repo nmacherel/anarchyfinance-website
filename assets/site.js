@@ -106,6 +106,8 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     addEventListener('resize', () => cols.forEach(setTop));
   }
 
+  if (matchMedia('(max-width:900px)').matches) $$('.atoc details').forEach(d => d.open = false);
+
   document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); document.getElementById('main').focus(); });
 
   /* ---------- Carousels ---------- */
