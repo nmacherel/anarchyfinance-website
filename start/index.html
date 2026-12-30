@@ -9,90 +9,125 @@
 <link rel="icon" type="image/svg+xml" href="assets/AF-RebelA-BlackOlive.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --green:#232F24;
-  --green-2:#354036;
-  --cream:#F1EFE7;
-  --sand:#DBD5C7;
-  --muted:#4d564e;
-  --pop:#AEC95A;
-  --pop-soft:rgba(174,201,90,.35);
-  --error:#9b2c1f;
-  --head:"Syne", system-ui, sans-serif;
-  --body:"Raleway", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
+:root{--olive:#232F24;--forest:#354036;--bone:#DBD5C7;--alabaster:#F1EFE7;--lime:#C3E84A;--ink:#141A15;--muted:#4a544b;--error:#8a3b2b;
+  --head:"Syne",system-ui,sans-serif;--body:"Raleway",system-ui,-apple-system,"Segoe UI",sans-serif;--gut:clamp(20px,4vw,56px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{min-height:100%;background:#EFECE3}
-html,body{min-height:100%}
-body{font-family:var(--body);background:linear-gradient(165deg,#F5F3EC 0%,#EFECE3 45%,#E7E2D6 100%);color:var(--green);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
-::selection{background:var(--pop);color:var(--green)}
-a{color:var(--green)}
-.top{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,48px)}
-.top img{height:28px;width:auto}
-.top a.exit{font-size:14px;font-weight:600;text-decoration:none;opacity:.75}
-.top a.exit:hover{opacity:1}
-.bar{height:4px;background:rgba(35,47,36,.1);margin:0 clamp(20px,4vw,48px);border-radius:4px;overflow:hidden}
-.bar span{display:block;height:100%;width:0;background:var(--green);border-radius:4px;transition:width .35s ease}
-main{flex:1;display:flex;justify-content:center;padding:clamp(28px,6vh,72px) clamp(20px,4vw,48px) 48px}
-.step{width:100%;max-width:620px;animation:in .3s ease both}
+body{font-family:var(--body);font-weight:400;color:var(--ink);font-size:clamp(16px,1.15vw,18px);line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-color:var(--alabaster);background-image:linear-gradient(170deg,rgba(241,239,231,.55) 0%,rgba(241,239,231,.15) 55%,rgba(219,213,199,.25) 100%),url("../assets/tex-alabaster.jpg");background-size:100% 100%,1600px 1600px;background-attachment:fixed,scroll;
+  min-height:100vh;display:grid;grid-template-columns:minmax(340px,36%) minmax(0,1fr)}
+a{color:inherit}img{display:block;max-width:100%}
+/* flat olive panel */
+.side{background:var(--olive);color:var(--bone);position:sticky;top:0;height:100vh;padding:34px var(--gut) 34px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;overflow:hidden}
+.side .logo img{width:172px;height:auto}
+.side .big{font-family:var(--head);font-weight:700;letter-spacing:-.025em;line-height:1;font-size:clamp(2.4rem,3.5vw,4rem);color:var(--alabaster);position:relative;width:fit-content}
+.side .ast{position:absolute;left:calc(100% + .1em);top:-.2em;width:1.05em;height:1.05em;fill:var(--lime)}
+.side .fine{font-weight:300;margin-top:20px;max-width:24em}
+.side .call{font-weight:300}
+.side .call a,.top .exit{font-weight:600;text-decoration:none;border-radius:999px;padding:4px 10px;margin:0 -10px;transition:background .2s,color .2s;white-space:nowrap}
+.side .call a:hover,.top .exit:hover{background:var(--lime);color:var(--olive)}
+/* checklist reward */
+.gift{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.gift img{width:92px;height:auto;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.gift b{display:block;font-family:var(--head);letter-spacing:-.02em;line-height:1.15;font-size:1.15em}
+.gift p{font-weight:300;font-size:.95em;line-height:1.45;margin-top:6px}
+.gift .btn{margin-top:14px;min-width:0;padding:10px 22px;font-size:.95em}
+.side .gift b{color:var(--alabaster)}
+main .gift{border:2px solid var(--olive);border-radius:12px;padding:22px;margin:4px 0 28px;max-width:34em;background:rgba(245,243,236,.85)}
+.right{display:flex;flex-direction:column;min-width:0;min-height:100vh}
+.top{display:flex;align-items:center;gap:24px;padding:34px var(--gut) 0}
+.top .logo{display:none}
+.top .exit{margin:0 -10px 0 0;font-size:.95em}
+.bar{flex:1;height:6px;background:rgba(35,47,36,.14);border-radius:6px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--olive);border-radius:6px;transition:width .35s ease}
+main{flex:1;display:flex;align-items:flex-start;padding:clamp(40px,13vh,150px) var(--gut) 40px}
+#app{width:100%}
+.step{width:100%;max-width:680px;animation:in .3s ease both}
+.step.wide{max-width:1000px}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.step{animation:none}.bar span{transition:none}}
-.eyebrow{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-h1{font-family:var(--head);font-weight:700;font-size:clamp(28px,4.6vw,42px);line-height:1.12;letter-spacing:-.01em;margin-bottom:14px}
+.eyebrow{font-weight:600;font-size:.95em;color:var(--muted);margin-bottom:12px}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(2rem,3.4vw,3.2rem);line-height:1.04;letter-spacing:-.025em;color:var(--olive);margin-bottom:16px;text-wrap:balance}
 h1:focus{outline:none}
-.lede{color:var(--muted);margin-bottom:26px;max-width:52ch}
-.lede p+p{margin-top:10px}
-.lede ul{margin:10px 0 0 20px}
+.lede{font-weight:300;font-size:clamp(1.05rem,1.35vw,1.25rem);line-height:1.5;margin-bottom:28px;max-width:36em;text-wrap:pretty}
+.lede p+p{margin-top:.7em}
+ul.lede{margin:-12px 0 18px 1.1em}
 .opts{display:grid;gap:10px;margin-bottom:22px}
-.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;font-weight:600;color:var(--green);background:rgba(255,255,255,.55);border:1.5px solid rgba(35,47,36,.22);border-radius:12px;padding:15px 18px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
-.opt:hover{border-color:var(--green);background:#fff}
-.opt:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
-.opt[aria-pressed="true"]{border-color:var(--green);background:var(--pop-soft)}
-.opt .k{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;border:1.5px solid rgba(35,47,36,.3);font-size:13px;font-weight:700}
-.opt[aria-pressed="true"] .k{background:var(--green);color:var(--cream);border-color:var(--green)}
-.field{margin-bottom:16px}
-.field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
-.field .opt-note{font-weight:500;color:var(--muted)}
-.field input[type=text],.field input[type=email],.field input[type=tel]{width:100%;font:inherit;color:var(--green);background:#fff;border:1.5px solid rgba(35,47,36,.25);border-radius:10px;padding:13px 14px}
-.field input:focus{outline:3px solid var(--pop);outline-offset:1px;border-color:var(--green)}
+.opt{width:100%;text-align:left;font:inherit;font-weight:600;color:var(--olive);background:rgba(245,243,236,.85);border:2px solid var(--olive);border-radius:12px;padding:15px 20px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.opt[aria-pressed="true"]{background:var(--olive);color:var(--bone)}
+@media (hover:hover){.opt:hover{background:var(--lime);border-color:var(--lime);color:var(--olive)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:170px;padding:14px 32px;border-radius:999px;border:2px solid var(--olive);font-family:var(--body);font-weight:600;font-size:1em;line-height:1.6;text-decoration:none;cursor:pointer;background:var(--olive);color:var(--bone);transition:background .25s,color .25s,border-color .25s,transform .2s}
+.btn.ghost{background:transparent;color:var(--olive)}
+.side .btn{background:transparent;border-color:var(--bone)}
+@media (hover:hover){.btn:hover,.side .btn:hover{background:var(--lime);border-color:var(--lime);color:var(--olive);transform:translateY(-2px)}}
+.btn[disabled]{opacity:.6;cursor:progress;transform:none}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+.side :focus-visible{outline-color:var(--bone)}
+.field{margin-bottom:18px}
+.field label,.flabel{display:block;font-weight:600;font-size:.95em;margin-bottom:8px}
+.field .opt-note{font-weight:400;color:var(--muted)}
+.field input[type=text],.field input[type=email],.field input[type=tel]{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--olive);border-radius:10px;padding:13px 16px}
 .field input[aria-invalid="true"]{border-color:var(--error)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:520px){.row{grid-template-columns:1fr}}
-.checks{display:flex;gap:20px;flex-wrap:wrap}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer}
-.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--green);flex:none}
-.notice{font-size:14px;color:var(--muted);background:rgba(255,255,255,.5);border:1px solid rgba(35,47,36,.15);border-radius:10px;padding:14px 16px;margin:6px 0 14px}
-.err{color:var(--error);font-size:14px;font-weight:600;margin-top:6px;min-height:0}
+.row>:only-child{grid-column:1/-1}
+.checks{display:flex;gap:24px;flex-wrap:wrap}
+.field .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;cursor:pointer;margin:0}
+.check input{margin-top:5px;width:18px;height:18px;accent-color:var(--olive);flex:none}
+.notice{font-size:.85em;line-height:1.55;color:var(--muted);margin:4px 0 18px}
+.notice strong{color:var(--olive)}
+.notice a{font-weight:600}
+.err{color:var(--error);font-size:.88em;font-weight:600;margin-top:6px}
 .err:empty{display:none}
-.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px}
-.btn{font:inherit;font-weight:700;font-size:16px;color:var(--cream);background:var(--green);border:0;border-radius:999px;padding:15px 30px;cursor:pointer;min-width:200px;transition:background .15s,transform .15s}
-.btn:hover{background:var(--green-2);transform:translateY(-1px)}
-.btn:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
-.btn[disabled]{opacity:.6;cursor:progress;transform:none}
-.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
-.back{font:inherit;font-weight:600;font-size:15px;background:none;border:0;color:var(--muted);cursor:pointer;padding:6px 2px}
-.back:hover{color:var(--green)}
+.actions{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;margin-top:8px}
+.back,.tlink{font:inherit;font-weight:600;background:none;border:0;color:var(--olive);cursor:pointer;padding:6px 12px;margin-left:-12px;border-radius:999px;text-decoration:none;transition:background .2s}
+.btn + .back,.btn + .tlink{margin-left:-6px}
+.back:hover,.tlink:hover{background:var(--lime)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.cal{width:100%;height:1150px;border:0;border-radius:12px;background:#fff;margin:6px 0 16px}
-.foot{font-size:12.5px;color:var(--muted);text-align:center;padding:24px clamp(20px,4vw,48px) 30px;line-height:1.5}
-.foot a{color:inherit}
-.hide{display:none!important}
-.small-note{font-size:13px;color:var(--muted);margin-top:18px;max-width:52ch}
+.cal{width:100%;height:720px;border:2px solid var(--olive);border-radius:12px;background:#fff;margin:6px 0 14px}
+.small-note{font-size:.85em;color:var(--muted);margin-top:20px;max-width:46em}
+.foot{font-size:.78em;color:var(--muted);padding:20px var(--gut) 28px;line-height:1.55}
+.foot a{font-weight:600}
+.m-only{display:none}
+@media (max-width:1000px){
+  body{display:block}
+  .side{display:none}
+  .right{min-height:100vh;min-height:100svh}
+  .top{background:var(--olive);color:var(--bone);padding:16px var(--gut);flex-wrap:wrap;gap:14px;justify-content:space-between}
+  .top .logo{display:block}.top .logo img{width:138px;height:auto}
+  .bar{order:3;flex:0 0 100%;height:5px;background:rgba(219,213,199,.25)}.bar span{background:var(--lime)}
+  main{padding-top:44px}
+  .m-only{display:block}
+  .cal{height:980px}
+}
+@media (max-width:520px){.row{grid-template-columns:1fr;gap:0}.actions .btn{flex:1 1 100%}.btn + .back,.btn + .tlink{margin-left:-12px}main .gift{padding:18px;gap:16px}.gift img{width:78px}}
+html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20transform%3D%22translate%284.5%202.5%29%20rotate%28-24%29%20scale%28.036%29%20translate%28-358%200%29%22%3E%3Cpath%20d%3D%22M708.66%2C607.29%20L572.56%2C607.29%20L512.18%2C474.94%20L195.09%2C474.94%20L135.16%2C607.29%20L-0%2C607.29%20L145%2C298.69%20L277.41%2C298.66%20L242.25%2C370.78%20L464.63%2C370.76%20L295.66%2C1.02%20L420.5%2C0%20L708.66%2C607.29%20L708.66%2C607.29%20z%22%20fill%3D%22%23232F24%22%20stroke%3D%22%23F1EFE7%22%20stroke-width%3D%2244%22%20stroke-linejoin%3D%22round%22%20paint-order%3D%22stroke%22/%3E%3C/g%3E%3C/svg%3E") 4 2, auto}
+a,button,summary,label,select,[role=tab],.step,input[type=range],input[type=radio],input[type=checkbox]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20transform%3D%22translate%284.5%202.5%29%20rotate%28-24%29%20scale%28.036%29%20translate%28-358%200%29%22%3E%3Cpath%20d%3D%22M708.66%2C607.29%20L572.56%2C607.29%20L512.18%2C474.94%20L195.09%2C474.94%20L135.16%2C607.29%20L-0%2C607.29%20L145%2C298.69%20L277.41%2C298.66%20L242.25%2C370.78%20L464.63%2C370.76%20L295.66%2C1.02%20L420.5%2C0%20L708.66%2C607.29%20L708.66%2C607.29%20z%22%20fill%3D%22%23C3E84A%22%20stroke%3D%22%23232F24%22%20stroke-width%3D%2244%22%20stroke-linejoin%3D%22round%22%20paint-order%3D%22stroke%22/%3E%3C/g%3E%3C/svg%3E") 4 2, pointer!important}
+input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
 </style>
 </head>
 <body>
+<aside class="side" aria-label="Anarchy Finance">
+  <a class="logo" href="https://anarchyfinance.com.au/" aria-label="Anarchy Finance home"><img src="assets/AF-Wordmark-Bone.svg" alt="Anarchy Finance"></a>
+  <div>
+    <p class="big">Rules are<br>for banks<svg class="ast" viewBox="-160 -160 320 320" aria-hidden="true"><path id="arm" d="M-30-160H30L23-40V40L30 160H-30L-23 40V-40Z"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/></svg></p>
+    <p class="fine">*We follow the rules. Just not the playbook. We’ve got you.</p>
+  </div>
+  <div id="gift"></div>
+  <p class="call">Rather just talk? Call or text Nic on <a href="tel:+61490705204">0490 705 204</a></p>
+</aside>
+<div class="right">
 <header class="top">
-  <a href="https://anarchyfinance.com.au/" aria-label="Anarchy Finance home"><img src="assets/AF-Wordmark-BlackOlive.svg" alt="Anarchy Finance"></a>
+  <a class="logo" href="https://anarchyfinance.com.au/" aria-label="Anarchy Finance home"><img src="assets/AF-Wordmark-Bone.svg" alt="Anarchy Finance"></a>
+  <div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
   <a class="exit" href="https://anarchyfinance.com.au/">Back to site</a>
 </header>
-<div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
 <main><div id="app" aria-live="polite"></div></main>
 <footer class="foot">
   Anarchy Finance · Credit Representative 566410 authorised under Australian Credit Licence 389328 · ABN 74684223309<br>
   General information only. It doesn't take your objectives, financial situation or needs into account. · <a href="https://anarchyfinance.com.au/legal/#privacy">Privacy policy</a>
 </footer>
+</div>
 
 <script>
 /* ===== Settings ===== */
@@ -112,16 +147,16 @@ const isNext = () => A.goal === 'Upgrade my current home' || A.goal === 'Buy an 
 
 const STEPS = {
   goal: {
-    kind:'choice', p:5, eyebrow:"Let's map out what's actually possible for you",
+    kind:'choice', p:5, eyebrow:"Let's see what's possible",
     title:'What are you looking to do?',
-    lede:'No wrong answers, this just helps us point you in the right direction.',
+    lede:'A few quick questions, no wrong answers.',
     note:"Your answers are saved as you go so we can improve this page. Your contact details are only sent when you choose to share them.",
     options:['Buy my first home','Upgrade my current home','Buy an investment property','Refinance my existing home loan','Just exploring what\u2019s possible'],
     next:() => 'first_name'
   },
   first_name: {
     kind:'text', p:10, title:'What should we call you?',
-    lede:"Let's make this about you. A big life event should be personalised to your goals and situation.",
+    lede:"So this feels like a chat, not a form.",
     label:'First name', autocomplete:'given-name', optional:true,
     next:() => ({'Refinance my existing home loan':'refi_reason','Buy my first home':'fhb_welcome','Just exploring what\u2019s possible':'perfect_place'})[A.goal] || 'next_welcome'
   },
@@ -129,7 +164,7 @@ const STEPS = {
   /* ----- Refinance path ----- */
   refi_reason: {
     kind:'choice', p:25, eyebrow:'Nice to meet you{, name}', title:"What's the main reason you're considering refinancing?",
-    lede:"Let's see if your loan is still working for you. A couple of quick questions and we'll point you in the right direction.",
+    lede:"Let's see if your loan is still working for you.",
     options:['Reduce my repayments','Access equity','Debt consolidation','Fixed rate ending','Better features / service','Not sure'],
     next:() => 'refi_owe'
   },
@@ -146,73 +181,73 @@ const STEPS = {
     options:['ASAP','Next 3 months','Next 6 months','Just exploring'], next:() => 'refi_worth'
   },
   refi_worth: {
-    kind:'info', p:80, title:"Looks like it's worth having a conversation.",
-    lede:["Based on what you've told us, we can assess whether there may be opportunities to improve your current loan structure or help you achieve your goals.","The next step is a quick strategy call."],
+    kind:'info', p:80, title:"Thanks{, name}. Let's have a chat about it.",
+    lede:["We'll go through your current loan and whether changing it is worth it. If staying put is the better call, we'll say so."],
     next:() => 'contact'
   },
 
   /* ----- Buying paths ----- */
   fhb_welcome: {
-    kind:'info', p:15, title:"Nice to meet you{, name}. You're exactly who we built this for.",
-    lede:["Buying your first home can feel overwhelming. Between deposits, borrowing power, grants, lender policies and all the conflicting advice online, it's hard to know where to start.","The good news is you're not expected to figure it all out yourself. Let's get a clearer picture of where you're at."],
+    kind:'info', p:15, title:"Nice to meet you{, name}. You're in the right place.",
+    lede:["Deposits, grants, borrowing power, everyone's advice at once. It's a lot.","You don't need to figure it all out yourself. Let's start with where you're at."],
     next:() => 'timeline'
   },
   next_welcome: {
     kind:'info', p:15,
     title:() => A.goal === 'Buy an investment property' ? "Nice to meet you{, name}. Let's build this the right way." : "Nice to meet you{, name}. Let's plan your next move.",
     lede:() => A.goal === 'Buy an investment property'
-      ? ["The right loan structure matters as much as the right property, especially if this is the first of a few.","A few quick questions and we'll get a clearer picture of what's possible."]
-      : ["Upgrading usually means juggling equity, a sale and a purchase at the same time.","A few quick questions and we'll get a clearer picture of what's possible."],
+      ? ["How the loan is set up matters, especially if this is the first of a few.","A few quick questions to see where you're at."]
+      : ["Moving up often means juggling equity, a sale and a purchase at once.","A few quick questions to see where you're at."],
     next:() => 'timeline'
   },
   perfect_place: {
-    kind:'info', p:25, title:"You're actually in the perfect place to start{, name}.",
-    lede:["Most people don't speak to a broker because they think they need all their ducks in a row first.","Understanding your options early often makes the whole process easier, and can save you months heading in the wrong direction. Let's see where you're at."],
+    kind:'info', p:25, title:"This is a good place to start{, name}.",
+    lede:["You don't need all your ducks in a row to have a chat.","Knowing your options early gives you something to aim for."],
     next:() => 'deposit'
   },
   timeline: {
     kind:'choice', p:22, eyebrow:'Timeline', title:'{Name, }when are you hoping to buy?',
-    lede:'This helps us understand how quickly we should map out your options.',
+    lede:'A rough idea is fine.',
     options:['0-3 Months','3-6 Months','6-12 Months','Just researching for now'],
     next:() => A.timeline === 'Just researching for now' ? 'perfect_place' : 'deposit'
   },
   deposit: {
     kind:'choice', p:32, eyebrow:'Deposit',
     title:() => isNext() ? 'Roughly how much do you have for a deposit, including any equity?' : 'Roughly how much do you currently have saved for a deposit?',
-    lede:() => isNext() ? "Savings plus usable equity in property you already own. A rough range is perfect." : "Doesn't need to be exact, just a rough range is perfect.",
+    lede:() => isNext() ? "Savings plus usable equity in property you already own. A rough range is perfect." : "A rough range is perfect.",
     options:['Under $10,000','$10,000 to $30,000','$30,000 to $50,000','$50,000 - $100,000','$100,000+'],
     next:() => A.deposit === 'Under $10,000' ? 'small_deposit' : 'income'
   },
   small_deposit: {
-    kind:'info', p:38, title:"You don't need a massive deposit to start planning.",
-    lede:["Many buyers begin by understanding what they'll need before they have the full deposit saved.","Knowing your target early can make saving and planning much easier."],
+    kind:'info', p:38, title:"You don't need a big deposit to start planning.",
+    lede:["Knowing what you're aiming for makes it easier to save. We can work that out together."],
     next:() => 'income'
   },
   income: {
     kind:'choice', p:45, eyebrow:'Income', title:"What's your approximate household income?",
-    lede:'This helps us estimate borrowing capacity ranges.',
+    lede:'Before tax. A rough range is fine.',
     options:['Under $70,000','$70,000 - $120,000','$120,000 - $180,000','$180,000 - $250,000','$250,000+'],
     next:() => 'employment'
   },
   employment: {
     kind:'choice', p:55, eyebrow:'Employment', title:'What best describes your employment situation?',
-    lede:'Different employment types just change how lenders assess your situation, nothing good or bad here.',
+    lede:'It changes how lenders look at your income. Nothing good or bad here.',
     options:['Full-time / Part-time','Casual','Self-employed','Multiple income sources'],
     next:() => ({Casual:'casual_info','Self-employed':'self_info'})[A.employment] || 'debts'
   },
   casual_info: {
-    kind:'info', p:60, title:'Casual income can absolutely be used.',
-    lede:["Most lenders accept casual income. They just need slightly different employment history and assess the income at different levels.","That's why speaking to a broker who understands your options really matters."],
+    kind:'info', p:60, title:"Casual work? That's okay.",
+    lede:["Many lenders accept casual income. How long you've been in the job and how steady your hours are can matter.","We'll look at which lenders suit how you work."],
     next:() => 'debts'
   },
   self_info: {
-    kind:'info', p:60, title:'Being self-employed can actually have some advantages.',
-    lede:["The process can be a little different, but we work with self-employed borrowers every day.","The key is knowing which lenders are likely to be a good fit and what information they'll want to see."],
+    kind:'info', p:60, title:"Self-employed? That's okay too.",
+    lede:["The paperwork is a little different, and lenders look at your income in different ways.","We'll go through what they'll want to see."],
     next:() => 'debts'
   },
   debts: {
     kind:'choice', p:66, eyebrow:'Existing debts', title:'Do you currently have any debts?',
-    lede:'This helps us avoid surprises when structuring your borrowing options.',
+    lede:'They affect what you can borrow, so it helps to know early.',
     options:['None','Credit card','Personal loan / car loan','HECS / HELP','Multiple debts'],
     next:() => 'property_type'
   },
@@ -224,42 +259,42 @@ const STEPS = {
   },
   budget: {
     kind:'choice', p:78, eyebrow:'Budget expectation', title:'What price range are you looking at?',
-    lede:"We'll compare this against your borrowing capacity and show you what's realistic.",
+    lede:"We'll talk through how this lines up with what you may be able to borrow.",
     options:['Under $600,000','$600,000 - $900,000','$900,000 - $1.2m','$1.2m+','Not sure'],
     next:() => A.budget === 'Not sure' ? 'help_info' : 'nice_work'
   },
   help_info: {
     kind:'info', p:80, title:"That's what we're here to help with.",
-    lede:["Not knowing exactly what type of property and budget you can realistically afford is completely normal.","We'll help you understand what's realistic before you spend weekends inspecting properties."],
+    lede:["Not knowing yet is completely normal.","We'll help you get a feel for what's realistic before you spend your weekends at inspections."],
     next:() => 'nice_work'
   },
   nice_work: {
-    kind:'info', p:84, title:"Nice work{, name}. We've got enough to start mapping your options.",
-    lede:["Most people spend months trying to figure this out on their own before speaking with someone.","The next step is getting the details we need to prepare for your strategy session."],
+    kind:'info', p:84, title:"Nice work{, name}. That's the hard part done.",
+    lede:["We've got enough to make our first chat useful. We just need to know how to reach you."],
     next:() => 'contact'
   },
 
   /* ----- Shared ending ----- */
   contact: {
-    kind:'contact', p:88, title:"Let's get your next step ready.",
-    lede:"Where should we send your summary? We'll use it to organise your strategy session.",
+    kind:'contact', p:88, title:"Where can we reach you{, name}?",
+    lede:"We'll use this to get ready for our chat.",
     next:() => 'phone'
   },
   phone: {
     kind:'phone', p:93, title:"Last one{, name}. What's the best number for you?",
-    lede:"We'll sometimes reach out first to get things moving, so we just need a number to catch you on.",
+    lede:"We might give you a quick call or text before we chat.",
     next:() => 'book'
   },
   book: {
-    kind:'book', p:96, title:'Pick a time for your strategy call.',
-    lede:["On this call, we'll go through:"],
-    list:['What you may be able to borrow','What lenders are likely to say in your situation','Any grants or schemes you might be eligible for','The path forward based on your goals'],
-    after:'No pressure, just clarity so you can make informed decisions.',
+    kind:'book', p:96, title:'Book your chat.',
+    lede:["Pick a time that suits you. We'll go through:"],
+    list:() => A.goal === 'Refinance my existing home loan' ? ['How your current loan stacks up','What switching could cost and save','What happens next, if it makes sense'] : ['What you may be able to borrow','How lenders may see your situation','Any grants or schemes you might be eligible for','What happens next'],
+    after:"It's commitment-free, so there's no pressure.",
     next:() => 'done'
   },
   done: {
     kind:'done', p:100, title:"You're all set{, name}.",
-    lede:() => [A.booking === 'contact_me' ? "We'll be in touch soon to chat through your options." : "Your strategy session is booked. A confirmation email is on its way with the details.", "Follow along on Instagram for more tips: @anarchyfinance"]
+    lede:() => [A.booking === 'contact_me' ? "We'll be in touch. Chat soon." : "Check your inbox for the calendar confirmation. Chat soon."]
   }
 };
 
@@ -281,10 +316,11 @@ const SESSION = (() => {
 const ANSWER_KEYS = ['goal','first_name','refi_reason','refi_owe','refi_use','refi_timing','timeline','deposit','income','employment','debts','property_type','budget'];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const curl = t => t.replace(/&#39;/g, '’');
 const val = v => typeof v === 'function' ? v() : v;
 function fill(text){
   const n = (A.first_name || '').trim();
-  return esc(text)
+  return curl(esc(text))
     .replace('{, name}', n ? ', ' + esc(n) : '')
     .replace('{Name, }', n ? 'So ' + esc(n) + ', ' : 'So, ');
 }
@@ -301,21 +337,30 @@ function backBtn(){
   return trail.length && !submitted ? '<button type="button" class="back" data-back>\u2190 Back</button>' : '';
 }
 
+// Thank-you download. Only the First Home Buyer Checklist is ready, so it shows for people it suits.
+const CHECKLIST_URL = '../AF-First-Home-Buyer-Checklist.pdf';
+const hasGift = () => A.goal === 'Buy my first home' || A.goal === 'Just exploring what\u2019s possible';
+function gift(ready){
+  return '<div class="gift"><img src="assets/first-home-checklist.webp" alt="" width="92"><div><b>' + (ready ? 'Your First Home Buyer Checklist' : 'Finish up and get our free First Home Buyer Checklist') + '</b>'
+    + '<p>Seven steps, plus every term in plain English.</p>'
+    + (ready ? '<a class="btn" href="' + CHECKLIST_URL + '" target="_blank" rel="noopener">Download it</a>' : '') + '</div></div>';
+}
+
 function render(){
   const s = STEPS[current];
   setProgress(s.p);
-  let h = '<section class="step">';
+  let h = '<section class="step' + (s.kind === 'book' ? ' wide' : '') + '">';
   if (s.eyebrow) h += '<div class="eyebrow">' + fill(val(s.eyebrow)) + '</div>';
   h += '<h1 tabindex="-1">' + fill(val(s.title)) + '</h1>';
   h += ledeHtml(val(s.lede));
 
   if (s.kind === 'choice'){
     h += '<div class="opts" role="group" aria-label="' + esc(val(s.title)) + '">';
-    s.options.forEach((o, i) => {
-      h += '<button type="button" class="opt" data-opt="' + esc(o) + '" aria-pressed="' + (A[current] === o) + '"><span class="k">' + String.fromCharCode(65 + i) + '</span>' + esc(o) + '</button>';
+    s.options.forEach(o => {
+      h += '<button type="button" class="opt" data-opt="' + esc(o) + '" aria-pressed="' + (A[current] === o) + '">' + curl(esc(o)) + '</button>';
     });
     h += '</div><div class="actions">' + backBtn() + '</div>';
-    if (s.note) h += '<p class="small-note">' + esc(s.note) + '</p>';
+    if (s.note) h += '<p class="small-note">' + curl(esc(s.note)) + '</p>';
   }
   else if (s.kind === 'text'){
     h += '<form data-form novalidate><div class="field"><label for="f">' + esc(s.label) + (s.optional ? ' <span class="opt-note">(optional)</span>' : '') + '</label>'
@@ -332,18 +377,22 @@ function render(){
     h += phoneForm();
   }
   else if (s.kind === 'book'){
-    h += '<ul class="lede" style="margin:-14px 0 14px 20px">' + s.list.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>';
-    h += '<p class="lede" style="margin-bottom:16px">' + esc(s.after) + '</p>';
-    h += '<iframe class="cal" src="' + esc(BOOKING_URL) + '" title="Book your strategy call" loading="lazy"></iframe>';
-    h += '<p class="lede" style="margin-bottom:12px"><a href="' + esc(BOOKING_URL) + '" target="_blank" rel="noopener">Calendar not loading? Open it in a new tab.</a></p>';
-    h += '<div class="actions"><button type="button" class="btn" data-book="booked">I\u2019ve booked a time</button><button type="button" class="btn ghost" data-book="contact_me">Just contact me instead</button></div>';
+    h += '<ul class="lede">' + val(s.list).map(i => '<li>' + curl(esc(i)) + '</li>').join('') + '</ul>';
+    h += '<p class="lede">' + curl(esc(s.after)) + '</p>';
+    h += '<iframe class="cal" src="' + esc(BOOKING_URL) + '" title="Book a time with Anarchy Finance" loading="lazy"></iframe>';
+    h += '<p class="notice">Calendar not loading? <a href="' + esc(BOOKING_URL) + '" target="_blank" rel="noopener">Open it in a new tab</a></p>';
+    h += '<div class="actions"><button type="button" class="btn" data-book="booked">I\u2019ve booked a time</button><button type="button" class="btn ghost" data-book="contact_me">Just contact me instead</button></div>'
+       + (hasGift() ? '<div class="m-only" style="margin-top:28px">' + gift(true) + '</div>' : '');
   }
   else if (s.kind === 'done'){
-    h += '<div class="actions"><a class="btn" style="text-decoration:none;display:inline-block;text-align:center" href="https://anarchyfinance.com.au/">Back to the website</a>'
-       + '<a href="https://www.instagram.com/anarchyfinance/" target="_blank" rel="noopener">Instagram</a></div>';
+    h += hasGift() ? gift(true) : '';
+    const more = {'Refinance my existing home loan':['calculators/#switching','Try the refinance calculator'],'Upgrade my current home':['calculators/','Try the borrowing calculator'],'Buy an investment property':['calculators/','Try the borrowing calculator']}[A.goal];
+    h += '<div class="actions"><a class="btn' + (hasGift() ? ' ghost' : '') + '" href="https://anarchyfinance.com.au/' + (more ? more[0] : '') + '">' + (more ? more[1] : 'Back to the website') + '</a>'
+       + '<a class="tlink" href="https://www.instagram.com/anarchyfinance/" target="_blank" rel="noopener">Follow us on Instagram</a></div>';
   }
   h += '</section>';
   app.innerHTML = h;
+  document.getElementById('gift').innerHTML = hasGift() && s.kind !== 'done' ? gift(s.kind === 'book') : '';
   wire(s);
   const focusEl = app.querySelector(s.kind === 'text' ? 'input' : 'h1');
   if (focusEl) focusEl.focus({preventScroll:true});
@@ -359,7 +408,7 @@ function contactForm(){
     + field('c_last','Surname','text','family-name')
     + '</div>'
     + field('c_email','Email','email','email')
-    + '<div class="notice"><strong>Your privacy.</strong> Anarchy Finance collects your answers and the details in this form so we can contact you about your enquiry and prepare for your strategy session. It is stored securely in our business Google account. If you don\u2019t provide it, we can\u2019t follow up with you. Our <a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">privacy policy</a> explains how we handle your information, how you can access or correct it, and how to make a complaint.</div>'
+    + '<div class="notice"><strong>Your privacy.</strong> Anarchy Finance collects your answers and the details in this form so we can contact you about your enquiry and get ready for our chat. It is stored securely in our business Google account. If you don\u2019t provide it, we can\u2019t follow up with you. Our <a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">privacy policy</a> explains how we handle your information, how you can access or correct it, and how to make a complaint.</div>'
     + '<div class="field"><label class="check"><input type="checkbox" id="c_consent"' + (A.consent ? ' checked' : '') + '> <span>I agree to Anarchy Finance collecting and using my information as described above, and contacting me about my enquiry.</span></label><div class="err" id="c_consent_err"></div></div>'
     + '<div class="err" id="c_submit_err" role="alert"></div>'
     + '<div class="actions"><button class="btn" type="submit">Next</button>' + backBtn() + '</div>'
@@ -368,12 +417,12 @@ function contactForm(){
 function phoneForm(){
   return '<form data-phone novalidate>'
     + field('c_phone','Mobile','tel','tel')
-    + '<div class="field"><span style="display:block;font-weight:600;font-size:15px;margin-bottom:6px">How should we reach you?</span><div class="checks">'
+    + '<div class="field"><span class="flabel">How should we reach you?</span><div class="checks">'
     + '<label class="check"><input type="checkbox" id="c_text"' + (A.contact_text ? ' checked' : '') + '> Text</label>'
     + '<label class="check"><input type="checkbox" id="c_call"' + (A.contact_call ? ' checked' : '') + '> Call</label>'
     + '</div><div class="err" id="c_pref_err"></div></div>'
     + '<div class="err" id="c_submit_err" role="alert"></div>'
-    + '<div class="actions"><button class="btn" type="submit">Unlock my options</button>' + backBtn() + '</div>'
+    + '<div class="actions"><button class="btn" type="submit">Next</button>' + backBtn() + '</div>'
     + '</form>';
 }
 function field(id, label, type, ac){
@@ -416,14 +465,6 @@ function wire(s){
   if (pf) pf.addEventListener('submit', e => { e.preventDefault(); submitPhone(pf, s); });
 }
 
-// Keyboard shortcut: A, B, C... picks an option on choice steps.
-document.addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
-  const btns = app.querySelectorAll('[data-opt]');
-  const i = e.key.toUpperCase().charCodeAt(0) - 65;
-  if (e.key.length === 1 && i >= 0 && i < btns.length) btns[i].click();
-});
-
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function setErr(id, msg){
   const el = document.getElementById(id + '_err'); if (el) el.textContent = msg || '';
@@ -458,7 +499,7 @@ async function submitPhone(form, s){
   check('c_pref', A.contact_text || A.contact_call, 'Pick text, call or both.');
   if (bad){ document.getElementById(bad === 'c_pref' ? 'c_text' : bad).focus(); return; }
   const data = { type:'lead_phone', session:SESSION, phone:A.phone, contact_pref:[A.contact_text && 'Text', A.contact_call && 'Call'].filter(Boolean).join(' + '), path:trail.concat(current).join(' > ') };
-  await sendStep(form, data, 'Unlock my options', () => { submitted = true; go(s.next()); });
+  await sendStep(form, data, 'Next', () => { submitted = true; go(s.next()); });
 }
 
 async function sendStep(form, data, label, onOk){
