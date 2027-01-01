@@ -230,8 +230,8 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
 .obrand .office .addr{padding-top:0;padding-bottom:0}
 .obrand .office{width:fit-content;margin-left:auto;margin-right:36px}
 .obrand .nic{padding-left:36px}
-.check.compact.compact{grid-template-columns:auto minmax(0,40em);justify-content:end;gap:clamp(44px,6vw,100px)}
-.check.compact .guide{margin-left:clamp(28px,4vw,64px)}
+.check.compact.compact{grid-template-columns:minmax(auto,1fr) minmax(0,50em)}
+.check.compact .guide{justify-self:center;position:relative;left:calc(clamp(40px,7vw,110px)/2 - 10px)}
 .check.compact .guide{order:-1}
 }
 @media (max-width:640px){.phero2 .pq{display:none}}
