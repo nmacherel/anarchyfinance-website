@@ -435,8 +435,9 @@ main:focus{outline:none}
 .cdetails a:hover{color:var(--forest)}
 .chours{margin:16px 0 0}
 .chours + .chours{margin-top:4px;font-weight:300}
-.phero2.chero{min-height:clamp(360px,54vh,520px)}.chero .ph-copy .sub{margin-bottom:0}
+.phero2.chero{min-height:clamp(380px,64vh,620px)}.chero .ph-copy .sub{margin-bottom:0}
 @media (max-width:640px){.phero2.chero{min-height:0}.chero .ph-in{padding-bottom:34px}.chero + .booking + .sec{padding-top:40px}}
+@media (min-width:641px){.phero2.chero::after{background:linear-gradient(0deg,rgba(22,20,17,.5) 0%,rgba(22,20,17,.2) 30%,rgba(22,20,17,0) 55%),linear-gradient(90deg,rgba(22,20,17,.8) 0%,rgba(22,20,17,.62) 28%,rgba(22,20,17,.12) 52%,rgba(22,20,17,0) 70%)}}
 .cdetails svg{width:20px;height:20px;color:var(--bone);background:var(--olive);border-radius:50%;padding:9px;box-sizing:content-box;flex:none}
 form.cf{display:grid;gap:14px;align-content:start}.contact{align-items:start}
 form.cf .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
