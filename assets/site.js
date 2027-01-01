@@ -1523,6 +1523,10 @@ window.afSource = () => {
   const box = document.getElementById('tn'), K = 'af_tracking';
   let from = null;
   const get = () => { try { return localStorage.getItem(K); } catch (e) { return null; } };
+  const view = v => box.querySelectorAll('[data-v]').forEach(e => { e.hidden = e.dataset.v !== v; });
+  const settings = () => { const c = get(), on = c ? c === 'on' : document.documentElement.dataset.tracking !== 'optin';
+    document.getElementById('tnNow').textContent = on ? 'on' : 'off';
+    document.getElementById('tnOn').textContent = on ? 'Keep on' : 'Turn on'; document.getElementById('tnOff').textContent = on ? 'Turn off' : 'Keep off'; view('set'); };
   const show = on => { box.hidden = !on; const strip = on && getComputedStyle(box).position === 'static';
     document.body.style.paddingBottom = on && !strip ? box.offsetHeight + 24 + 'px' : '';
     document.documentElement.style.setProperty('--tn', strip ? box.offsetHeight + 'px' : '0px'); };
@@ -1530,7 +1534,7 @@ window.afSource = () => {
   if (!get()) show(true);
   box.querySelectorAll('[data-tn]').forEach(b => b.addEventListener('click', () => {
     try { localStorage.setItem(K, b.dataset.tn); } catch (e) {}
-    show(false); if (from) from.focus({preventScroll: true}); from = null;
+    show(false); view('main'); if (from) from.focus({preventScroll: true}); from = null;
   }));
-  document.querySelectorAll('[data-tn-open]').forEach(b => b.addEventListener('click', () => { from = b; show(true); box.querySelector('button').focus({preventScroll: true}); if (getComputedStyle(box).position === 'static') scrollTo({top: 0}); }));
+  document.querySelectorAll('[data-tn-open]').forEach(b => b.addEventListener('click', () => { from = box.contains(b) ? null : b; settings(); show(true); box.querySelector('[data-v=set] button').focus({preventScroll: true}); if (getComputedStyle(box).position === 'static') scrollTo({top: 0}); }));
 })();

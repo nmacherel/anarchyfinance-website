@@ -597,13 +597,16 @@ form.cf input:focus,form.cf textarea:focus,form.cf select:focus{outline:3px soli
 
 /* Tracking notice */
 .tn{position:fixed;right:20px;bottom:20px;z-index:95;display:flex;align-items:center;gap:18px;width:min(440px,calc(100vw - 40px));padding:13px 14px 13px 20px;border-radius:16px;background:var(--alabaster);color:var(--olive);font-size:.82em;font-weight:400;line-height:1.45;box-shadow:0 0 0 1.5px var(--olive),0 8px 24px rgba(20,26,21,.14)}
-.tn[hidden]{display:none}
+.tn[hidden],.tn [hidden]{display:none!important}
+/* Decline shows on the notice itself only if tracking.js is set to accept-first ("optin") */
+html:not([data-tracking=optin]) .tn .dec{display:none}
 .tn:not([hidden]) ~ .totop{display:none}
 .tn p{margin:0;color:var(--olive)}
 .tn p a{font-weight:600;white-space:nowrap;color:var(--olive);text-decoration:none;border-radius:999px;transition:background .2s,color .2s}
 .tn p a:hover{background:var(--lime);color:var(--olive)}
 .tn div{display:flex;flex:none;gap:6px}
 .tn button{font:inherit;font-weight:600;color:var(--olive);background:none;border:1.5px solid var(--olive);border-radius:999px;padding:7px 15px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tn p button{border:0;padding:0;white-space:nowrap}
 .tn button:hover{background:var(--lime);border-color:var(--lime);color:var(--olive)}
 .tn :focus-visible{outline-color:var(--olive)}
 /* phones, tablets and small laptops: a slim strip at the very top that pushes the page down, so it never covers anything */

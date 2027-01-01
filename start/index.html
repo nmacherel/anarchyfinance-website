@@ -90,12 +90,15 @@ ul.lede{margin:-12px 0 18px 1.1em}
 .foot a{font-weight:600}
 /* Tracking notice */
 .tn{position:fixed;right:20px;bottom:20px;z-index:95;display:flex;align-items:center;gap:18px;width:min(440px,calc(100vw - 40px));padding:13px 14px 13px 20px;border-radius:16px;background:var(--alabaster);color:var(--olive);font-size:.82em;font-weight:400;line-height:1.45;box-shadow:0 0 0 1.5px var(--olive),0 8px 24px rgba(20,26,21,.14)}
-.tn[hidden]{display:none}
+.tn[hidden],.tn [hidden]{display:none!important}
+/* Decline shows on the notice itself only if tracking.js is set to accept-first ("optin") */
+html:not([data-tracking=optin]) .tn .dec{display:none}
 .tn p{margin:0;color:var(--olive)}
 .tn p a{font-weight:600;white-space:nowrap;color:var(--olive);text-decoration:none;border-radius:999px;transition:background .2s,color .2s}
 .tn p a:hover{background:var(--lime);color:var(--olive)}
 .tn div{display:flex;flex:none;gap:6px}
 .tn button{font:inherit;font-weight:600;color:var(--olive);background:none;border:1.5px solid var(--olive);border-radius:999px;padding:7px 15px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tn p button{border:0;padding:0;white-space:nowrap}
 .tn button:hover{background:var(--lime);border-color:var(--lime);color:var(--olive)}
 .tn :focus-visible{outline-color:var(--olive)}
 /* a slim strip at the very top that pushes the page down, so it never covers anything */
@@ -121,8 +124,10 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
 </head>
 <body>
 <div class="tn" id="tn" role="region" aria-label="Cookie settings" hidden>
-  <p>We use cookies and similar technologies, including from our analytics and advertising partners. <a href="https://anarchyfinance.com.au/legal/#cookies-and-advertising">Privacy policy</a></p>
-  <div><button type="button" data-tn="on">OK</button><button type="button" data-tn="off">Decline</button></div>
+  <p data-v="main">We use cookies and similar technologies, including from our analytics and advertising partners. <a href="https://anarchyfinance.com.au/legal/#cookies-and-advertising">Privacy policy</a> · <button type="button" data-tn-open>Cookie settings</button></p>
+  <div data-v="main"><button type="button" data-tn="on">OK</button><button type="button" class="dec" data-tn="off">Decline</button></div>
+  <p data-v="set" hidden>Analytics and advertising cookies are <b id="tnNow">on</b>.</p>
+  <div data-v="set" hidden><button type="button" data-tn="off" id="tnOff">Turn off</button><button type="button" data-tn="on" id="tnOn">Keep on</button></div>
 </div>
 <aside class="side" aria-label="Anarchy Finance">
   <a class="logo" href="https://anarchyfinance.com.au/" aria-label="Anarchy Finance home"><img src="assets/AF-Wordmark-Bone.svg" alt="Anarchy Finance"></a>
@@ -580,6 +585,10 @@ window.afSource = () => {
   const box = document.getElementById('tn'), K = 'af_tracking';
   let from = null;
   const get = () => { try { return localStorage.getItem(K); } catch (e) { return null; } };
+  const view = v => box.querySelectorAll('[data-v]').forEach(e => { e.hidden = e.dataset.v !== v; });
+  const settings = () => { const c = get(), on = c ? c === 'on' : document.documentElement.dataset.tracking !== 'optin';
+    document.getElementById('tnNow').textContent = on ? 'on' : 'off';
+    document.getElementById('tnOn').textContent = on ? 'Keep on' : 'Turn on'; document.getElementById('tnOff').textContent = on ? 'Turn off' : 'Keep off'; view('set'); };
   const show = on => { box.hidden = !on; const strip = on && getComputedStyle(box).position === 'static';
     document.body.style.paddingBottom = on && !strip ? box.offsetHeight + 24 + 'px' : '';
     document.documentElement.style.setProperty('--tn', strip ? box.offsetHeight + 'px' : '0px'); };
@@ -587,9 +596,9 @@ window.afSource = () => {
   if (!get()) show(true);
   box.querySelectorAll('[data-tn]').forEach(b => b.addEventListener('click', () => {
     try { localStorage.setItem(K, b.dataset.tn); } catch (e) {}
-    show(false); if (from) from.focus({preventScroll: true}); from = null;
+    show(false); view('main'); if (from) from.focus({preventScroll: true}); from = null;
   }));
-  document.querySelectorAll('[data-tn-open]').forEach(b => b.addEventListener('click', () => { from = b; show(true); box.querySelector('button').focus({preventScroll: true}); if (getComputedStyle(box).position === 'static') scrollTo({top: 0}); }));
+  document.querySelectorAll('[data-tn-open]').forEach(b => b.addEventListener('click', () => { from = box.contains(b) ? null : b; settings(); show(true); box.querySelector('[data-v=set] button').focus({preventScroll: true}); if (getComputedStyle(box).position === 'static') scrollTo({top: 0}); }));
 })();
 </script>
 <script src="../assets/tracking.js"></script>

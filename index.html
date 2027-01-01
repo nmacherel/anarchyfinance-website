@@ -45,8 +45,10 @@
 </svg>
 
 <div class="tn" id="tn" role="region" aria-label="Cookie settings" hidden>
-  <p>We use cookies and similar technologies, including from our analytics and advertising partners. <a href="/legal/#cookies-and-advertising">Privacy policy</a></p>
-  <div><button type="button" data-tn="on">OK</button><button type="button" data-tn="off">Decline</button></div>
+  <p data-v="main">We use cookies and similar technologies, including from our analytics and advertising partners. <a href="/legal/#cookies-and-advertising">Privacy policy</a> · <button type="button" data-tn-open>Cookie settings</button></p>
+  <div data-v="main"><button type="button" data-tn="on">OK</button><button type="button" class="dec" data-tn="off">Decline</button></div>
+  <p data-v="set" hidden>Analytics and advertising cookies are <b id="tnNow">on</b>.</p>
+  <div data-v="set" hidden><button type="button" data-tn="off" id="tnOff">Turn off</button><button type="button" data-tn="on" id="tnOn">Keep on</button></div>
 </div>
 <header class="site" id="hdr">
   <div class="bar">

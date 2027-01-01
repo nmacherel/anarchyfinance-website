@@ -10,6 +10,7 @@
     pixel: ''    // Meta Pixel ID
   };
   Object.assign(CFG, window.AF_TRACKING_TEST || {});
+  document.documentElement.dataset.tracking = CFG.mode;   // the notice shows Decline beside OK when this is 'optin'
 
   const CHOICE = 'af_tracking', SRC = 'af_src', LEAD = 'af_lead', KEEP = 90 * 864e5;
   const AD_KEYS = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','fbclid','src'];
