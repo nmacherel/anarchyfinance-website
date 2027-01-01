@@ -618,7 +618,7 @@ footer{padding:44px 0 26px;font-size:.82em}
 .fmap a:hover,.fmap button:hover{background:var(--lime)}
 @media (max-width:900px){.fmap{grid-template-columns:repeat(3,auto)}}
 @media (max-width:600px){.fmap{grid-template-columns:1fr 1fr;justify-content:stretch;gap:20px 16px}.fmap a,.fmap button{padding-top:8px;padding-bottom:8px}}
-#privacy{scroll-margin-top:100px}
+#privacy,#cookies-and-advertising{scroll-margin-top:100px}
 footer .disc{text-align:left;max-width:none;margin:22px 0 0;font-weight:300;font-size:.9em;line-height:1.75;opacity:.85}
 footer .row{display:flex;flex-direction:column;gap:6px;text-align:left;font-size:1.05em}
 footer .base{display:flex;align-items:center;justify-content:flex-start;gap:20px}
