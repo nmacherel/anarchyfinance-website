@@ -178,7 +178,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
       }).join('');
       $$('#reviews .rev').forEach(bindReview);
       // Google's terms require this attribution whenever live reviews are shown
-      $('#gSrc').innerHTML = 'Google Maps' + (place.googleMapsURI ? ' · <a class="tlink" href="'+esc(place.googleMapsURI)+'" target="_blank" rel="noopener">See all '+(place.userRatingCount ? place.userRatingCount+' ' : '')+'reviews</a>' : '');
+      $('#gSrc').innerHTML = '<span>Google Maps' + (place.userRatingCount ? ' · ' + place.userRatingCount + ' reviews' : '') + '</span>' + (place.googleMapsURI ? '<a class="btn sm" href="'+esc(place.googleMapsURI)+'" target="_blank" rel="noopener">See all reviews</a>' : '');
       syncReviews();
     }catch(e){ console.warn('Google reviews unavailable, showing saved reviews.', e); }
   };
@@ -235,7 +235,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     [fn, em].forEach(i => i.style.borderColor = bad.includes(i) ? '#8a3b2b' : '');
     if (bad.length){ note.textContent = 'Please add your first name and a valid email.'; bad[0].focus(); return; }
     const btn = f.querySelector('button'); btn.disabled = true;
-    const done = (msg) => { note.innerHTML = ''; note.append(msg + ' '); const a = document.createElement('a'); a.href = CHECKLIST_PDF_URL; a.target = '_blank'; a.rel = 'noopener'; a.className = 'tlink'; a.textContent = 'Download it now'; note.append(a); btn.disabled = false; };
+    const done = (msg) => { note.innerHTML = ''; note.append(msg + ' '); const a = document.createElement('a'); a.href = CHECKLIST_PDF_URL; a.target = '_blank'; a.rel = 'noopener'; a.className = 'btn sm dl'; a.textContent = 'Download it now'; note.append(a); btn.disabled = false; };
     if (!SUBMIT_URL){ done('Here’s your checklist.'); return; }
     note.textContent = 'Sending…';
     try{

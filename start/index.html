@@ -355,7 +355,7 @@ function setProgress(p){
   barEl.setAttribute('aria-valuenow', p);
 }
 function backBtn(){
-  return trail.length && !submitted ? '<button type="button" class="back" data-back>\u2190 Back</button>' : '';
+  return trail.length && !submitted ? '<button type="button" class="back" data-back>Back</button>' : '';
 }
 
 // Thank-you download. Only the First Home Buyer Checklist is ready, so it shows for people it suits.
@@ -402,13 +402,13 @@ function render(){
     h += '<p class="lede">' + curl(esc(s.after)) + '</p>';
     h += '<iframe class="cal" src="' + esc(BOOKING_URL) + '" title="Book a time with Anarchy Finance" loading="lazy"></iframe>';
     h += '<p class="notice">Calendar not loading? <a href="' + esc(BOOKING_URL) + '" target="_blank" rel="noopener">Open it in a new tab</a></p>';
-    h += '<div class="actions"><button type="button" class="btn" data-book="booked">I\u2019ve booked a time</button><button type="button" class="btn ghost" data-book="contact_me">Just contact me instead</button></div>'
+    h += '<div class="actions"><button type="button" class="btn" data-book="booked">I\u2019ve booked</button><button type="button" class="btn ghost" data-book="contact_me">Contact me instead</button></div>'
        + (hasGift() ? '<div class="m-only" style="margin-top:28px">' + gift(true) + '</div>' : '');
   }
   else if (s.kind === 'done'){
     h += hasGift() ? gift(true) : '';
-    const more = {'Refinance my existing home loan':['calculators/#switching','Try the refinance calculator'],'Upgrade my current home':['calculators/','Try the borrowing calculator'],'Buy an investment property':['calculators/','Try the borrowing calculator']}[A.goal];
-    h += '<div class="actions"><a class="btn' + (hasGift() ? ' ghost' : '') + '" href="https://anarchyfinance.com.au/' + (more ? more[0] : '') + '">' + (more ? more[1] : 'Back to the website') + '</a>'
+    const more = {'Refinance my existing home loan':['calculators/#switching','Refinance calculator'],'Upgrade my current home':['calculators/','Borrowing calculator'],'Buy an investment property':['calculators/','Borrowing calculator']}[A.goal];
+    h += '<div class="actions"><a class="btn' + (hasGift() ? ' ghost' : '') + '" href="https://anarchyfinance.com.au/' + (more ? more[0] : '') + '">' + (more ? more[1] : 'Back to site') + '</a>'
        + '<a class="tlink" href="https://www.instagram.com/anarchyfinance/" target="_blank" rel="noopener">Follow us on Instagram</a></div>';
   }
   h += '</section>';
