@@ -1,7 +1,7 @@
 /* =========================================================
    Anarchy Finance Brand Kit 2026 (Edition 03) tokens
    ========================================================= */
-:root{
+:root{--ph-hero:url("/assets/photos/office-chat.webp");--ph-herom:url("/assets/photos/office-chat-phone.webp");
   --olive:#232F24;      /* Black Olive: primary, headlines, dark backgrounds (flat) */
   --forest:#354036;     /* Forest: secondary dark, hover states */
   --bone:#DBD5C7;       /* Bone: primary light, logo on dark */
@@ -149,9 +149,9 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:calc(100vh - 78px - var(--tn,0px));display:flex;align-items:center;overflow:hidden;background:var(--olive);color:var(--alabaster)}
-.hero .bg{position:absolute;inset:0;background:url("https://images.squarespace-cdn.com/content/v1/67d0cba57d8f707673dc902a/c3109c98-742c-41bf-a405-db9bade9bfec/528389F1-FCDB-4741-9AA3-F30FFE31D445_1_201_a.jpg?format=2500w") center/cover no-repeat;filter:grayscale(1);transform:scale(1.14);animation:kb 24s ease-out forwards}
+.hero .bg{position:absolute;inset:0;background:var(--ph-hero) 50% 5%/cover no-repeat;transform-origin:60% 0;transform:scale(1.14);animation:kb 24s ease-out forwards}
 @keyframes kb{to{transform:scale(1)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,26,21,.72) 0%,rgba(20,26,21,.45) 48%,rgba(20,26,21,.08) 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,26,21,.84) 0%,rgba(20,26,21,.62) 45%,rgba(20,26,21,.06) 100%)}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero .kick{font-weight:300;font-size:1em;opacity:0;animation:up .8s .2s ease forwards}
 .hero h1{font-size:clamp(3rem,7vw,6.4rem);color:var(--alabaster);margin:16px 0 18px}
@@ -353,7 +353,10 @@ main:focus{outline:none}
 .brand{grid-template-columns:1fr 1fr;align-items:center}
 .nic{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding-left:clamp(0px,3vw,48px);border-left:1px solid var(--line)}
 .nic h3{font-size:clamp(1.3rem,1.8vw,1.6rem);margin-bottom:10px}
-.nic img{width:150px;height:150px;border-radius:50%;object-fit:cover;filter:grayscale(1)}
+.nic img{width:clamp(180px,17vw,250px);aspect-ratio:4/5;border-radius:4px;object-fit:cover;object-position:52% 0}
+.ophotos{display:grid;grid-template-columns:3fr 1fr;gap:16px;margin-top:clamp(28px,3vw,44px)}
+.ophotos img{width:100%;height:clamp(240px,34vw,480px);object-fit:cover;border-radius:4px;display:block}
+@media (max-width:640px){.ophotos{grid-template-columns:1.6fr 1fr;gap:10px}.ophotos img{height:230px}}
 .addr{display:inline-flex;gap:12px;align-items:flex-start;margin-top:26px;font-weight:600;padding:8px 14px;margin-left:-14px;border-radius:12px;transition:background .2s}
 .addr svg{width:22px;height:22px;flex:none;margin-top:3px}
 .addr:hover{background:var(--lime)}
@@ -363,7 +366,7 @@ main:focus{outline:none}
 @media (max-width:760px){.stats{display:grid;grid-template-columns:1fr 1fr;gap:32px 16px}}
 .nic p{max-width:34em}
 @media (max-width:900px){.brand{grid-template-columns:1fr}.nic{border-left:0;padding-left:0;padding-top:28px;border-top:1px solid var(--line)}}
-@media (max-width:520px){.nic{grid-template-columns:1fr}}
+@media (max-width:520px){.nic{grid-template-columns:1fr}.nic img{width:100%;aspect-ratio:5/4}}
 
 /* ---------- Inner pages ---------- */
 .phero .img{height:clamp(200px,26vw,360px);overflow:hidden;position:relative;background:var(--bone)}
@@ -429,6 +432,7 @@ main:focus{outline:none}
 .nextsteps b{font-weight:600}
 .cdetails a{display:flex;align-items:center;gap:14px;font-size:1.08em;padding:14px 0;border-bottom:1px solid var(--line);transition:color .2s}
 .cdetails a:hover{color:var(--forest)}
+.chours{margin:16px 0 0}
 .cdetails svg{width:20px;height:20px;color:var(--bone);background:var(--olive);border-radius:50%;padding:9px;box-sizing:content-box;flex:none}
 form.cf{display:grid;gap:14px}
 form.cf .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -654,8 +658,15 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
 /* Product photo heroes */
 .phero2{position:relative;background:var(--olive);color:var(--alabaster);overflow:hidden;min-height:clamp(420px,62vh,640px);display:flex;align-items:flex-end}
 .ph-img{position:absolute;inset:0}
-.ph-img img,.ph-img .phph{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);opacity:.38;transform:scale(1.06);animation:kb 14s ease-out forwards}
-.phero2::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,47,36,.9) 0%,rgba(35,47,36,.55) 55%,rgba(35,47,36,.25) 100%)}
+.ph-img img,.ph-img .phph{width:100%;height:100%;object-fit:cover;opacity:.8;transform:scale(1.06);animation:kb 14s ease-out forwards}
+.phero2::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(35,47,36,.88) 0%,rgba(35,47,36,.62) 38%,rgba(35,47,36,0) 68%),linear-gradient(90deg,rgba(35,47,36,.92) 0%,rgba(35,47,36,.66) 45%,rgba(35,47,36,.12) 100%)}
+/* photo sits to the right on laptops, and above the words on phones, so a face is never behind text */
+@media (min-width:901px){.ph-img img{width:74%;margin-left:26%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}}
+@media (min-width:641px) and (max-width:900px){.hero .bg{background-position:80% 5%}}
+@media (max-width:640px){.ph-img{bottom:auto;height:330px}.phero2 .ph-in{padding-top:236px}.phero2::after{background:linear-gradient(0deg,rgba(35,47,36,1) 0%,rgba(35,47,36,1) calc(100% - 330px),rgba(35,47,36,.72) calc(100% - 236px),rgba(35,47,36,.08) calc(100% - 130px))}
+.hero .bg{background:var(--ph-herom) 50% 0/100% auto no-repeat;transform-origin:50% 0}
+.hero::before{background:linear-gradient(0deg,rgba(20,26,21,.9) 0%,rgba(20,26,21,.74) 54%,rgba(20,26,21,.05) 80%)}
+.hero:has(.hnote){min-height:max(590px,calc(100vh - 78px - var(--tn,0px)))}.hero:has(.hnote) > .wrap{margin-bottom:0;padding-top:200px}}
 .ph-in{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:1.3fr .8fr;gap:clamp(28px,5vw,80px);align-items:end;padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(48px,6vw,88px)}
 .ph-copy h1{font-size:clamp(2.4rem,5vw,4.4rem);color:var(--alabaster)}
 .ph-copy .sub{color:var(--bone);margin:12px 0 30px}
