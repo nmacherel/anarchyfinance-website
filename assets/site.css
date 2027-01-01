@@ -230,7 +230,8 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
 .obrand .office .addr{padding-top:0;padding-bottom:0}
 .obrand .office{width:fit-content;margin-left:auto;margin-right:36px}
 .obrand .nic{padding-left:36px}
-.check.compact.compact{grid-template-columns:auto minmax(0,50em);justify-content:space-between}
+.check.compact.compact{grid-template-columns:auto minmax(0,40em);justify-content:end;gap:clamp(44px,6vw,100px)}
+.check.compact .guide{margin-left:clamp(28px,4vw,64px)}
 .check.compact .guide{order:-1}
 }
 @media (max-width:640px){.phero2 .pq{display:none}}
@@ -423,23 +424,25 @@ main:focus{outline:none}
 
 /* Contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
-.nextsteps{margin-top:26px;max-width:34em}
+.nextsteps{margin-top:0;max-width:34em}
 /* phones: the message form comes first, the calendar underneath */
 @media (max-width:800px){.page[data-page=contact].active{display:flex;flex-direction:column}.page[data-page=contact] .booking{order:1;padding-top:0!important;padding-bottom:clamp(56px,7vw,110px)!important}.page[data-page=contact] .cta{order:2}
 .page[data-page=contact] .contact{gap:0}.page[data-page=contact] .contact>div{display:contents}.page[data-page=contact] .contact h2,.page[data-page=contact] .contact .sub{order:0}.page[data-page=contact] .cf{order:1;margin:26px 0 0}.page[data-page=contact] .nextsteps{order:2;margin-top:36px}.page[data-page=contact] .cdetails{order:3}}
-.nextsteps h2{font-family:var(--body);font-weight:600;font-size:1.05rem;margin:0 0 10px;color:var(--olive)}
+.nextsteps h2{font-family:var(--body);font-weight:600;font-size:1.2rem;margin:0 0 10px;color:var(--olive)}
 .nextsteps ol{margin:0;padding-left:1.2em;display:grid;gap:8px;font-weight:300}
 .nextsteps b{font-weight:600}
 .cdetails a{display:flex;align-items:center;gap:14px;font-size:1.08em;padding:14px 0;border-bottom:1px solid var(--line);transition:color .2s}
 .cdetails a:hover{color:var(--forest)}
 .chours{margin:16px 0 0}
-.cplace{margin:28px 0 0}.cplace img{display:block;width:100%;height:auto;border-radius:4px}.cplace figcaption{margin-top:10px;font-weight:300}
+.chours + .chours{margin-top:4px;font-weight:300}
+.phero2.chero{min-height:clamp(360px,54vh,520px)}.chero .ph-copy .sub{margin-bottom:0}
+@media (max-width:640px){.phero2.chero{min-height:0}.chero .ph-in{padding-bottom:34px}.chero + .booking + .sec{padding-top:40px}}
 .cdetails svg{width:20px;height:20px;color:var(--bone);background:var(--olive);border-radius:50%;padding:9px;box-sizing:content-box;flex:none}
-form.cf{display:grid;gap:14px}
+form.cf{display:grid;gap:14px;align-content:start}.contact{align-items:start}
 form.cf .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 form.cf label{font-size:.88em;font-weight:600;display:block;margin-bottom:6px}
 form.cf input,form.cf textarea,form.cf select{width:100%;padding:13px 14px;border:2px solid var(--olive);border-radius:8px;background:#fff;font:inherit;color:var(--ink)}
-form.cf textarea{min-height:130px;resize:vertical}
+form.cf textarea{min-height:104px;resize:vertical}
 form.cf input:focus,form.cf textarea:focus,form.cf select:focus{outline:3px solid rgba(35,47,36,.25);outline-offset:1px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{margin:0;font-weight:500;cursor:pointer}
