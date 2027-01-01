@@ -226,7 +226,7 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(35,47,36,.10)}
 .revsec .gsrc,.ohead{text-align:center}
 .brand.obrand{column-gap:0;align-items:stretch}
 .obrand > .rv:first-child{height:calc(100% - 44px)}
-.obrand .office{height:100%;justify-content:space-between;gap:10px}
+.obrand .office{gap:22px}
 .obrand .office .addr{padding-top:0;padding-bottom:0}
 .obrand .office{width:fit-content;margin-left:auto;margin-right:36px}
 .obrand .nic{padding-left:36px}
@@ -433,7 +433,7 @@ main:focus{outline:none}
 .cdetails a{display:flex;align-items:center;gap:14px;font-size:1.08em;padding:14px 0;border-bottom:1px solid var(--line);transition:color .2s}
 .cdetails a:hover{color:var(--forest)}
 .chours{margin:16px 0 0}
-.cplace{margin:28px 0 0}.cplace img{display:block;width:100%;height:clamp(300px,32vw,440px);object-fit:cover;object-position:50% 0;border-radius:4px}.cplace figcaption{margin-top:10px;font-weight:300}
+.cplace{margin:28px 0 0}.cplace img{display:block;width:100%;height:auto;border-radius:4px}.cplace figcaption{margin-top:10px;font-weight:300}
 .cdetails svg{width:20px;height:20px;color:var(--bone);background:var(--olive);border-radius:50%;padding:9px;box-sizing:content-box;flex:none}
 form.cf{display:grid;gap:14px}
 form.cf .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
