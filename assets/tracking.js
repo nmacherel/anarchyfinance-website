@@ -16,8 +16,8 @@
   const NO_TAGS = /^\/(start\/(index\.html)?|calculators(\/.*)?)$/;   // /start/thanks/ is allowed
   const EVENTS = {
     lead:      ['generate_lead',     'track',       'Lead'],
-    checklist: ['checklist_request', 'trackCustom', 'ChecklistRequest'],
-    booking:   ['booking_opened',    'trackCustom', 'BookingOpened'],
+    checklist: ['checklist_request'],
+    booking:   ['booking_open'],
     phone:     ['phone_tap',         'track',       'Contact']
   };
   const get = (s, k) => { try { return window[s].getItem(k); } catch (e) { return null; } };
@@ -103,7 +103,7 @@
     if (!e || !loaded || stopped || !allowed()) return;
     const form = name === 'lead' ? (/^\/start\//.test(location.pathname) ? 'start_online' : 'contact') : name === 'checklist' ? 'checklist' : '';
     if (window.gtag) gtag('event', e[0], form ? { form_name: form } : {});   // names only, never values
-    if (window.fbq) fbq(e[1], e[2]);
+    if (window.fbq && e[1]) fbq(e[1], e[2]);   // Meta gets enquiries and phone taps only
   };
 
   /* The site's notice buttons: data-tn="on" | "off". */
