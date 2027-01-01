@@ -89,17 +89,17 @@ ul.lede{margin:-12px 0 18px 1.1em}
 .foot{font-size:.78em;color:var(--muted);padding:20px var(--gut) 28px;line-height:1.55}
 .foot a{font-weight:600}
 /* Tracking notice */
-.tn{position:fixed;right:20px;bottom:20px;z-index:95;width:380px;padding:18px 20px;border-radius:12px;background:var(--olive);color:var(--bone);font-size:.9em;font-weight:300;line-height:1.5;box-shadow:0 0 0 1px rgba(219,213,199,.3),0 10px 30px rgba(20,26,21,.28)}
+.tn{position:fixed;right:20px;bottom:20px;z-index:95;display:flex;align-items:center;gap:18px;width:min(440px,calc(100vw - 40px));padding:13px 14px 13px 20px;border-radius:16px;background:var(--alabaster);color:var(--olive);font-size:.82em;font-weight:400;line-height:1.45;box-shadow:0 0 0 1.5px var(--olive),0 8px 24px rgba(20,26,21,.14)}
 .tn[hidden]{display:none}
-.tn p{margin:0;color:var(--bone)}
-.tn p a{font-weight:600;color:var(--bone);text-decoration:none;border-radius:999px;transition:background .2s,color .2s}
+.tn p{margin:0;color:var(--olive)}
+.tn p a{font-weight:600;white-space:nowrap;color:var(--olive);text-decoration:none;border-radius:999px;transition:background .2s,color .2s}
 .tn p a:hover{background:var(--lime);color:var(--olive)}
-.tn div{display:flex;gap:10px;margin-top:12px}
-.tn button{font:inherit;font-weight:600;color:var(--bone);background:none;border:2px solid var(--bone);border-radius:999px;padding:7px 20px;min-width:96px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tn div{display:flex;flex:none;gap:6px}
+.tn button{font:inherit;font-weight:600;color:var(--olive);background:none;border:1.5px solid var(--olive);border-radius:999px;padding:7px 15px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .tn button:hover{background:var(--lime);border-color:var(--lime);color:var(--olive)}
-.tn :focus-visible{outline-color:var(--bone)}
+.tn :focus-visible{outline-color:var(--olive)}
 /* a slim strip at the very top that pushes the page down, so it never covers anything */
-@media all{.tn{position:static;grid-column:1/-1;width:auto;border-radius:0;box-shadow:none;padding:10px var(--gut);font-size:.8em;line-height:1.4;border-bottom:1px solid rgba(219,213,199,.3)}.tn:not([hidden]){display:flex;align-items:center;gap:14px}.tn div{margin:0;flex:none;gap:6px}.tn button{min-width:0;padding:6px 12px}}
+@media all{.tn{position:static;grid-column:1/-1;width:auto;border-radius:0;box-shadow:none;gap:14px;padding:9px var(--gut);font-size:.78em;line-height:1.4;border-bottom:1px solid rgba(35,47,36,.25)}.tn button{padding:7px 12px}}
 .foot button{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .m-only{display:none}
 @media (max-width:1000px){
@@ -121,7 +121,7 @@ input[type=text],input[type=email],input[type=tel],textarea{cursor:text}
 </head>
 <body>
 <div class="tn" id="tn" role="region" aria-label="Cookie settings" hidden>
-  <p>We use cookies to improve your experience and measure our advertising. <a href="https://anarchyfinance.com.au/legal/#privacy">Privacy policy</a></p>
+  <p>We use cookies and tracking from Google and Meta to improve our site and ads. <a href="https://anarchyfinance.com.au/legal/#privacy">Privacy policy</a></p>
   <div><button type="button" data-tn="on">OK</button><button type="button" data-tn="off">Decline</button></div>
 </div>
 <aside class="side" aria-label="Anarchy Finance">
