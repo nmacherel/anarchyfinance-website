@@ -5,7 +5,7 @@
   const CFG = {
     /* 'off' until compliance confirms. Then 'optout' (on until turned off). 'optin' = only after OK. */
     mode: 'off',
-    ga4: '',     // G-XXXXXXXXXX
+    ga4: 'G-9C0JPK2R6Q',   // Google Analytics web stream
     ads: '',     // AW-XXXXXXXXXX (optional)
     pixel: ''    // Meta Pixel ID
   };
