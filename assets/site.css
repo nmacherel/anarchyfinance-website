@@ -338,11 +338,11 @@ main:focus{outline:none}
 .mini small{display:block;font-size:.74em;font-weight:300;opacity:.8;margin-top:12px;line-height:1.45}
 @media (max-width:860px){.calcband{grid-template-columns:1fr}}
 
-/* ---------- Lender strip (flat, same green) ---------- */
-.lenders{background:var(--olive);padding:clamp(40px,4vw,60px) 0 clamp(8px,1vw,16px);overflow:hidden;margin-bottom:-1px}
+/* ---------- Lender strip (light, logos in their own colours) ---------- */
+.lenders{background:var(--alabaster);border-top:1px solid var(--line);padding:clamp(32px,3vw,44px) 0;overflow:hidden}
 .mq{display:flex;width:max-content;animation:mq 42s linear infinite;align-items:center}
 .mq .lgo{flex:none;width:clamp(120px,11vw,170px);height:52px;margin:0 clamp(18px,2.4vw,40px);display:flex;align-items:center;justify-content:center}
-.mq img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;opacity:.9}
+.mq img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* ---------- About (brand first) ---------- */

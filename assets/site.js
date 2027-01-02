@@ -1019,7 +1019,7 @@ function afComparison(rate){
     }
 
     h2('Your next steps');
-    para('1.  Have a free chat with us. We’ll check your numbers against the lenders on our panel, not just one bank’s rules.');
+    para('1.  Have a commitment-free chat with us. We’ll check your numbers against the lenders on our panel, not just one bank’s rules.');
     para('2.  Gather your documents: two recent payslips (or two years of tax returns if you’re self-employed), three months of bank and savings statements, statements for any cards or loans, and photo ID.');
     para('3.  Get pre-approval, so you know your real budget before you make an offer.');
     para('Book a time at anarchyfinance.com.au or just reply to this email. No obligation and no hard sell.');
