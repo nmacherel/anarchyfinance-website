@@ -7,7 +7,7 @@
     mode: 'off',
     ga4: 'G-9C0JPK2R6Q',   // Google Analytics web stream
     ads: '',     // AW-XXXXXXXXXX (optional)
-    pixel: ''    // Meta Pixel ID
+    pixel: '1004086212558311'    // Meta dataset "Anarchy Finance Website"
   };
   Object.assign(CFG, window.AF_TRACKING_TEST || {});
   document.documentElement.dataset.tracking = CFG.mode;   // the notice shows Decline beside OK when this is 'optin'
