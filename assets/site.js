@@ -1,3 +1,15 @@
+/* Comparison rate shown beside an entered rate: $150,000 over 25 years, with typical fees */
+function afComparison(rate){
+  if (!(rate > 0)) return '-';
+  const L = 150000, n = 300, pay = L * (rate / 1200) / (1 - Math.pow(1 + rate / 1200, -n));
+  let lo = rate, hi = rate + 5;
+  for (let k = 0; k < 50; k++){
+    const mid = (lo + hi) / 2, q = 1 + mid / 1200; let v = 600 - L;
+    for (let m = 1; m <= n; m++) v += (pay + (m % 12 ? 0 : 395) + (m === n ? 350 : 0)) / Math.pow(q, m);
+    if (v > 0) lo = mid; else hi = mid;
+  }
+  return ((lo + hi) / 2).toFixed(2) + '% p.a.*';
+}
 /* =========================================================
    LIVE GOOGLE REVIEWS
    To pull reviews straight from Google, add a Google Maps
@@ -224,7 +236,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   const tools = {
     eqTool: v => { const sell = v.eqV - v.eqL - v.eqV*v.eqS/100, keep = v.eqV*0.8 - v.eqL;
       $('#eqSell').textContent = money(Math.max(0, sell)); $('#eqKeep').textContent = money(Math.max(0, keep)); },
-    rfTool: v => { const now = pmt(v.rfB, v.rfR, v.rfY), lower = pmt(v.rfB, Math.max(0, v.rfR - v.rfD), v.rfY);
+    rfTool: v => { $('#rfRC').textContent = afComparison(+v.rfR); const now = pmt(v.rfB, v.rfR, v.rfY), lower = pmt(v.rfB, Math.max(0, v.rfR - v.rfD), v.rfY);
       $('#rfM').textContent = money(now - lower); $('#rfT').textContent = money((now - lower)*12); },
     ryTool: v => { $('#ryY').textContent = (v.ryR*52/v.ryP*100).toFixed(1) + '%'; $('#ryA').textContent = money(v.ryR*52); }
   };
@@ -330,18 +342,6 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   route();
 })();
 ;
-/* Comparison rate shown beside an entered rate: $150,000 over 25 years, with typical fees */
-function afComparison(rate){
-  if (!(rate > 0)) return '-';
-  const L = 150000, n = 300, pay = L * (rate / 1200) / (1 - Math.pow(1 + rate / 1200, -n));
-  let lo = rate, hi = rate + 5;
-  for (let k = 0; k < 50; k++){
-    const mid = (lo + hi) / 2, q = 1 + mid / 1200; let v = 600 - L;
-    for (let m = 1; m <= n; m++) v += (pay + (m % 12 ? 0 : 395) + (m === n ? 350 : 0)) / Math.pow(q, m);
-    if (v > 0) lo = mid; else hi = mid;
-  }
-  return ((lo + hi) / 2).toFixed(2) + '% p.a.*';
-}
 /* =================== Repayment calculator =================== */
 (function(){
   const root = document.getElementById('rp'); if (!root) return;
@@ -888,7 +888,7 @@ function afComparison(rate){
     $('bcRepay').textContent = money(t.newRepayActual);
     $('bcRepayS').textContent = 'a month at ' + i.rate.toFixed(2) + '% over ' + i.term + ' years';
     $('bcComp').textContent = r.comp.toFixed(2) + '%';
-    $('bcCompS').textContent = 'comparison rate*';
+    $('bcCompS').textContent = 'comparison rate*'; $('bcRateC').textContent = r.comp.toFixed(2) + '% p.a.*';
     if (b){
       $('bcPrice').textContent = kmoney(b.price);
       $('bcPriceS').textContent = b.limitedBy === 'deposit' ? 'your deposit is the limit here, not your income'

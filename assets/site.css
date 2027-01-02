@@ -329,6 +329,7 @@ main:focus{outline:none}
 .calcband .lead{font-weight:300;margin:16px 0 0}
 .mini{border:1.5px solid rgba(219,213,199,.35);border-radius:12px;padding:28px}
 .mini label{display:flex;justify-content:space-between;font-weight:600;font-size:.92em;margin-bottom:8px}
+.mini .mcmp{display:flex;justify-content:space-between;font-weight:600;font-size:.92em;margin:0 0 8px}
 .mini output{font-family:var(--head);font-size:1.15em}
 .mini input[type=range]{width:100%;accent-color:var(--bone);margin-bottom:22px;cursor:pointer}
 .mini .res{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1.5px solid rgba(219,213,199,.35);padding-top:18px}
