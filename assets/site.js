@@ -80,17 +80,21 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   /* ---------- Priority nav: links that don't fit go into "More" ---------- */
   const navl = $('#navl'), more = $('#more'), drop = $('#drop'), moreBtn = more.querySelector('button');
   const links = [...navl.querySelectorAll(':scope > a, :scope > .dd')];
+  const phoneLink = document.querySelector('.hphone');
+  // the menu fits only if its last item stops at least 50px short of the phone number
+  const GAP = 50, textEnd = el => { const k = el.matches('a') ? el : el.querySelector('a,button'); return k.getBoundingClientRect().right - parseFloat(getComputedStyle(k).paddingRight); };
+  const fits = () => { const v = [...navl.children].filter(e => e.offsetWidth), l = v[v.length - 1];
+    return !l || phoneLink.getBoundingClientRect().left + parseFloat(getComputedStyle(phoneLink).paddingLeft) - textEnd(l) >= GAP; };
   function fitNav(){
     links.forEach(a => { a.classList.remove('hide'); }); drop.innerHTML=''; more.classList.remove('show');
     if (getComputedStyle(navl).display === 'none') return;
-    const avail = navl.clientWidth;
-    if (navl.scrollWidth <= avail + 1) return;
+    if (fits()) return;
     more.classList.add('show');
     // Contact is the last to go, so it stays in view on laptops
     const last = links.filter(a => a.dataset.nav === 'contact'), out = [];
     const first = ['articles','about','something-else','calculators','refinance','next-home','first-home'], order = a => first.indexOf(a.dataset.nav || a.firstElementChild.dataset.nav);
     [...links.filter(a => !last.includes(a)).sort((a, b) => order(a) - order(b)), ...last].some(a => {
-      if (navl.scrollWidth <= navl.clientWidth + 1) return true;
+      if (fits()) return true;
       a.classList.add('hide'); out.push(a);
     });
     links.filter(a => out.includes(a)).forEach(a => drop.append(a.cloneNode(true)));
@@ -99,6 +103,8 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   more.addEventListener('mouseleave', () => { more.classList.remove('open'); moreBtn.setAttribute('aria-expanded','false'); });
   document.addEventListener('click', () => { more.classList.remove('open'); moreBtn.setAttribute('aria-expanded','false'); });
   addEventListener('resize', fitNav); document.fonts && document.fonts.ready.then(fitNav); fitNav();
+  // check again if the space for the menu changes without a window resize
+  if ('ResizeObserver' in window){ const ro = new ResizeObserver(fitNav); ['.logo', '.navl', '.navr'].forEach(s => ro.observe(hdr.querySelector(s))); }
 
   /* ---------- Skip link: move focus without changing the address ---------- */
   /* ---------- Calculators: the shorter column follows down so both columns finish level ---------- */
