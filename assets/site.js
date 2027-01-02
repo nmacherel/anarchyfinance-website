@@ -330,6 +330,18 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   route();
 })();
 ;
+/* Comparison rate shown beside an entered rate: $150,000 over 25 years, with typical fees */
+function afComparison(rate){
+  if (!(rate > 0)) return '-';
+  const L = 150000, n = 300, pay = L * (rate / 1200) / (1 - Math.pow(1 + rate / 1200, -n));
+  let lo = rate, hi = rate + 5;
+  for (let k = 0; k < 50; k++){
+    const mid = (lo + hi) / 2, q = 1 + mid / 1200; let v = 600 - L;
+    for (let m = 1; m <= n; m++) v += (pay + (m % 12 ? 0 : 395) + (m === n ? 350 : 0)) / Math.pow(q, m);
+    if (v > 0) lo = mid; else hi = mid;
+  }
+  return ((lo + hi) / 2).toFixed(2) + '% p.a.*';
+}
 /* =================== Repayment calculator =================== */
 (function(){
   const root = document.getElementById('rp'); if (!root) return;
@@ -429,6 +441,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     const plan = simulate(p);
     const base = simulate({...p, extra:0, offset:0, offAdd:0, lump:0});
     last = {p, plan, base};
+    $('rpComp').textContent = afComparison(p.rate);
 
     // headline repayment
     const minNow = plan.ioN > 0 ? plan.ioPay : plan.piPay;
@@ -1014,7 +1027,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
     h2('Important information');
     para('This is an estimate only, not a quote, pre-approval or credit advice. It assumes principal and interest repayments, tests the loan at your rate plus 3% (or a minimum floor rate), counts about 80% of bonus, overtime and rental income, uses the higher of your living costs and a household spending benchmark, treats credit cards as 3.8% of the limit each month, and uses 2026–27 income tax and HECS/HELP rates. Estimates are rounded down and set slightly below the modelled maximum. Stamp duty uses NSW 2026–27 rates, and the First Home Buyers Assistance Scheme where selected. Mortgage insurance is an indicative estimate. Your actual borrowing power depends on your full financial situation and each lender’s credit policy when you apply.', 8);
     para('*Comparison rate is calculated on a secured loan of $150,000 over 25 years and assumes a $' + CFG.fees.setup + ' establishment fee, a $' + CFG.fees.annual + ' annual fee and a $' + CFG.fees.discharge + ' discharge fee. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate.', 8);
-    para('Anarchy Finance is a Credit Representative (566410) authorised under Australian Credit Licence 389328. Figures current ' + CFG.updated + '.', 8);
+    para('Nicolas Macherel is a Credit Representative (CRN 566410) of Connective Credit Services Pty Ltd, Australian Credit Licence 389328. Anarchy Finance Pty Ltd, ABN 74 684 223 309. Figures current ' + CFG.updated + '.', 8);
     footer();
     return doc;
   }
@@ -1175,6 +1188,7 @@ const AF_GOOGLE = { apiKey: "AIzaSyCgkv_wXdktXiqSVQIw8cvnZOiHNQ5AffA", placeId: 
   function render(){
     const i = read(), r = assess(i);
     last = { i, r };
+    $('swOldC').textContent = afComparison(i.oldRate); $('swNewC').textContent = afComparison(i.newRate);
     const drop = Math.round((i.oldRate - i.newRate) * 100) / 100;
     const never = r.months === Infinity, stayM = r.stay * 12, yrs = plural(r.stay, 'year');
     $('swBreakF').hidden = !i.fixed;

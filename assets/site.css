@@ -566,6 +566,7 @@ form.cf input:focus,form.cf textarea:focus,form.cf select:focus{outline:3px soli
 .bc-fhb input{margin-top:3px}
 .bc.bc-inv .bc-fhb{display:none}
 .bc-hint b{color:var(--olive)}
+.cmp{font-size:1em;line-height:1.35;margin-top:8px}.cmp b{font-weight:600;white-space:nowrap}
 .bc-pdf form{margin-top:12px}
 .bc-pdf .bc-f{margin-bottom:12px}
 .bc-pdf .bc-check{margin:0 0 14px}
